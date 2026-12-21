@@ -1,0 +1,59 @@
+{
+  "run_id": "toutiao-10",
+  "scenario": "toutiao",
+  "task_number": 10,
+  "instruction": "我想打开{图文流第1篇可打开文章}并浏览更多分享渠道",
+  "raw_witness_count": 1,
+  "goal_route_count": 1,
+  "instruction_route_count": 1,
+  "goal_nonredundant_route_count": 1,
+  "instruction_nonredundant_route_count": 1,
+  "goal_routes": [
+    {
+      "route_signature": [
+        [
+          "action",
+          "内容卡"
+        ],
+        [
+          "page",
+          "toutiao:0.2.0"
+        ],
+        [
+          "action",
+          "分享入口"
+        ],
+        [
+          "page",
+          "toutiao:0.2.0.1.0"
+        ]
+      ],
+      "witnesses": [
+        {
+          "node_ids": [
+            "toutiao:0",
+            "toutiao:0.2",
+            "toutiao:0.2.0",
+            "toutiao:0.2.0.1",
+            "toutiao:0.2.0.1.0",
+            "toutiao:0.2.0.1.0.3",
+            "toutiao:0.2.0.1.0.3.0"
+          ],
+          "labels": [
+            "首页推荐流",
+            "内容卡",
+            "图文内容详情页",
+            "分享入口",
+            "分享面板",
+            "左滑分享渠道",
+            "更多分享渠道态"
+          ],
+          "meets_explicit_entry": true
+        }
+      ],
+      "nonredundant": true
+    }
+  ],
+  "execution_constraints": [],
+  "action_token_budget": 14
+}

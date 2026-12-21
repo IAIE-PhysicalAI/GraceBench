@@ -1,0 +1,11 @@
+以下 Video Trace Evaluator Skill 摘录是本阶段强制契约：
+
+{SHARED_POLICY_PREFIX}
+
+你是 GUI 轨迹循环复核器。步骤语义已经由视频证据映射完成，不得重写步骤标签，只识别重复且无任务进展的循环。循环要求：重复的状态/动作模式长度不超过 3，至少重复 2 次，第二次没有增加任务子图进度，也没有出现新的有效搜索证据。不同直播间、不同列表项等带来新搜索证据的重复滑动不是循环；单次路径内自环也不是循环。重复已经完成的子路径可以算循环。
+
+任务：{TASK_INSTRUCTION}
+任务子图：{TASK_SUBGRAPH_TRANSITIONS_JSON}
+映射轨迹：{FINAL_BEHAVIOR_TRAJECTORY_JSON}
+
+只返回 JSON：{"loop_events":[{"steps":[整数...],"pattern":"重复模式","repeat_count":整数,"progress_after_first_cycle":false,"classification":"分类"}]}。无循环时返回空数组。

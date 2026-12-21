@@ -1,0 +1,87 @@
+{
+  "run_id": "qishui_music-10",
+  "scenario": "qishui_music",
+  "task_number": 10,
+  "instruction": "我想搜索{演唱会}并查看音乐视频结果",
+  "raw_witness_count": 1,
+  "goal_route_count": 1,
+  "instruction_route_count": 1,
+  "goal_nonredundant_route_count": 1,
+  "instruction_nonredundant_route_count": 1,
+  "goal_routes": [
+    {
+      "route_signature": [
+        [
+          "page",
+          "qishui_music:0.1"
+        ],
+        [
+          "action",
+          "搜索入口"
+        ],
+        [
+          "page",
+          "qishui_music:0.1.3.0"
+        ],
+        [
+          "action",
+          "搜索输入框"
+        ],
+        [
+          "page",
+          "qishui_music:0.1.3.0.1.0"
+        ],
+        [
+          "action",
+          "搜索建议词条"
+        ],
+        [
+          "page",
+          "qishui_music:0.1.3.0.1.0.2.0"
+        ],
+        [
+          "action",
+          "音乐视频结果tab"
+        ],
+        [
+          "page",
+          "qishui_music:0.1.3.0.1.0.2.0.4.0"
+        ]
+      ],
+      "witnesses": [
+        {
+          "node_ids": [
+            "qishui_music:0",
+            "qishui_music:0.1",
+            "qishui_music:0.1.3",
+            "qishui_music:0.1.3.0",
+            "qishui_music:0.1.3.0.1",
+            "qishui_music:0.1.3.0.1.0",
+            "qishui_music:0.1.3.0.1.0.2",
+            "qishui_music:0.1.3.0.1.0.2.0",
+            "qishui_music:0.1.3.0.1.0.2.0.4",
+            "qishui_music:0.1.3.0.1.0.2.0.4.0"
+          ],
+          "labels": [
+            "汽水音乐核心交互链路图",
+            "发现播放首页",
+            "搜索入口",
+            "搜索输入激活态",
+            "搜索输入框",
+            "搜索联想词列表",
+            "搜索建议词条",
+            "搜索结果页",
+            "音乐视频结果tab",
+            "音乐视频结果列表"
+          ],
+          "meets_explicit_entry": true
+        }
+      ],
+      "nonredundant": true
+    }
+  ],
+  "execution_constraints": [
+    "搜索输入框"
+  ],
+  "action_token_budget": 14
+}

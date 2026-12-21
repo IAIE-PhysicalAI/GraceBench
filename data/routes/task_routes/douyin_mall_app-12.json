@@ -1,0 +1,59 @@
+{
+  "run_id": "douyin_mall_app-12",
+  "scenario": "douyin_mall_app",
+  "task_number": 12,
+  "instruction": "我想从商城首页进入购物车页，上滑猜你喜欢列表查看更多推荐商品",
+  "raw_witness_count": 1,
+  "goal_route_count": 1,
+  "instruction_route_count": 1,
+  "goal_nonredundant_route_count": 1,
+  "instruction_nonredundant_route_count": 1,
+  "goal_routes": [
+    {
+      "route_signature": [
+        [
+          "action",
+          "启动App"
+        ],
+        [
+          "page",
+          "douyin_mall_app:0.1.0"
+        ],
+        [
+          "action",
+          "购物车tab"
+        ],
+        [
+          "page",
+          "douyin_mall_app:0.1.0.16.0"
+        ]
+      ],
+      "witnesses": [
+        {
+          "node_ids": [
+            "douyin_mall_app:0",
+            "douyin_mall_app:0.1",
+            "douyin_mall_app:0.1.0",
+            "douyin_mall_app:0.1.0.16",
+            "douyin_mall_app:0.1.0.16.0",
+            "douyin_mall_app:0.1.0.16.0.2",
+            "douyin_mall_app:0.1.0.16.0.2.0"
+          ],
+          "labels": [
+            "抖音商城App核心交互链路图",
+            "启动App",
+            "商城首页",
+            "购物车tab",
+            "购物车页",
+            "上滑猜你喜欢商品列表",
+            "猜你喜欢商品列表下滑后状态"
+          ],
+          "meets_explicit_entry": true
+        }
+      ],
+      "nonredundant": true
+    }
+  ],
+  "execution_constraints": [],
+  "action_token_budget": 15
+}

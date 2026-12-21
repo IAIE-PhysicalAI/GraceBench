@@ -1,0 +1,11 @@
+# Evaluator Workflow
+
+**Reviewer model.** Video evaluation uses the multimodal model `doubao-seed-2-0-lite-260428`, which is distinct from the evaluated agents. The full prompts are included in the appendix of the paper and in `prompts/`.
+
+**Stages.**
+
+1. **Prepare evidence and reference graphs.** Read the task goal, execution video, task subgraph, and application UTG. The task subgraph is built from the states and transitions of the expert demonstration.
+2. **Map the trajectory step by step.** The reviewer watches the video in order and represents each step as a pre-state / action / post-state triple, recording visible evidence, an initial behavior label, and completed required transitions. Nodes are matched against the task subgraph first and then against the UTG; an existing node match is reused when the state is confirmed identical and no new evidence appears.
+3. **Rule validation and candidate screening.** Local labels are corrected first, then the evaluator detects off-graph segments that first re-enter the reference path. The start and end positions must be unique and distinct, and the physical action count must not exceed the directed shortest-path length between the two endpoints in the task subgraph. A graph pass only nominates a candidate; it does not modify labels.
+4. **Final trajectory review.** One combined behavior review checks candidate alternative segments together with other unmatched steps awaiting review. A candidate is relabeled from deviation/recovery to `on_path` only if it satisfies the task semantics and has no non-task side effects or unrelated pages; otherwise the initial labels are retained, and stagnation and wait labels are preserved. The reviewer then detects loops and inspects the final video to decide task success.
+5. **Deterministic scoring.** Code computes deviation, loop, and recovery metrics from the final behavior labels and review results. With complete legal paths configured, completion rate is the fraction of required transitions on the path compatible with the observed execution; when only a common prefix is distinguishable, the denominator is the mean required-transition count over compatible complete paths. Without alternative paths, the demonstration path is used. Path selection and scoring do not modify behavior review results and do not award credit for skipped transitions.

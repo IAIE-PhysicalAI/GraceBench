@@ -1,0 +1,105 @@
+{
+  "run_id": "live-01",
+  "scenario": "live",
+  "task_number": 1,
+  "instruction": "我想进入{直播Tab第1个可进入直播间}，打开礼物分类{红包}并查看{红包面板中第1个可见类型}",
+  "raw_witness_count": 1,
+  "goal_route_count": 1,
+  "instruction_route_count": 1,
+  "goal_nonredundant_route_count": 1,
+  "instruction_nonredundant_route_count": 1,
+  "goal_routes": [
+    {
+      "route_signature": [
+        [
+          "page",
+          "creation:0"
+        ],
+        [
+          "action",
+          "顶部直播tab"
+        ],
+        [
+          "page",
+          "live:0.0.0.2.0"
+        ],
+        [
+          "page",
+          "live:0.0.0.2.0.0"
+        ],
+        [
+          "action",
+          "点击进入直播间"
+        ],
+        [
+          "page",
+          "live:0.0.0.2.0.0.0.0"
+        ],
+        [
+          "action",
+          "底部礼物"
+        ],
+        [
+          "page",
+          "live:0.0.0.2.0.0.0.0.1.0"
+        ],
+        [
+          "action",
+          "点击红包礼物项"
+        ],
+        [
+          "page",
+          "live:0.0.0.2.0.0.0.0.1.0.4.0"
+        ],
+        [
+          "action",
+          "切红包类型tab"
+        ],
+        [
+          "page",
+          "live:0.0.0.2.0.0.0.0.1.0.4.0.0.0"
+        ]
+      ],
+      "witnesses": [
+        {
+          "node_ids": [
+            "creation:0",
+            "live:0.0.0.2",
+            "live:0.0.0.2.0",
+            "live:0.0.0.2.0.0",
+            "live:0.0.0.2.0.0.0",
+            "live:0.0.0.2.0.0.0.0",
+            "live:0.0.0.2.0.0.0.0.1",
+            "live:0.0.0.2.0.0.0.0.1.0",
+            "live:0.0.0.2.0.0.0.0.1.0.4",
+            "live:0.0.0.2.0.0.0.0.1.0.4.0",
+            "live:0.0.0.2.0.0.0.0.1.0.4.0.0",
+            "live:0.0.0.2.0.0.0.0.1.0.4.0.0.0"
+          ],
+          "labels": [
+            "推荐feed",
+            "顶部直播tab",
+            "直播Tab页",
+            "直播卡片待进入",
+            "点击进入直播间",
+            "直播间",
+            "底部礼物",
+            "礼物面板",
+            "点击红包礼物项",
+            "红包面板",
+            "切红包类型tab",
+            "红包浏览态"
+          ],
+          "meets_explicit_entry": true
+        }
+      ],
+      "nonredundant": true
+    }
+  ],
+  "execution_constraints": [
+    "点击进入直播间",
+    "点击红包礼物项",
+    "切红包类型tab"
+  ],
+  "action_token_budget": 14
+}

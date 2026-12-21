@@ -1,0 +1,135 @@
+\section{GraceBench}
+\label{sec:gracebench}
+
+To operationalize the graph-based diagnosis motivated above, GraceBench uses task-specific UTGs as a shared reference throughout benchmark construction and evaluation.
+We first build application-level UTGs and curate 169 long-horizon tasks across 10 multi-functional mobile applications, each with concise and detailed instructions.
+Agents then execute these tasks on physical devices while GraceBench records synchronized actions, observations, and video evidence.
+
+Figure~\ref{fig:gracebench_overview} provides an overview of the resulting GraceBench pipeline: panel (a) illustrates agent-driven UTG construction, panel (b) summarizes task curation, and panel (c) shows video-grounded trajectory evaluation.
+We describe these components in order below.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\linewidth]{figures/gracebench_utg_trajectory_overview.pdf}
+\caption{Overview of GraceBench task curation and evaluation.
+GraceBench first builds application-level UTGs through agent-driven exploration, curates task-specific subgraphs and instructions, and then evaluates online agent trajectories by mapping step-level video evidence to graph-aligned execution labels and stability metrics.}
+\label{fig:gracebench_overview}
+\end{figure}
+
+\subsection{Task Curation}
+\label{sec:task_curation}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\linewidth]{figures/task_domain_distribution.pdf}
+\caption{Distribution of the 169 GraceBench tasks.
+\textbf{(a)} Functional domains across 10 applications.
+\textbf{(b)} Reference-path length distribution.}
+\label{fig:task_domain_distribution}
+\end{figure}
+
+\paragraph{UTG construction.}
+For each application, we construct an application-level UTG as the structural basis for task curation and trajectory evaluation.
+We denote an application-level UTG as \(G=(V,E)\), where \(V\) is the set of task-relevant GUI states and \(E\) is the set of directed action transitions between states.
+Each node \(v\in V\) corresponds to a visually verifiable GUI state, and each edge \(e=(v_i,a,v_j)\) indicates that executing action \(a\) at state \(v_i\) leads to state \(v_j\).
+
+We use an agent-assisted exploration loop to collect UI transitions.
+Before exploration, we set the application scope and treat high-risk operations such as payment, order submission, and authorization changes as boundary states.
+At each step, the agent observes the current screen through ADB, including both the screenshot and UI hierarchy, identifies interactable elements, selects a candidate action, and executes the action through ADB~\citep{androiddevelopers2026adb}.
+Each observed interface transition is recorded as a state-action-state edge in the UTG.
+Detailed implementation of the automatic exploration loop is provided in Appendix~\ref{app:utg_exploration}.
+
+After exploration, we clean and normalize the collected graph by deduplicating equivalent UI states, filtering unstable textual attributes, and saving a representative screenshot for each retained state.
+Across 10 UTGs, GraceBench normalizes 3,265 collected state observations into 2,909 canonical GUI states, together with their corresponding observed transitions.
+Appendix~\ref{app:utg_structural_coverage} reports the per-application inventory and counting rules.
+All UTGs used in GraceBench are manually reviewed before task extraction to ensure state validity, transition executability, and coverage of major functional pathways.
+
+\paragraph{Task-subgraph extraction.}
+From the manually reviewed UTGs, we choose visually verifiable terminal states with stable completion semantics as task goals, excluding shallow entry or intermediate-panel states.
+For each task \(\tau\), we define a natural initial state \(v_{\tau}^{\mathrm{start}}\) and target state \(v_{\tau}^{\mathrm{goal}}\), then extract a task-specific subgraph \(G_{\tau}=(V_{\tau},E_{\tau})\subseteq G\) containing task-relevant states and executable transitions that make legal progress toward the goal.
+This subgraph includes alternative valid routes but excludes task-irrelevant detours, providing a multi-path structural reference for trajectory diagnosis and process-level metrics.
+
+\paragraph{Instruction generation.}
+For each task, GraceBench derives two instruction variants from the task subgraph: a \emph{concise instruction} that states the user goal with necessary constraints, and a \emph{detailed instruction} that follows one manually verified feasible path with step-level operations.
+This paired design varies instruction granularity while keeping the task goal fixed, separating planning ambiguity from low-level execution stability.
+We further parameterize query terms, categories, target entities, and selectors to make tasks extensible and reduce overfitting to fixed surface forms.
+
+\subsection{Online Execution Environment}
+\label{sec:online_execution}
+
+Following ProBench~\citep{yang2025probenchbenchmarkingguiagents}, GraceBench evaluates agents on physical Android devices in an online loop.
+At each step, the agent receives the current screenshot, task instruction, and interaction history, and its textual action is parsed into ADB commands for execution until completion or budget exhaustion.
+Each episode is recorded as
+\begin{equation}
+T=(o_1,a_1,o_2,a_2,\ldots,o_T,a_T,o_{T+1}),
+\end{equation}
+where \((o_t,a_t,o_{t+1})\) denotes the pre-action screen, executed action, and stabilized post-action screen used for step-level evaluation.
+
+GraceBench uses the action space \texttt{CLICK}, \texttt{SWIPE}, \texttt{TYPE}, \texttt{ENTER}, \texttt{BACK}, \texttt{COMPLETE}, and \texttt{WAIT}; \texttt{HOME} is excluded because tasks stay within one application.
+
+Video capture is integrated into the same execution loop.
+GraceBench starts a continuous screen recording before the first agent decision and stops it after the episode terminates.
+The recording is implemented with \texttt{scrcpy}~\citep{genymobile2026scrcpy}, while the runner logs the action type, action timestamp, pre-action screenshot, and post-action screenshot for each step.
+This ensures that the video evidence is synchronized with the agent's actual decision and device-action timeline.
+
+Prior screencast-based GUI analysis uses video to preserve the temporal process from user operation to visual feedback~\citep{liu2025screencast}.
+GraceBench instead uses video as temporal evidence for dynamic GUI effects such as loading, pop-ups, animations, and content changes, which motivates the graph-aligned diagnosis below.
+
+\subsection{Video-Grounded Trajectory Evaluation}
+\label{sec:trajectory_evaluation}
+
+GraceBench evaluates each execution trace by aligning observed agent behavior with the task subgraph.
+The evaluation pipeline contains four stages.
+First, the episode-level video is segmented into step-level clips based on action timestamps.
+These clips provide visual evidence for what happened before, during, and after each action.
+Second, GraceBench retrieves the task-specific subgraph from the full application UTG.
+The subgraph contains the task initial state, target state, required transitions, and alternative valid paths, serving as the reference structure for judging whether an observed action advances the task.
+Third, a video-based evaluator analyzes each local transition \((o_t,a_t,o_{t+1})\) using the corresponding step-level video clip and executed action.
+The evaluator maps the pre-action and post-action observations to graph states.
+For each observation, the matched graph state is defined as
+\begin{equation}
+\hat{v}_t =
+\begin{cases}
+v_i, & \text{if } o_t \text{ matches a state } v_i \in V,\\
+v_{\mathrm{out}}, & \text{otherwise},
+\end{cases}
+\end{equation}
+where \(v_{\mathrm{out}}\) denotes a state outside the application-level UTG.
+This mapping converts each local transition into a graph-aligned transition:
+\begin{equation}
+(o_t,a_t,o_{t+1}) \mapsto (\hat{v}_t,a_t,\hat{v}_{t+1}).
+\end{equation}
+Based on the aligned transition, the evaluator assigns one of four step-level labels: \diaglabel{on\ path}, \diaglabel{stagnation}, \diaglabel{deviation}, or \diaglabel{recovery}.
+A step is labeled \diaglabel{on\ path} when it makes legitimate task progress, \diaglabel{stagnation} when it makes no meaningful task progress, \diaglabel{deviation} when it enters or remains in a task-irrelevant branch confirmed by independent validation (Appendix~\ref{app:evaluator}) or violates task constraints, and \diaglabel{recovery} when it returns from deviation to a legitimate task state.
+The resulting labeled sequence is the graph-aligned diagnostic trajectory:
+\begin{equation}
+T'=[(\hat{v}_1,a_1,\hat{v}_2,\ell_1),\ldots,(\hat{v}_T,a_T,\hat{v}_{T+1},\ell_T)].
+\end{equation}
+GraceBench uses \(T'\) to identify trajectory-level behaviors such as missing required transitions, persistent deviation, repeated no-progress actions, loops, successful recovery after deviation, and how unmatched \(v_{\mathrm{out}}\) states should be behaviorally labeled.
+The step-level diagnostic labels are first generated by expert agents and then validated on a preregistered, stratified 10\% sample against blinded human expert labels (Appendix~\ref{app:empirical_validation}).
+The audit estimates agreement between generated labels and human expert judgments on sampled transitions; it does not replace every generated label in the full dataset.
+Figure~\ref{fig:trajectory_diagnosis_showcase} illustrates how the graph alignment localizes deviation, recovery, and loop events and connects them to the corresponding process metrics.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\linewidth]{figures/trajectory_diagnosis_showcase.pdf}
+\caption{Trajectory-diagnosis examples on task-specific UTGs.
+\textbf{(a)} Steps 2--3 leave the task subgraph and step 4 recovers, providing the labels used to compute DR, ARL, RA, and RSR.
+\textbf{(b)} Repeated transitions between the same local state pair form a loop event and determine LBR.
+Dashed edges denote feasible but unexecuted task-subgraph transitions; stagnation is omitted for clarity.}
+\label{fig:trajectory_diagnosis_showcase}
+\end{figure}
+
+\subsection{Evaluation Metrics}
+\label{sec:evaluation_metrics}
+
+\paragraph{Task evaluation metrics.}
+At the task level, we report task success and graph-aligned execution quality.
+(1) \emph{SR} measures the fraction of trajectories marked successful in the per-trajectory evaluation summaries; these labels are preserved in all reported analyses.
+(2) \emph{CR} measures how much of the task-required subgraph has been completed, providing a finer-grained view of progress when the final task fails.
+(3) \emph{Deviation rate (DR)} measures how often the agent deviates from valid task execution.
+(4) \emph{Loop burden rate (LBR)} measures how much execution is consumed by repeated no-progress behavior once looping occurs.
+(5) \emph{Recovery success rate (RSR)} measures whether the agent can return to the task subgraph after a deviation.
+(6) \emph{Average recovery latency (ARL)} measures how many steps successful recovery takes.
+(7) \emph{Recovery ability (RA)} combines recovery success and recovery speed into a single robustness score.
+Detailed calculation rules are provided in Appendix~\ref{app:metric_details}.

@@ -1,0 +1,144 @@
+{
+  "run_id": "dianping-01",
+  "scenario": "dianping",
+  "task_number": 1,
+  "instruction": "我想搜索{labamba拉芭玛}，按{好评优先}和{价格区间中第1个非默认选项}筛选商户，再进入{筛选结果中第1家可见商户}",
+  "raw_witness_count": 1,
+  "goal_route_count": 1,
+  "instruction_route_count": 1,
+  "goal_nonredundant_route_count": 1,
+  "instruction_nonredundant_route_count": 1,
+  "goal_routes": [
+    {
+      "route_signature": [
+        [
+          "action",
+          "搜索入口"
+        ],
+        [
+          "page",
+          "dianping:0.1.0"
+        ],
+        [
+          "action",
+          "输入商户关键词"
+        ],
+        [
+          "page",
+          "dianping:0.1.0.0.0"
+        ],
+        [
+          "action",
+          "提交搜索"
+        ],
+        [
+          "page",
+          "dianping:0.1.0.0.0.0.0"
+        ],
+        [
+          "action",
+          "排序筛选"
+        ],
+        [
+          "page",
+          "dianping:0.1.0.0.0.0.0.1.0"
+        ],
+        [
+          "action",
+          "好评优先"
+        ],
+        [
+          "page",
+          "dianping:0.1.0.0.0.0.0.1.0.2.0"
+        ],
+        [
+          "action",
+          "筛选入口"
+        ],
+        [
+          "page",
+          "dianping:0.1.0.0.0.0.0.1.0.2.0.2.0"
+        ],
+        [
+          "action",
+          "筛选维度切换"
+        ],
+        [
+          "page",
+          "dianping:0.1.0.0.0.0.0.1.0.2.0.2.0.0.0"
+        ],
+        [
+          "action",
+          "确定筛选"
+        ],
+        [
+          "page",
+          "dianping:0.1.0.0.0.0.0.1.0.2.0.2.0.0.0.3.0"
+        ],
+        [
+          "action",
+          "筛选后商户卡"
+        ],
+        [
+          "page",
+          "dianping:0.1.0.0.0.0.0.1.0.2.0.2.0.0.0.3.0.0.0"
+        ]
+      ],
+      "witnesses": [
+        {
+          "node_ids": [
+            "dianping:0",
+            "dianping:0.1",
+            "dianping:0.1.0",
+            "dianping:0.1.0.0",
+            "dianping:0.1.0.0.0",
+            "dianping:0.1.0.0.0.0",
+            "dianping:0.1.0.0.0.0.0",
+            "dianping:0.1.0.0.0.0.0.1",
+            "dianping:0.1.0.0.0.0.0.1.0",
+            "dianping:0.1.0.0.0.0.0.1.0.2",
+            "dianping:0.1.0.0.0.0.0.1.0.2.0",
+            "dianping:0.1.0.0.0.0.0.1.0.2.0.2",
+            "dianping:0.1.0.0.0.0.0.1.0.2.0.2.0",
+            "dianping:0.1.0.0.0.0.0.1.0.2.0.2.0.0",
+            "dianping:0.1.0.0.0.0.0.1.0.2.0.2.0.0.0",
+            "dianping:0.1.0.0.0.0.0.1.0.2.0.2.0.0.0.3",
+            "dianping:0.1.0.0.0.0.0.1.0.2.0.2.0.0.0.3.0",
+            "dianping:0.1.0.0.0.0.0.1.0.2.0.2.0.0.0.3.0.0",
+            "dianping:0.1.0.0.0.0.0.1.0.2.0.2.0.0.0.3.0.0.0"
+          ],
+          "labels": [
+            "大众点评核心交互链路图",
+            "搜索入口",
+            "商户搜索输入页",
+            "输入商户关键词",
+            "商户搜索输入态",
+            "提交搜索",
+            "商户搜索结果页",
+            "排序筛选",
+            "排序筛选面板",
+            "好评优先",
+            "好评优先商户结果列表",
+            "筛选入口",
+            "综合筛选面板",
+            "筛选维度切换",
+            "价格区间筛选维度",
+            "确定筛选",
+            "筛选后商户结果列表",
+            "筛选后商户卡",
+            "筛选后商户详情页"
+          ],
+          "meets_explicit_entry": true
+        }
+      ],
+      "nonredundant": true
+    }
+  ],
+  "execution_constraints": [
+    "输入商户关键词",
+    "好评优先",
+    "确定筛选",
+    "筛选后商户卡"
+  ],
+  "action_token_budget": 14
+}

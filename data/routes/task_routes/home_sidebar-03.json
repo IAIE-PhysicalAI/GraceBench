@@ -1,0 +1,173 @@
+{
+  "run_id": "home_sidebar-03",
+  "scenario": "home_sidebar",
+  "task_number": 3,
+  "instruction": "我想从主页侧边栏进入隐私设置，上滑后查看{作品浏览记录}设置项",
+  "raw_witness_count": 2,
+  "goal_route_count": 2,
+  "instruction_route_count": 1,
+  "goal_nonredundant_route_count": 2,
+  "instruction_nonredundant_route_count": 1,
+  "goal_routes": [
+    {
+      "route_signature": [
+        [
+          "page",
+          "creation:0"
+        ],
+        [
+          "action",
+          "打开主页侧边栏"
+        ],
+        [
+          "page",
+          "home_sidebar:0.0.0"
+        ],
+        [
+          "action",
+          "设置"
+        ],
+        [
+          "page",
+          "home_sidebar:0.0.0.2.0"
+        ],
+        [
+          "action",
+          "隐私设置"
+        ],
+        [
+          "page",
+          "home_sidebar:0.0.0.2.0.2.0"
+        ],
+        [
+          "action",
+          "作品浏览记录"
+        ],
+        [
+          "page",
+          "home_sidebar:0.0.0.2.0.2.0.0.0.0.0"
+        ]
+      ],
+      "witnesses": [
+        {
+          "node_ids": [
+            "creation:0",
+            "@douyin:entry:home_sidebar",
+            "home_sidebar:0.0.0",
+            "home_sidebar:0.0.0.2",
+            "home_sidebar:0.0.0.2.0",
+            "home_sidebar:0.0.0.2.0.2",
+            "home_sidebar:0.0.0.2.0.2.0",
+            "home_sidebar:0.0.0.2.0.2.0.0",
+            "home_sidebar:0.0.0.2.0.2.0.0.0",
+            "home_sidebar:0.0.0.2.0.2.0.0.0.0",
+            "home_sidebar:0.0.0.2.0.2.0.0.0.0.0"
+          ],
+          "labels": [
+            "推荐feed",
+            "打开主页侧边栏",
+            "主页侧边栏",
+            "设置",
+            "设置页",
+            "隐私设置",
+            "隐私设置页",
+            "上滑隐私设置页",
+            "隐私设置页下滑后状态",
+            "作品浏览记录",
+            "浏览记录设置面板"
+          ],
+          "meets_explicit_entry": true
+        }
+      ],
+      "nonredundant": true
+    },
+    {
+      "route_signature": [
+        [
+          "page",
+          "creation:0"
+        ],
+        [
+          "action",
+          "底部我tab"
+        ],
+        [
+          "page",
+          "profile:0.0.0"
+        ],
+        [
+          "action",
+          "更多菜单"
+        ],
+        [
+          "page",
+          "profile:0.0.0.3.0"
+        ],
+        [
+          "action",
+          "设置"
+        ],
+        [
+          "page",
+          "home_sidebar:0.0.0.2.0"
+        ],
+        [
+          "action",
+          "隐私设置"
+        ],
+        [
+          "page",
+          "home_sidebar:0.0.0.2.0.2.0"
+        ],
+        [
+          "action",
+          "作品浏览记录"
+        ],
+        [
+          "page",
+          "home_sidebar:0.0.0.2.0.2.0.0.0.0.0"
+        ]
+      ],
+      "witnesses": [
+        {
+          "node_ids": [
+            "creation:0",
+            "@douyin:entry:profile",
+            "profile:0.0.0",
+            "profile:0.0.0.3",
+            "profile:0.0.0.3.0",
+            "profile:0.0.0.3.0.1",
+            "home_sidebar:0.0.0.2.0",
+            "home_sidebar:0.0.0.2.0.2",
+            "home_sidebar:0.0.0.2.0.2.0",
+            "home_sidebar:0.0.0.2.0.2.0.0",
+            "home_sidebar:0.0.0.2.0.2.0.0.0",
+            "home_sidebar:0.0.0.2.0.2.0.0.0.0",
+            "home_sidebar:0.0.0.2.0.2.0.0.0.0.0"
+          ],
+          "labels": [
+            "推荐feed",
+            "底部我tab",
+            "个人主页",
+            "更多菜单",
+            "个人主页更多菜单页",
+            "设置",
+            "设置页",
+            "隐私设置",
+            "隐私设置页",
+            "上滑隐私设置页",
+            "隐私设置页下滑后状态",
+            "作品浏览记录",
+            "浏览记录设置面板"
+          ],
+          "meets_explicit_entry": false
+        }
+      ],
+      "nonredundant": true
+    }
+  ],
+  "execution_constraints": [
+    "作品浏览记录"
+  ],
+  "action_token_budget": 14
+}

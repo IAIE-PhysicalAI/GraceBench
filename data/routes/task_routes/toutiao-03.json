@@ -1,0 +1,111 @@
+{
+  "run_id": "toutiao-03",
+  "scenario": "toutiao",
+  "task_number": 3,
+  "instruction": "我想搜索{新能源汽车}，打开{视频结果中第1个可播放视频}并上滑查看更多评论",
+  "raw_witness_count": 1,
+  "goal_route_count": 1,
+  "instruction_route_count": 1,
+  "goal_nonredundant_route_count": 1,
+  "instruction_nonredundant_route_count": 1,
+  "goal_routes": [
+    {
+      "route_signature": [
+        [
+          "action",
+          "搜索框"
+        ],
+        [
+          "page",
+          "toutiao:0.4.0"
+        ],
+        [
+          "action",
+          "输入搜索词"
+        ],
+        [
+          "page",
+          "toutiao:0.4.0.0.0"
+        ],
+        [
+          "action",
+          "搜索提交"
+        ],
+        [
+          "page",
+          "toutiao:0.4.0.0.0.0.0"
+        ],
+        [
+          "action",
+          "视频结果tab"
+        ],
+        [
+          "page",
+          "toutiao:0.4.0.0.0.0.0.0.0"
+        ],
+        [
+          "action",
+          "视频结果卡"
+        ],
+        [
+          "page",
+          "toutiao:0.4.0.0.0.0.0.0.0.0.0"
+        ],
+        [
+          "action",
+          "评论入口"
+        ],
+        [
+          "page",
+          "toutiao:0.4.0.0.0.0.0.0.0.0.0.0.0"
+        ]
+      ],
+      "witnesses": [
+        {
+          "node_ids": [
+            "toutiao:0",
+            "toutiao:0.4",
+            "toutiao:0.4.0",
+            "toutiao:0.4.0.0",
+            "toutiao:0.4.0.0.0",
+            "toutiao:0.4.0.0.0.0",
+            "toutiao:0.4.0.0.0.0.0",
+            "toutiao:0.4.0.0.0.0.0.0",
+            "toutiao:0.4.0.0.0.0.0.0.0",
+            "toutiao:0.4.0.0.0.0.0.0.0.0",
+            "toutiao:0.4.0.0.0.0.0.0.0.0.0",
+            "toutiao:0.4.0.0.0.0.0.0.0.0.0.0",
+            "toutiao:0.4.0.0.0.0.0.0.0.0.0.0.0",
+            "toutiao:0.4.0.0.0.0.0.0.0.0.0.0.0.1",
+            "toutiao:0.4.0.0.0.0.0.0.0.0.0.0.0.1.0"
+          ],
+          "labels": [
+            "首页推荐流",
+            "搜索框",
+            "搜索输入页",
+            "输入搜索词",
+            "搜索输入态",
+            "搜索提交",
+            "搜索结果页",
+            "视频结果tab",
+            "搜索视频结果页",
+            "视频结果卡",
+            "搜索视频播放详情页",
+            "评论入口",
+            "视频评论面板",
+            "上滑评论列表",
+            "视频评论列表下滑后状态"
+          ],
+          "meets_explicit_entry": true
+        }
+      ],
+      "nonredundant": true
+    }
+  ],
+  "execution_constraints": [
+    "输入搜索词",
+    "搜索提交",
+    "视频结果卡"
+  ],
+  "action_token_budget": 14
+}

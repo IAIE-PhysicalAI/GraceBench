@@ -1,0 +1,13 @@
+最终审核的第一项：在同一次完整轨迹核验中处理候选替代片段和其余未匹配步骤。
+图规则仅筛选候选，不代表语义已经有效，也尚未修改行为。对每个候选片段检查原始用户目标、显式约束、逐步视频事实以及上下游状态。只有本片段与任务一致、未引入非任务所需的副作用、未进入无关页面，并且证据充分，才可accept。与参考路径不同本身不是无关；有效的其他入口应允许。最终成功、路径更短或已返回任务路径，均不能抹去片段内发生过的错误。
+页面相关性必须依据它在实际片段中的功能和已执行的导航衔接判断，不能依据是否属于任务子图、页面名称是否相似来判断。若中间页面提供了实际使用的入口，并将同一任务对象或所需功能连接到重新接入点，它可以是合法的导航桥接；不能仅因参考图没有收录该页面而将has_unrelated_page设为true。只有证据显示进入了不服务该段任务衔接的独立分支，或执行了非任务操作，才可认定无关。候选仅需完成该局部任务衔接；片段之外的独立遗漏或后续失败不能单独否定该局部替代。
+副作用包括误点赞、误收藏或取消已有目标收藏、意外发布、改变非任务设置等；即使之后撤销，片段中仍发生过副作用。片段中的暂时无关分支或错误后恢复也不能整段豁免。不要把用户要求的状态修改当作非任务副作用。依据原始指令判断对象、顺序和约束，不额外添加专家演示的未明示要求。事实不充分时保留null并使用retain；发现副作用、无关页面或目标/约束冲突时reject。给出具体证据和问题step；禁止凭最终成功推定每步合理。
+对候选外的未匹配步骤，unmatched只是匹配状态，不是行为标签。依据固定视频事实和轨迹判断on_path（合法推进）、stagnation（无有意义进展）、deviation（无关分支或违约）、recovery（从实际偏离返回合法状态）、neutral（等待/观察）。持续处于已确认错误分支的无效动作优先判deviation；停滞本身不能证明恢复。decision=confirm表示确认或有证据修正；证据不足时decision=retain并原样保留behavior。无需确认内部动作意图才能判断无进展。
+只返回指定候选和待审step，不重复覆盖候选内步骤。不得修改可见状态、节点匹配或转移覆盖，不得编造证据。候选被reject或retain时由代码保留整段初判；accept时由代码仅将其中deviation/recovery修正为on_path，stagnation、neutral和WAIT保持原样。
+原始执行指令：{ORIGINAL_TASK_INSTRUCTION}
+任务目标：{TASK_GOAL}
+任务子图转移：{TASK_SUBGRAPH_TRANSITIONS_JSON}
+完整轨迹：{COMPLETE_MAPPED_TRAJECTORY_JSON}
+候选替代片段：{REENTRY_CANDIDATES_JSON}
+候选外待审STEP：{UNMATCHED_STEP_INDICES_JSON}
+只返回JSON：{"reentry_reviews":[{"candidate_id":"与输入一致","decision":"accept|reject|retain","task_consistent":true或false或null,"has_side_effect":true或false或null,"has_unrelated_page":true或false或null,"problem_steps":[整数],"evidence":"具体依据"}],"unmatched_reviews":[{"step":整数,"decision":"confirm|retain","behavior":"on_path|stagnation|deviation|recovery|neutral","evidence":"依据"}]}。每个候选与待审step恰好一次；accept必须task_consistent=true、has_side_effect=false、has_unrelated_page=false且problem_steps为空；无待审对象时对应数组为空。

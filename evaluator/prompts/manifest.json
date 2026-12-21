@@ -1,0 +1,34 @@
+{
+  "content_filter_repair_suffix.txt": {
+    "path": "content_filter_repair_suffix.txt",
+    "encoding": "UTF-8"
+  },
+  "loop_review.txt": {
+    "path": "loop_review.txt",
+    "encoding": "UTF-8"
+  },
+  "mapping_repair_suffix.txt": {
+    "path": "mapping_repair_suffix.txt",
+    "encoding": "UTF-8"
+  },
+  "semantic_node_lookup.txt": {
+    "path": "semantic_node_lookup.txt",
+    "encoding": "UTF-8"
+  },
+  "shared_policy.txt": {
+    "path": "shared_policy.txt",
+    "encoding": "UTF-8"
+  },
+  "step_mapping.txt": {
+    "path": "step_mapping.txt",
+    "encoding": "UTF-8"
+  },
+  "terminal_review.txt": {
+    "path": "terminal_review.txt",
+    "encoding": "UTF-8"
+  },
+  "unmatched_review.txt": {
+    "path": "unmatched_review.txt",
+    "encoding": "UTF-8"
+  }
+}

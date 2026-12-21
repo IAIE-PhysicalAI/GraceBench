@@ -1,0 +1,104 @@
+{
+  "run_id": "tuangou-09",
+  "scenario": "tuangou",
+  "task_number": 9,
+  "instruction": "我想在休闲娱乐筛选人均{0-100元}，打开{筛选结果中第1个可见套餐}查看套餐详情",
+  "raw_witness_count": 1,
+  "goal_route_count": 1,
+  "instruction_route_count": 1,
+  "goal_nonredundant_route_count": 1,
+  "instruction_nonredundant_route_count": 1,
+  "goal_routes": [
+    {
+      "route_signature": [
+        [
+          "page",
+          "creation:0"
+        ],
+        [
+          "action",
+          "团购/本地生活入口"
+        ],
+        [
+          "page",
+          "tuangou:0.0.0"
+        ],
+        [
+          "action",
+          "休闲娱乐"
+        ],
+        [
+          "page",
+          "tuangou:0.0.0.5.0"
+        ],
+        [
+          "action",
+          "更多筛选"
+        ],
+        [
+          "page",
+          "tuangou:0.0.0.5.0.7.0"
+        ],
+        [
+          "action",
+          "选择人均0-100"
+        ],
+        [
+          "action",
+          "应用筛选"
+        ],
+        [
+          "page",
+          "tuangou:0.0.0.5.0.7.0.0.0.0"
+        ],
+        [
+          "page",
+          "tuangou:0.0.0.5.0.7.0.0.0.0.0"
+        ],
+        [
+          "page",
+          "tuangou:0.0.0.5.0.7.0.0.0.0.0.0"
+        ]
+      ],
+      "witnesses": [
+        {
+          "node_ids": [
+            "creation:0",
+            "@douyin:entry:tuangou",
+            "tuangou:0.0.0",
+            "tuangou:0.0.0.5",
+            "tuangou:0.0.0.5.0",
+            "tuangou:0.0.0.5.0.7",
+            "tuangou:0.0.0.5.0.7.0",
+            "tuangou:0.0.0.5.0.7.0.0",
+            "tuangou:0.0.0.5.0.7.0.0.0",
+            "tuangou:0.0.0.5.0.7.0.0.0.0",
+            "tuangou:0.0.0.5.0.7.0.0.0.0.0",
+            "tuangou:0.0.0.5.0.7.0.0.0.0.0.0"
+          ],
+          "labels": [
+            "推荐feed",
+            "团购/本地生活入口",
+            "团购首页",
+            "休闲娱乐",
+            "休闲娱乐列表页",
+            "更多筛选",
+            "更多筛选面板",
+            "选择人均0-100",
+            "应用筛选",
+            "筛选后商家列表",
+            "店铺套餐/商品行",
+            "团购商品详情页"
+          ],
+          "meets_explicit_entry": true
+        }
+      ],
+      "nonredundant": true
+    }
+  ],
+  "execution_constraints": [
+    "选择人均0-100",
+    "店铺套餐/商品行"
+  ],
+  "action_token_budget": 13
+}

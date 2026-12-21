@@ -1,0 +1,656 @@
+\clearpage
+\appendix
+
+\section{Task-to-Domain Mapping}
+\label{app:domain_mapping}
+
+\begin{table}[H]
+\centering
+\small
+\setlength{\tabcolsep}{4pt}
+\caption{Task-to-domain mapping used in Figure~\ref{fig:task_domain_distribution}.
+Tasks are grouped by their primary user goal.
+Parenthesized names denote scenario-specific subgraphs within an application; the six Douyin subgraphs remain components of one Douyin application-level UTG.}
+\label{tab:task_domain_mapping}
+\begin{tabular}{>{\raggedright\arraybackslash}p{0.24\linewidth} >{\raggedright\arraybackslash}p{0.49\linewidth} >{\raggedleft\arraybackslash}p{0.08\linewidth} >{\raggedleft\arraybackslash}p{0.10\linewidth}}
+\toprule
+Task domain & Application/scenario assignment & Tasks & Share \\
+\midrule
+Social \& Video Entertainment & TikTok; Xiaohongshu; Hongguo Short Drama & 33 & 19.53\% \\
+Local Services & Douyin (Group Buying); Dianping & 26 & 15.38\% \\
+E-commerce & Douyin (Mall); Douyin Mall & 22 & 13.02\% \\
+Account \& General Services & Douyin (Home Sidebar; Profile) & 16 & 9.47\% \\
+Content Creation & Douyin (Content Creation) & 15 & 8.88\% \\
+Music & Qishui Music & 14 & 8.28\% \\
+Maps \& Mobility & Amap (Gaode Map) & 14 & 8.28\% \\
+Digital Reading & Fanqie Novel & 11 & 6.51\% \\
+News \& Information & Toutiao & 10 & 5.92\% \\
+Live Streaming & Douyin (Live) & 8 & 4.73\% \\
+\midrule
+\textbf{Total} & \textbf{10 applications / 10 application-level UTGs} & \textbf{169} & \textbf{100.00\%} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{Metric Calculation Details}
+\label{app:metric_details}
+
+This appendix gives the detailed calculation rules for the metrics used in GraceBench.
+Let \(G_\tau=(V_\tau,E_\tau)\) be the task subgraph for task \(\tau\), and let \(E_{\mathrm{req}}\subseteq E_\tau\) be the set of required task transitions.
+After evaluating an execution trace, GraceBench identifies the set of missing required edges \(M_\tau\subseteq E_{\mathrm{req}}\), and the number of completed required edges is
+\begin{equation}
+C_{\mathrm{req}}^\tau = |E_{\mathrm{req}}| - |M_\tau|.
+\end{equation}
+Let \(\mathcal{I}_\tau\) denote the scorable action steps in the aligned trajectory, excluding \texttt{WAIT} and \texttt{COMPLETE}.
+
+\paragraph{Success Rate.}
+Success rate is the proportion of runs marked successful in the frozen per-trajectory evaluation summaries.
+For each task,
+\begin{equation}
+SR_\tau = \mathbf{1}[\text{the evaluation summary reports task success}],
+\end{equation}
+The task-success labels are taken directly from the supplied summaries and preserved throughout aggregation and post-hoc analysis.
+The benchmark-level success rate is
+\begin{equation}
+SR = \frac{1}{N}\sum_{\tau=1}^{N} SR_\tau .
+\end{equation}
+
+\paragraph{Completion Rate.}
+Completion rate measures the fraction of task-required transitions completed by the agent:
+\begin{equation}
+CR_\tau = \frac{C_{\mathrm{req}}^\tau}{|E_{\mathrm{req}}|}.
+\end{equation}
+We report macro-averaged CR over all evaluated tasks.
+
+When multiple complete legal paths satisfying the same goal and constraints are predefined, the evaluator uses reviewed states and transitions to select the compatible path and computes CR from its completed and total required transitions.
+If only a common prefix is identified, its completed required-transition count is divided by the arithmetic mean of the compatible paths' full required-transition counts.
+
+For each compatible path \(p\), \(N_p\) is its total required-transition count and \(C_p\) its confirmed completed count; Algorithm~\ref{alg:completion_rate} summarizes the two cases.
+
+\begin{algorithm}[H]
+\caption{CR calculation with a selected path or common prefix}
+\label{alg:completion_rate}
+\small
+\begin{algorithmic}[1]
+\Require Reviewed trajectory \(T'\), predefined complete legal paths \(\mathcal{P}_\tau\)
+\Require Execution identifies one path or only shared-prefix progress
+\State \((\mathcal{P}_\tau^*,\{C_p\})\gets\Call{MatchConfirmedTransitions}{T',\mathcal{P}_\tau}\)
+\If{\(|\mathcal{P}_\tau^*|=1\)}
+    \State \(p\gets\) the sole compatible path in \(\mathcal{P}_\tau^*\)
+    \State \(C\gets C_p\); \(D\gets N_p\)
+\Else \Comment{Only common-prefix progress is confirmed}
+    \State \(C\gets\) confirmed completed required transitions in the common prefix
+    \State \(D\gets |\mathcal{P}_\tau^*|^{-1}\sum_{p\in\mathcal{P}_\tau^*}N_p\)
+\EndIf
+\State \Return \(CR_\tau=C/D\)
+\end{algorithmic}
+\end{algorithm}
+
+\paragraph{Deviation Rate.}
+Deviation rate measures the fraction of scorable steps labeled as \diaglabel{deviation}:
+\begin{equation}
+DR_\tau = \frac{|\{t\in \mathcal{I}_\tau : \ell_t=\diaglabel{deviation}\}|}{|\mathcal{I}_\tau|}.
+\end{equation}
+We report macro-averaged DR over all evaluated tasks.
+
+\paragraph{Loop Burden Rate.}
+Let \(L_\tau\) be the set of steps covered by detected loop events in task \(\tau\).
+Let \(\mathcal{D}_\tau\) denote all decision steps except \texttt{COMPLETE}; unlike \(\mathcal{I}_\tau\), it includes \texttt{WAIT}, since repeated waiting can consume the interaction budget.
+For a trajectory with at least one loop, the loop step rate is
+\begin{equation}
+LBR_\tau = \frac{|L_\tau|}{|\mathcal{D}_\tau|}.
+\end{equation}
+In the main results, loop burden is aggregated only over trajectories where a loop occurs:
+\begin{equation}
+LBR = \frac{\sum_{\tau: |L_\tau|>0} |L_\tau|}{\sum_{\tau: |L_\tau|>0} |\mathcal{D}_\tau|}.
+\end{equation}
+
+\paragraph{Recovery Success Rate.}
+A recovery opportunity begins when the agent enters an off-path state.
+For task \(\tau\), let \(N_{\mathrm{dev}}^\tau\) be the number of deviation episodes and \(N_{\mathrm{succ}}^\tau\) be the number of episodes that successfully return to the task subgraph.
+When \(N_{\mathrm{dev}}^\tau>0\),
+\begin{equation}
+RSR_\tau = \frac{N_{\mathrm{succ}}^\tau}{N_{\mathrm{dev}}^\tau}.
+\end{equation}
+Tasks without recovery opportunities are excluded from aggregate recovery analysis.
+The reported RSR pools successful episodes and opportunities across applicable tasks, rather than averaging their individual ratios.
+
+\paragraph{Average Recovery Latency.}
+For each successful recovery episode \(i\), recovery latency is the number of steps from the first deviation step to the step where the trajectory returns to the task subgraph:
+\begin{equation}
+\mathrm{latency}_i = t_i^{\mathrm{rec}} - t_i^{\mathrm{dev}}.
+\end{equation}
+ARL is averaged over successful recovery episodes:
+\begin{equation}
+ARL = \frac{1}{N_{\mathrm{succ}}}\sum_{i=1}^{N_{\mathrm{succ}}} \mathrm{latency}_i .
+\end{equation}
+
+\paragraph{Recovery Ability.}
+Recovery ability combines recovery success and recovery speed.
+For each recovery opportunity \(i\), the contribution is
+\begin{equation}
+c_i =
+\begin{cases}
+\frac{1}{\max(1,\mathrm{latency}_i)}, & \text{if recovered},\\
+0, & \text{otherwise}.
+\end{cases}
+\end{equation}
+For a task with \(N_{\mathrm{dev}}^\tau>0\),
+\begin{equation}
+RA_\tau = \frac{1}{N_{\mathrm{dev}}^\tau}\sum_{i=1}^{N_{\mathrm{dev}}^\tau} c_i .
+\end{equation}
+As with RSR, tasks without recovery opportunities are treated as not applicable rather than assigned a perfect recovery score.
+The reported RA pools the contributions \(c_i\) across all episodes and divides by the total recovery-opportunity count.
+
+\section{Post-hoc Diagnostic Ablations}
+\label{app:diagnostic_ablations}
+\paragraph{Dataset scope and reproducibility.}
+Every trajectory-level analysis in the main text and this appendix starts from the same 3,718 records: eleven models, 169 tasks, and two instruction conditions.
+Outcome and metric-availability restrictions define the explicitly reported supports within this full dataset.
+The completed reruns of 78 error-ended and 10 invalid-startup cases are included under the same reconciliation rules used for the main analysis.
+The analyses use the task identities, instructions, process metrics, count denominators, and reported SR labels in the per-trajectory evaluation records.
+Agreement between automatic labels and final human reference labels is assessed separately in Appendix~\ref{app:empirical_validation}.
+The remainder of this appendix provides the supporting analyses referenced in Section~\ref{sec:experiments}, including outcome-stratified instability, instruction effects, outcome-controlled comparisons, cross-task model consistency, recovery relevance, and predictive-cost ablations.
+
+\paragraph{Outcome-stratified process instability.}
+Table~\ref{tab:outcome_process_comparison} provides the full comparison summarized in Section~\ref{sec:failure_patterns}.
+\begin{table}[t]
+\centering\scriptsize
+\setlength{\tabcolsep}{4pt}
+\caption{Process instability by final task outcome across all 3,718 trajectories. Gaps are unsuccessful minus successful. DR is averaged over all trajectories; loop incidence is the fraction of trajectories containing a loop; LBR is computed only over trajectories in which a loop occurs; RA is computed only over trajectories with recovery opportunities.}
+\label{tab:outcome_process_comparison}
+\begin{tabular}{@{}lrrrrrr@{}}
+\toprule
+& \multicolumn{3}{c}{Detailed instruction} & \multicolumn{3}{c}{Concise instruction} \\
+\cmidrule(lr){2-4}\cmidrule(lr){5-7}
+Metric & \multicolumn{1}{c}{Success} & \multicolumn{1}{c}{Failure} & \multicolumn{1}{c}{Gap} & \multicolumn{1}{c}{Success} & \multicolumn{1}{c}{Failure} & \multicolumn{1}{c}{Gap} \\
+\midrule
+DR & 0.0889 & 0.3067 & +0.2178 & 0.1412 & 0.3618 & +0.2206 \\
+Loop incidence & 0.2066 & 0.6525 & +0.4459 & 0.2748 & 0.6520 & +0.3772 \\
+LBR & 0.4257 & 0.6390 & +0.2133 & 0.4840 & 0.6142 & +0.1302 \\
+RA & 0.7285 & 0.5668 & -0.1618 & 0.6394 & 0.5918 & -0.0476 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Instruction Granularity}
+\paragraph{Detailed guidance improves path coverage and reduces deviation.}
+Across 1,859 matched model--task pairs, detailed and concise instructions yield 639 and 655 successes.
+The concise-minus-detailed SR difference is 0.0086 (95\% interval [-0.0194, 0.0371]), whereas the CR difference is -0.0301 (interval [-0.0460, -0.0145]) and the DR difference is 0.0522 (interval [0.0332, 0.0719]).
+Thus detailed instructions improve required-path coverage in this cohort, while evidence for an agent-success difference remains inconclusive.
+Final-state success and prescribed-path coverage are different estimands: a task can reach its target without completing every reference transition.
+Figure~\ref{fig:complete_instruction} shows that effects vary by model, and Table~\ref{tab:instruction_deltas} preserves every reported model's direction.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\linewidth]{figures/complete_instruction_effects.pdf}
+\caption{\textbf{Instruction effects across all eleven models.} Concise-minus-detailed SR and CR, with task-cluster 95\% intervals. Each model has 169 pairs; the pooled estimate has 1,859 pairs. All 88 replacement runs are selected before pairing.}
+\label{fig:complete_instruction}
+\end{figure}
+
+\begin{table}[t]
+\centering\scriptsize
+\setlength{\tabcolsep}{4pt}
+\caption{Concise-minus-detailed differences from the displayed four-decimal aggregates in Table~\ref{tab:main_results}. Paired intervals in Figure~\ref{fig:complete_instruction} use the complete per-trajectory records for all eleven models.}
+\label{tab:instruction_deltas}
+\begin{tabular}{@{}lrrrrr@{}}
+\toprule
+Model & $\Delta$SR & $\Delta$CR & $\Delta$DR & $\Delta$LBR & $\Delta$RA\\
+\midrule
+UI-TARS-1.5-7B & +0.0532 & +0.0687 & -0.0061 & -0.0561 & -0.0004 \\
+GUI-Owl-1.5-8B-Instruct & +0.0710 & -0.0010 & +0.0501 & -0.0518 & -0.0163 \\
+DeepSeek-V4.1-Flash & -0.1006 & -0.0936 & +0.0780 & +0.0173 & +0.0418 \\
+Qwen3.8-Max & +0.0355 & -0.0354 & +0.0043 & +0.0158 & +0.0850 \\
+Qwen3.8-27B & -0.0474 & -0.0684 & +0.0621 & +0.0120 & -0.0293 \\
+GLM-5.3-Flash & +0.0296 & -0.0628 & +0.0560 & -0.0181 & -0.0045 \\
+Qwen3.8-Flash & +0.0533 & +0.0962 & +0.0551 & -0.1098 & +0.1359 \\
+GPT-5.6 Sol & +0.0000 & -0.1127 & +0.0633 & +0.0876 & +0.0071 \\
+GPT-5.5 & -0.0237 & -0.0927 & +0.0898 & +0.0652 & -0.0180 \\
+Gemini 3.1 Flash Lite & +0.0533 & +0.0103 & +0.0689 & -0.0087 & -0.0673 \\
+Gemini 3.5 Flash & -0.0296 & -0.0398 & +0.0532 & -0.0077 & -0.0334 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\paragraph{Estimands and pairing.}
+All paired differences are concise minus detailed.
+CR and DR compare task-level scores; opportunity-dependent LBR and RA are compared only where both members are applicable, and those paired means differ from the pooled denominator-weighted leaderboard estimands.
+
+Among 1,859 pairs, 426 succeed in both conditions, 229 only in concise, 213 only in detailed, and 991 in neither.
+The both-success comparisons cover 123 tasks.
+Bootstrap samples draw all 169 task IDs with replacement, 10,000 times (seed 20260923), retaining all eligible records for each sampled task.
+The intervals use the 2.5th and 97.5th percentiles and condition on this model set; they do not estimate run-to-run device variation.
+
+\begin{table}[t]\centering\small
+\caption{Paired process changes when both descriptions succeed. Opportunity-dependent comparisons use their own common support.}
+\label{tab:both_success}
+\begin{tabular}{@{}lrrr@{}}\toprule
+Measure & Pairs & Mean change & 95\% task-cluster interval\\\midrule
+DR & 426 & 0.0467 & [0.0236, 0.0713] \\
+Loop incidence & 426 & 0.0423 & [-0.0072, 0.0922] \\
+LBR & 34 & 0.0339 & [-0.0653, 0.1232] \\
+RA & 96 & -0.0911 & [-0.1717, -0.0133] \\
+CR & 426 & -0.0591 & [-0.0879, -0.0325] \\
+\bottomrule\end{tabular}
+\end{table}
+
+\paragraph{Composition and reference-length sensitivity.}
+We repeat the pooled paired estimates after excluding each model and each scenario in turn.
+The following ranges summarize point estimates, not uncertainty intervals.
+
+\begin{table}[t]\centering\small
+\caption{Leave-one-group-out sensitivity of concise-minus-detailed effects.}
+\label{tab:composition}
+\begin{tabular}{@{}lrrr@{}}\toprule
+Excluded unit & SR range & CR range & DR range\\\midrule
+One model & [0.0024, 0.0195] & [-0.0427, -0.0218] & [0.0485, 0.0581] \\
+One scenario & [-0.0057, 0.0183] & [-0.0365, -0.0153] & [0.0345, 0.0598] \\
+\bottomrule\end{tabular}
+\end{table}
+
+All 26 composition checks retain a negative CR interval and a positive DR interval; all SR intervals cross zero.
+We also split tasks by reference path length at six steps, without choosing the cut to maximize an observed effect.
+Shorter paths (at most six steps) have 880 pairs and a CR change of -0.0078 with interval [-0.0329, 0.0167].
+Longer paths have 979 pairs and a CR change of -0.0502 with interval [-0.0701, -0.0305].
+
+The longer-path interval favors detailed coverage, whereas the shorter-path interval crosses zero; the difference between subgroup effects is not itself tested.
+Scenario estimates are exploratory, have heterogeneous sample sizes, and are not selected as independent confirmatory tests.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\linewidth]{figures/complete_scenario_effects.pdf}
+\caption{\textbf{Scenario-specific paired instruction effects.} All eleven models are included. Intervals resample task clusters; small scenarios have correspondingly less precise estimates. These comparisons are exploratory and unadjusted for multiplicity.}
+\label{fig:scenario_effects}
+\end{figure}
+
+\subsection{Outcome-Controlled Stability Comparisons}
+\paragraph{Outcome-controlled pair construction and sensitivity.}
+For each task and condition, let $k$ of the eleven models succeed.
+This stratum contributes $\binom{k}{2}+\binom{11-k}{2}$ within-outcome unordered model pairs.
+We require a CR gap at most 0.00005 for exact stored-precision matching and require both values of each compared process metric.
+We sweep CR tolerances 0.00005, 0.05, and 0.10, and process-gap thresholds 0.10, 0.20, and 0.30.
+The resulting 54 outcome--metric--threshold settings use the same source records.
+For the primary threshold, task-cluster intervals retain all dependent model pairs from each sampled task.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\linewidth]{figures/diagnostic_matched_pair_analysis.pdf}
+\caption{\textbf{Outcome-controlled process diagnostics on all 3,718 trajectories.} (a) Exact-CR matched pairs with process gap at least 0.2000; bars distinguish successful and failed pairs and whiskers are task-cluster 95\% intervals. (b) Upper triangle: common-support Spearman correlation; lower triangle: residual correlation controlling task, model, condition, SR, and CR. (c--d) Threshold sensitivity for exact-CR matched pairs; shaded bands show task-cluster 95\% bootstrap intervals.}
+\label{fig:diagnostic_matched_pairs}
+\end{figure}
+
+\begin{table}[t]\centering\small
+\caption{Exact-CR matched pairs with process gap at least 0.2000. Pair counts are not independent sample sizes; intervals cluster by task.}
+\label{tab:matched_support}
+\begin{tabular}{@{}llrrr@{}}\toprule
+Outcome & Metric & Large / eligible & Fraction & 95\% interval\\\midrule
+Success & DR & 410/1779 & 0.2305 & [0.1815, 0.2806] \\
+Success & LBR & 42/101 & 0.4158 & [0.2778, 0.5333] \\
+Success & RA & 153/287 & 0.5331 & [0.4492, 0.6227] \\
+Failure & DR & 926/1939 & 0.4776 & [0.4417, 0.5128] \\
+Failure & LBR & 425/856 & 0.4965 & [0.4567, 0.5348] \\
+Failure & RA & 860/1444 & 0.5956 & [0.5613, 0.6298] \\
+\bottomrule\end{tabular}
+\end{table}
+
+A stricter descriptive search holds the other two metric gaps at most 0.0500 while requiring the target gap at least 0.2000 and exact CR.
+It yields 6 DR pairs, 16 LBR pairs, and 7 RA pairs.
+This demonstrates that individual metrics can distinguish some otherwise similar records, without establishing causal isolation.
+The common-support correlation analysis includes 1,447 trajectories on 169 tasks; using the same support avoids conflating metric association with different missingness patterns.
+
+\subsection{Cross-task Model Consistency}
+\label{app:model_consistency}
+Table~\ref{tab:model_consistency} uses all 3,718 records without selecting on SR or CR.
+We generate 1,000 partitions with seed 20260926, stratifying by scenario and reference length (at most six versus more than six steps); all models and both instructions for a task remain in the same subset.
+Each subset independently aggregates DR over tasks, LBR over loop-containing trajectories, RSR and RA over recovery opportunities, and ARL over successful recoveries.
+Unavailable scores are not replaced by zero.
+The reported ranges describe sensitivity to task partitioning, not uncertainty from independent repeated experiments.
+For the random-ranking baseline, we hold all split-specific rankings fixed and apply one shared random permutation of subset-B model identities across all 1,000 partitions, preserving their dependence.
+The one-sided permutation \(p\)-value is the fraction of 200,000 permutations (seed 20260927) whose mean cross-subset Spearman correlation is at least the observed value.
+All ten metric--condition tests remain significant after Bonferroni correction.
+Restricting RA to episodes initiated by \texttt{off\_path} yields mean rank correlations of 0.4388 and 0.7760 under detailed and concise instructions, respectively, reinforcing the dependence of recovery rankings on opportunity composition.
+
+\begin{table}[H]
+\centering
+\setlength{\tabcolsep}{3.5pt}
+\caption{\textbf{Cross-task reproducibility of model profiles.} Mean Spearman $\rho$ between eleven-model rankings on disjoint task subsets over 1,000 stratified 84/85-task partitions (higher is more reproducible); brackets show the central 95\% of partitions, not confidence intervals. One-sided $p$-values use 200,000 model-identity permutations; all remain significant after Bonferroni correction over ten tests.}
+\label{tab:model_consistency}
+\begin{tabular}{@{}lcccc@{}}
+\toprule
+Metric & Detailed \(\rho\) & Permutation \(p\) & Concise \(\rho\) & Permutation \(p\) \\
+\midrule
+DR & 0.9516 {\scriptsize [0.8636, 0.9909]} & \(<0.0001\) & 0.9228 {\scriptsize [0.8182, 0.9727]} & \(<0.0001\) \\
+LBR & 0.9284 {\scriptsize [0.8182, 0.9909]} & \(<0.0001\) & 0.8381 {\scriptsize [0.6727, 0.9636]} & 0.0001 \\
+\midrule
+RSR & 0.8100 {\scriptsize [0.6182, 0.9364]} & 0.0002 & 0.8269 {\scriptsize [0.7091, 0.9364]} & 0.0002 \\
+ARL & 0.5816 {\scriptsize [0.2455, 0.8727]} & 0.0042 & 0.5880 {\scriptsize [0.1998, 0.8636]} & 0.0039 \\
+RA & 0.5983 {\scriptsize [0.3000, 0.8818]} & 0.0029 & 0.8508 {\scriptsize [0.6361, 0.9636]} & \(<0.0001\) \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Outcome Relevance of Timely Recovery}
+\label{app:recovery_outcome_relevance}
+\paragraph{Matched recovery-window analysis.}
+We test whether a labeled recovery event is associated with eventual task completion after an actual path deviation.
+For each trajectory, we take the first \texttt{off\_path} episode whose zero-indexed onset is at most step 9 and observe the next three decisions, excluding terminal-mismatch starts and isolated recovery labels.
+This produces 2,230 eligible trajectories over all 169 tasks.
+We match trajectories by task, instruction condition, three-step onset bin, and prior-progress bin, retain strata containing both a return and a non-return, and apply overlap weights.
+Among the resulting 1,035 trajectories over 134 tasks, the weighted SR is 0.2591 for a return within three decisions and 0.1275 without one, a difference of 0.1316 with a 95\% task-cluster interval of [0.0800, 0.1829].
+
+\paragraph{Adjusted association and sensitivity.}
+On all 2,230 eligible trajectories, a linear probability analysis controlling task--condition and model fixed effects, onset bin, and prior-progress bin estimates an SR difference of 0.1021 [0.0604, 0.1438].
+As Figure~\ref{fig:recovery_outcome_relevance} shows, the estimate remains positive when requiring all three subsequent decisions to be observed or restricting onset to step 6 or earlier.
+This consistency connects timely path return to a consequential task outcome, while the observational design leaves naturally occurring error difficulty uncontrolled.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\linewidth]{figures/recovery_outcome_relevance.pdf}
+\caption{\textbf{Timely path return is associated with task success.} (a) Overlap-weighted SR after matching task, instruction condition, deviation-onset bin, and prior-progress bin. (b) Adjusted SR differences under onset and observation-window restrictions; points control task--condition and model fixed effects, onset bin, and prior progress, and whiskers are 95\% task-cluster intervals.}
+\label{fig:recovery_outcome_relevance}
+\end{figure}
+
+\paragraph{Interpretation boundary.}
+Return is neither sufficient for task success nor an isolated validation of the RA latency weighting: among 1,301 trajectories that recovered from every observed \texttt{off\_path} opportunity, only 408 eventually succeeded (SR=0.3136).
+After controlling whether a return occurred, a 0.1 increase in the local reciprocal-latency score is associated with an SR difference of 0.0047 [-0.0039, 0.0133].
+The experiment therefore supports the outcome relevance of timely return, but not a causal effect, an optimal latency function, or a common-error-start ranking of general recovery competence.
+
+\subsection{Grouped predictive ablation}
+\label{app:cost_ablation}
+The availability-aware baseline $B$ contains SR, CR, model, instruction condition, scenario, expected task length, graph depth, loop occurrence, and recovery-opportunity occurrence.
+The full model is $F=B\cup\{\mathrm{DR},\mathrm{LBR},\mathrm{RA}\}$.
+We fit ridge regression with fixed $\alpha=10$ to $\log(1+\mathrm{duration})$ and executed steps.
+All 3,718 records have valid target metadata; no success-only selection is applied.
+Five-fold cross-validation is repeated over three fixed task-level splits.
+All models and both conditions for a task stay in one fold, and categorical encoding and standardization are fitted only on training folds.
+An unavailable LBR or RA is encoded as zero only for regression, with availability indicators included on both sides of each comparison.
+Intervals resample fixed cross-fitted loss differences by task, without refitting during bootstrap.
+They quantify variation over tasks for the fitted procedure, rather than training-instability uncertainty.
+Adding all three process metrics reduces cross-validated MSE relative to the availability-aware baseline by 0.1504 for steps and 0.1166 for log duration.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\linewidth]{figures/diagnostic_cost_ablation.pdf}
+\caption{\textbf{Grouped predictive ablation on all 3,718 records.} Points show baseline MSE minus augmented-model MSE; positive values favor the augmentation. Whiskers are 95\% task-cluster intervals. Labels give relative MSE reduction as decimals. Blue rows add one metric to the availability-aware baseline; green rows add an omitted metric back to the other two.}
+\label{fig:diagnostic_cost_ablation}
+\end{figure}
+
+\begin{table}[H]\centering\scriptsize
+\caption{Conditional leave-one-out gains. Relative gains are decimals; absolute MSE units differ between targets.}
+\label{tab:loo_gains}
+\begin{tabular}{@{}llrrr@{}}\toprule
+Target & Added metric & Relative gain & MSE reduction & 95\% interval\\\midrule
+Log duration & DR & 0.0336 & 0.0040 & [0.0015, 0.0065] \\
+Log duration & LBR & 0.0431 & 0.0052 & [0.0033, 0.0071] \\
+Log duration & RA & 0.0642 & 0.0079 & [0.0057, 0.0103] \\
+Steps & DR & 0.0571 & 0.4599 & [0.2865, 0.6385] \\
+Steps & LBR & 0.0416 & 0.3296 & [0.2165, 0.4413] \\
+Steps & RA & 0.0929 & 0.7780 & [0.5955, 0.9621] \\
+\bottomrule\end{tabular}
+\end{table}
+
+All six leave-one-out intervals lie above zero.
+The standalone DR duration addition instead has MSE reduction 0.0006 with interval [-0.0007, 0.0019].
+This negative result distinguishes standalone utility from conditional complementarity and is retained.
+
+\paragraph{Interpretation and remaining limitation.}
+Equal agent success outcomes and path coverage do not determine process quality; matched comparisons, threshold sensitivity, common-support associations, and conditional cost gains provide complementary evidence.
+These analyses alone do not establish annotation accuracy, prove statistical independence, or identify uniquely optimal metric definitions; Appendix~\ref{app:empirical_validation} separately measures agreement between automatic labels and final human reference labels on the audit sample.
+Duration can reflect inference speed, device, and collection period; step counts are mathematically related to DR/LBR denominators.
+RA is conditional on naturally occurring recovery opportunities and their difficulty, remaining budget, and error mixture.
+All bootstrap comparisons are exploratory and unadjusted for multiple testing.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\linewidth]{figures/complete_all_model_overview.pdf}
+\caption{\textbf{All eleven models in the full dataset.} Detailed and concise SR, CR, DR, and LBR recomputed from the same 3,718 per-trajectory records used throughout the experiments.}
+\label{fig:all_model_overview}
+\end{figure}
+
+\section{Automatic UTG Exploration Details}
+\label{app:utg_exploration}
+
+\paragraph{Agent--harness decomposition.}
+Our explorer is not a fixed-path crawler.
+It separates semantic decisions from deterministic device operations: an agent identifies the current GUI state, selects business-relevant actions, and assigns stable state names, while an external harness performs evidence capture, action execution, graph serialization, risk gating, and consistency checks.
+This design allows the same execution protocol to cover heterogeneous applications without encoding app-specific navigation paths in the runtime.
+Before exploration, we perform a short reconnaissance pass and define an application-specific value spine, such as search--product--cart for shopping, feed--playback--comments for media, or book detail--reader--table of contents for reading applications.
+Low-value settings branches are expanded only after the value spine has been covered.
+
+\begin{algorithm}[t]
+\caption{Evidence-grounded construction of an application-level UTG}
+\label{alg:utg_exploration}
+\small
+\begin{algorithmic}[1]
+\Require Android device \(d\), safety policy \(R\), value-spine targets \(H\)
+\Ensure Reviewed UTG \(G=(V,E)\) with state/action evidence
+\State Initialize \(G\), pending queue \(Q\), and current state \(v\)
+\State \(o \gets \Call{Observe}{d, 2\text{ s}}\)
+\While{\(\neg\Call{Stop}{G,Q,H}\)}
+    \State \(C_{\mathrm{tap}}, C_{\mathrm{swipe}} \gets \Call{ExtractCandidates}{o.\mathrm{xml}}\)
+    \State \(\hat{v} \gets \Call{AgentClassify}{o, C_{\mathrm{tap}}, C_{\mathrm{swipe}}}\)
+    \State \(v \gets \Call{MatchOrCreate}{G,\hat{v},o}\); \(\Call{AttachEvidence}{v,o}\)
+    \State \(A \gets \Call{AgentPropose}{v,C_{\mathrm{tap}},C_{\mathrm{swipe}},H}\)
+    \ForAll{\(a\in A\)}
+        \If{\(\Call{ViolatesPolicy}{a,R}\)}
+            \State \(\Call{AddBoundary}{G,v,a,\textsc{defer}}\)
+        \ElsIf{\(\neg\Call{MountGuard}{v,a}\)}
+            \State \(\Call{Block}{a,\textsc{needs-review}}\)
+        \Else
+            \State \(\Call{AttachPendingEdge}{G,v,a}\); \(\Call{Push}{Q,a}\)
+        \EndIf
+    \EndFor
+    \State \(Q \gets \Call{RankPending}{Q}\)
+    \If{\(\Call{NoEligibleAction}{Q}\)}
+        \State \textbf{break}
+    \EndIf
+    \State \(a^\star \gets \Call{AgentSelect}{Q}\); \(\Call{ExecuteOne}{d,a^\star}\)
+    \State \(o' \gets \Call{Observe}{d, 2\text{ s}}\)
+    \If{\(\Call{Transient}{o'}\)}
+        \State \(o' \gets \Call{Observe}{d,\text{extended wait}}\)
+    \EndIf
+    \State \(v' \gets \Call{AgentVerify}{o',a^\star}\)
+    \State \(\Call{ResolveTransition}{G,v,a^\star,v',o'}\); \(\Call{Reconcile}{G}\)
+    \State \(o\gets o'\); \(v\gets v'\)
+\EndWhile
+\State \Return \(\Call{ManualReviewAndDeduplicate}{G}\)
+\end{algorithmic}
+\end{algorithm}
+
+\paragraph{Observation and evidence capture.}
+The default observation waits \(2\) seconds for the interface to stabilize and then records three synchronized evidence sources through ADB~\citep{androiddevelopers2026adb}:
+(i) a lossless PNG screenshot using \texttt{exec-out screencap -p};
+(ii) the focused package and Activity from \texttt{dumpsys window}; and
+(iii) a UI hierarchy from \texttt{uiautomator dump}, with a compressed-dump fallback.
+For asynchronous transitions such as opening a reader or a media detail page, the agent requests a second observation with an extended wait rather than treating an intermediate loading frame as a state.
+Each observation is stored as a JSON record together with its screenshot and XML paths, timestamp, visible text, candidate controls, scrollable regions, and hashes.
+The files are indexed as \texttt{step\_XXXX\_<label>} so every graph update can be traced to the original evidence.
+
+\paragraph{State signatures and matching.}
+The XML parser removes invalid regions smaller than \(6\times6\) pixels and deduplicates controls by label and center coordinates quantized to eight-pixel cells.
+At most 60 tap candidates, 24 stable controls, and 12 scrollable regions are retained per observation.
+Personalized strings containing long numbers, prices, popularity counts, usernames, or other volatile values are excluded from the stable-control set.
+The harness computes a 16-hex-character screenshot hash from the PNG and a structural hash from
+\[
+(\text{Activity},\ \text{node count},\ \text{clickable count},\ \text{first 18 stable controls}).
+\]
+These SHA-1-based hashes are deterministic identity hints, not security primitives.
+The agent first supplies a stable semantic state name; when several nodes share that normalized name, the harness resolves the anchor using exact screenshot hash (\(+160\)), exact structural hash (\(+120\)), matching Activity (\(+100\)), pending status (\(+80\)), and existing evidence/children.
+An Activity conflict incurs a \(-40\) penalty.
+The final merge decision also checks modal presence, scroll position, selected tab, and semantic role, preventing visually different sheets or scrolled detail states from being merged solely because they share an Activity.
+
+\paragraph{Candidate generation and prioritization.}
+For an XML control \(c\), the initial tap score is
+\begin{equation}
+s_{\mathrm{tap}}(c)=
+8\mathbb{I}_{\mathrm{clickable}}+
+5\mathbb{I}_{\mathrm{labeled}}+
+6\sum_{k\in K_H}\mathbb{I}[k\in \mathrm{label}(c)]
+-12\mathbb{I}_{\mathrm{risk}},
+\end{equation}
+where \(K_H\) contains high-value concepts such as search, playback, comments, filters, lists, reading, and scrolling.
+The parser also converts every \texttt{scrollable=true} region into directional swipe candidates.
+Vertical regions produce up/down actions, horizontal regions produce left/right actions, and reader pages receive page-turn candidates when XML does not expose a scrollable container.
+Swipes are therefore first-class graph edges rather than fallback actions.
+
+The pending-action queue ranks unresolved edges by
+\begin{equation}
+\begin{split}
+s_{\mathrm{plan}}(a)={}&10n_H(a)+w_{\mathrm{priority}}
++18\mathbb{I}_{\mathrm{swipe}}
++4\mathbb{I}_{\mathrm{up/left}}\\
+&-100\mathbb{I}_{\mathrm{risk}}
+-80\mathbb{I}_{\mathrm{needs\ review}}
+-15\mathbb{I}_{\mathrm{recollect}},
+\end{split}
+\end{equation}
+with \(w_{\mathrm{priority}}\in\{30,20,5,-10\}\) for critical, high, normal, and low priorities.
+The queue is advisory: the agent selects one action after checking current visual evidence and business value.
+The harness then executes exactly one tap, swipe, back, or text-input action.
+A swipe lasts 420\,ms and is constrained to the observed scrollable bounds when available; otherwise it uses a screen-relative fallback region.
+
+\paragraph{Graph update and online mount guard.}
+In the serialized tree projection, each conceptual UTG edge is represented as
+\(\text{state}\rightarrow\text{action record}\rightarrow\text{state}\); in the graph definition, the action remains an edge attribute.
+Action records store \texttt{gesture}, \texttt{direction}, \texttt{bounds}, \texttt{priority}, \texttt{status}, and \texttt{risk}; state and action records both retain screenshot, XML, Activity, structural hash, and observation path.
+Before a pending edge enters the normal queue, a lightweight mount guard checks the current parent, proposed action, target state, and sibling context.
+For example, player-only actions such as comments or episode selection cannot be mounted directly under a search/ranking list, and closing one overlay should not transition directly to an unrelated overlay.
+A failed check writes \texttt{mount\_check.status=needs\_review}, sets \texttt{blocked=true}, marks the target \texttt{needs\_reobserve=true}, and removes it from the normal pending queue.
+This local guard runs online; a full-tree audit is reserved for completed value-spine milestones and final delivery.
+
+\paragraph{Safety and termination.}
+The execution gate uses both explicit metadata and lexical redline categories covering payment, order submission, recharge, withdrawal, authentication, authorization, external sharing, publishing, and account-asset mutations.
+A risky entry may be represented as a boundary edge with \texttt{risk=true} and \texttt{status=defer}, but the side-effecting confirmation is not executed.
+Search submission and filter application are explicitly treated as safe exceptions.
+After each verified transition, reconciliation marks an action \texttt{done} only when every non-risk target has evidence or explored children; blocked, risky, and deferred edges remain unresolved by design.
+Exploration stops when the application value spine has been covered and the remaining queue contains only risky, blocked, duplicate, or low-value branches.
+Finally, we manually review state names and evidence, deduplicate equivalent states, verify return transitions, and synchronize the canonical graph with its visualization copy.
+
+\subsection{UTG Structural Coverage}
+\label{app:utg_structural_coverage}
+
+Table~\ref{tab:utg_structural_coverage} reports an auditable inventory of the final normalized UTGs.
+Canonicalization maps 3,265 collected state observations to 2,909 canonical GUI states by merging viewport-only or dynamic-content duplicates while preserving task-relevant differences in modal state, selected tab, scroll position, and semantic role.
+An observed transition is a unique \((\text{source state},\text{action label},\text{target state})\) triple for which both endpoints have canonical-state mappings.
+We exclude 83 unresolved target observations from the transition counts rather than treating them as verified graph edges.
+A branch state has at least two distinct outgoing action--target pairs.
+
+\begin{table}[H]
+\centering
+\scriptsize
+\setlength{\tabcolsep}{3.2pt}
+\caption{\textbf{Structural coverage of the ten application-level UTGs.}
+States are canonical GUI states; transitions are distinct observed action-conditioned edges; branch states expose at least two distinct outgoing action--target pairs.
+Task steps are computed from the 169 curated reference paths and include the cold start as one action.}
+\label{tab:utg_structural_coverage}
+\begin{tabular}{@{}lrrrrr@{}}
+\toprule
+Application & Tasks & States & Transitions & Branch states & Mean / max steps \\
+\midrule
+Douyin & 63 & 827 & 763 & 91 & 6.60 / 11 \\
+Dianping & 12 & 206 & 237 & 29 & 9.25 / 10 \\
+Douyin Mall & 12 & 268 & 311 & 41 & 6.42 / 12 \\
+Fanqie Novel & 11 & 312 & 361 & 38 & 8.00 / 15 \\
+Amap & 14 & 171 & 189 & 33 & 7.14 / 9 \\
+Hongguo & 14 & 370 & 399 & 47 & 8.93 / 11 \\
+Qishui Music & 14 & 145 & 162 & 13 & 6.21 / 9 \\
+TikTok & 9 & 163 & 177 & 19 & 7.33 / 13 \\
+Toutiao & 10 & 137 & 148 & 24 & 6.20 / 8 \\
+Xiaohongshu & 10 & 310 & 369 & 39 & 5.40 / 9 \\
+\midrule
+\textbf{Total} & \textbf{169} & \textbf{2,909} & \textbf{3,116} & \textbf{374} & \textbf{7.02 / 15} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The inventory confirms that every benchmark application is represented by a nontrivial reviewed graph and that the task suite is supported by 3,116 observed transitions and 374 decision-bearing branch states.
+Together with the per-task path lengths, these statistics support structural coverage adequacy within GraceBench's declared task and safety scope.
+They do not imply exhaustive coverage of all functionality exposed by the underlying applications.
+\paragraph{Task-level state support.}
+We further measure how much local graph structure supports each modeled task.
+For task \(\tau\), let \(S_\tau\) be the union of existing canonical GUI states matched to its curated expert path.
+Where multiple route witnesses exist, we retain the nonredundant routes that satisfy the instruction's explicit entry constraints.
+Action-only endpoints and task states without a corresponding canonical state do not create synthetic nodes.
+We define the undirected one-hop closure over the UTG transitions as
+\begin{equation}
+N_1(S_\tau)=S_\tau\cup
+\{v\in V:\exists u\in S_\tau,\ (u,a,v)\in E\ \lor\ (v,a,u)\in E\}.
+\end{equation}
+This closure includes the matched task states themselves and every distinct predecessor or successor connected by one modeled action.
+It measures the local state context available around a task route, rather than asserting that every neighboring state belongs to a legal completion path.
+
+\begin{table}[H]
+\centering
+\small
+\setlength{\tabcolsep}{4pt}
+\caption{\textbf{Canonical states supporting each task subgraph.}
+Statistics cover all 169 tasks.
+Confidence intervals are nonparametric task-bootstrap intervals with 10,000 resamples and seed 20260925.}
+\label{tab:task_subgraph_state_support}
+\begin{tabular}{@{}lrrrrr@{}}
+\toprule
+Measure & Mean & 95\% CI & Median & IQR & Range \\
+\midrule
+Core task states & 5.91 & [5.62, 6.18] & 6 & [5, 7] & [1, 11] \\
+Additional one-hop states & 35.19 & [32.88, 37.66] & 34 & [24, 43] & [6, 102] \\
+One-hop closure & 41.09 & [38.62, 43.69] & 40 & [30, 49] & [7, 112] \\
+Per-task expansion factor & 7.20$\times$ & [6.82, 7.59] & 7.14$\times$ & [5.33, 8.80] & [2.80, 15.50] \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The matched core of a task contains 5.91 canonical states on average, while including directly connected one-hop context increases this to 41.09 states and adds 35.19 distinct states.
+The mean per-task expansion is \(7.20\times\); under this definition, each task is represented by its matched path states plus a larger set of directly adjacent states.
+This statistic quantifies local structural support and does not claim exhaustive application coverage.
+
+\section{Human Expert Audit of Generated Transition Labels}
+\label{app:empirical_validation}
+
+\paragraph{Transition sampling and review protocol.}
+We used stratified sampling by execution model, instruction condition, and
+scenario, retaining at least one trajectory per nonempty stratum.
+The final sample comprises 372 trajectories, covering approximately 10\% of
+the auditable transitions.
+Reviewers watched execution videos alongside the task, reference transitions,
+and primitive actions, while model identity, condition, automatic labels,
+and terminal outcomes remained hidden.
+
+Automatic labels were generated for State match, Deviation, Recovery, and
+Loop.
+Human experts then independently reviewed the execution videos of the sampled
+trajectories under blinded conditions and produced reference binary labels
+for each diagnostic field.
+After the primary reviews were frozen, a human expert adjudicated field-level
+disagreements to produce the final human reference labels.
+Human experts served as auditors and annotators rather than experimental
+subjects, so this audit is not a human-subject experiment.
+
+For each diagnostic field, the automatic label was paired with the final
+human reference label for each sampled transition to compute Cohen's
+$\kappa$.
+
+\begin{table}[H]
+\centering
+\small
+\setlength{\tabcolsep}{8pt}
+\caption{\textbf{Agreement between automatic and final human reference labels.}
+Cohen's $\kappa$ is computed for each audit field on sampled transitions from
+372 trajectories.}
+\label{tab:transition_reviewer_agreement}
+\begin{tabular}{@{}lc@{}}
+\toprule
+Field & Cohen's $\kappa$ \\
+\midrule
+State match & 0.8041 \\
+Deviation & 0.7928 \\
+Recovery & 0.7751 \\
+Loop & 0.8563 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\clearpage
+\input{appendix_evaluator.tex}
+
+\clearpage
+\input{appendix_case_study.tex}

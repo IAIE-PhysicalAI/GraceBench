@@ -1,0 +1,91 @@
+{
+  "run_id": "mall-09",
+  "scenario": "mall",
+  "task_number": 9,
+  "instruction": "我想从商城首页进入直播商品页，打开直播商品列表，搜索{纸巾}并查看结果",
+  "raw_witness_count": 1,
+  "goal_route_count": 1,
+  "instruction_route_count": 1,
+  "goal_nonredundant_route_count": 1,
+  "instruction_nonredundant_route_count": 1,
+  "goal_routes": [
+    {
+      "route_signature": [
+        [
+          "page",
+          "creation:0"
+        ],
+        [
+          "action",
+          "商城tab"
+        ],
+        [
+          "page",
+          "live:0.0.0.1.0"
+        ],
+        [
+          "action",
+          "直播商品卡"
+        ],
+        [
+          "page",
+          "mall:0.0.0.13.0"
+        ],
+        [
+          "action",
+          "小黄车/购物车入口"
+        ],
+        [
+          "page",
+          "mall:0.0.0.13.0.8.0"
+        ],
+        [
+          "action",
+          "商品搜索框"
+        ],
+        [
+          "page",
+          "mall:0.0.0.13.0.8.0.2.0"
+        ],
+        [
+          "page",
+          "mall:0.0.0.13.0.8.0.2.0.0"
+        ]
+      ],
+      "witnesses": [
+        {
+          "node_ids": [
+            "creation:0",
+            "@douyin:entry:mall",
+            "live:0.0.0.1.0",
+            "mall:0.0.0.13",
+            "mall:0.0.0.13.0",
+            "mall:0.0.0.13.0.8",
+            "mall:0.0.0.13.0.8.0",
+            "mall:0.0.0.13.0.8.0.2",
+            "mall:0.0.0.13.0.8.0.2.0",
+            "mall:0.0.0.13.0.8.0.2.0.0"
+          ],
+          "labels": [
+            "推荐feed",
+            "商城tab",
+            "商城首页",
+            "直播商品卡",
+            "商城直播间/直播商品页",
+            "小黄车/购物车入口",
+            "直播商品列表面板",
+            "商品搜索框",
+            "输入纸巾",
+            "直播商品搜索结果态"
+          ],
+          "meets_explicit_entry": true
+        }
+      ],
+      "nonredundant": true
+    }
+  ],
+  "execution_constraints": [
+    "输入纸巾"
+  ],
+  "action_token_budget": 13
+}

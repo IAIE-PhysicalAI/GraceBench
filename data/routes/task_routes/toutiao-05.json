@@ -1,0 +1,95 @@
+{
+  "run_id": "toutiao-05",
+  "scenario": "toutiao",
+  "task_number": 5,
+  "instruction": "我想搜索{人工智能}，筛选搜索范围{头条内容}和发布时间{一天内}",
+  "raw_witness_count": 1,
+  "goal_route_count": 1,
+  "instruction_route_count": 1,
+  "goal_nonredundant_route_count": 1,
+  "instruction_nonredundant_route_count": 1,
+  "goal_routes": [
+    {
+      "route_signature": [
+        [
+          "action",
+          "搜索框"
+        ],
+        [
+          "page",
+          "toutiao:0.4.0"
+        ],
+        [
+          "action",
+          "输入搜索词"
+        ],
+        [
+          "page",
+          "toutiao:0.4.0.0.0"
+        ],
+        [
+          "action",
+          "搜索提交"
+        ],
+        [
+          "page",
+          "toutiao:0.4.0.0.0.0.0"
+        ],
+        [
+          "action",
+          "筛选"
+        ],
+        [
+          "page",
+          "toutiao:0.4.0.0.0.0.0.4.0"
+        ],
+        [
+          "action",
+          "确定"
+        ],
+        [
+          "page",
+          "toutiao:0.4.0.0.0.0.0.4.0.1.0"
+        ]
+      ],
+      "witnesses": [
+        {
+          "node_ids": [
+            "toutiao:0",
+            "toutiao:0.4",
+            "toutiao:0.4.0",
+            "toutiao:0.4.0.0",
+            "toutiao:0.4.0.0.0",
+            "toutiao:0.4.0.0.0.0",
+            "toutiao:0.4.0.0.0.0.0",
+            "toutiao:0.4.0.0.0.0.0.4",
+            "toutiao:0.4.0.0.0.0.0.4.0",
+            "toutiao:0.4.0.0.0.0.0.4.0.1",
+            "toutiao:0.4.0.0.0.0.0.4.0.1.0"
+          ],
+          "labels": [
+            "首页推荐流",
+            "搜索框",
+            "搜索输入页",
+            "输入搜索词",
+            "搜索输入态",
+            "搜索提交",
+            "搜索结果页",
+            "筛选",
+            "搜索筛选面板",
+            "确定",
+            "筛选后搜索结果页"
+          ],
+          "meets_explicit_entry": true
+        }
+      ],
+      "nonredundant": true
+    }
+  ],
+  "execution_constraints": [
+    "输入搜索词",
+    "搜索提交",
+    "确定"
+  ],
+  "action_token_budget": 14
+}

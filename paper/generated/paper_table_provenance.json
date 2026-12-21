@@ -1,0 +1,30 @@
+{
+  "script_sha256": "d304c2390a8f2feb67901fe44f2b81ccfe5e6ff5db912fdafc22d3b099504352",
+  "inputs": {
+    "data/results/derived/process_metric_value/metric_partial_correlations.csv": "0d0588c7fa8cdabbb44aea4d951d12084a78e01629b25ce0cfe8fa5093028ba8",
+    "data/results/derived/process_metric_value/instruction_paired_changes.csv": "501b1d7d20b009ac497b44b9668ead1c71f1adf503e8c3be6b32a19a2cf12713",
+    "data/results/derived/process_metric_value/outcome_strata.csv": "70d92cec556ce3dd6ec54064b705b4c0c4377431ae99fbfcd14f9e091c32cbc1",
+    "data/results/derived/process_metric_value/matched_pair_sensitivity.csv": "a20cf953ae57d6377497c2700433e93492a8cc0ab0852d34f05b26ef4e4576cd",
+    "data/results/derived/process_metric_value/cost_cv_comparisons.csv": "5637e39948bf71509c09fc1f21a00f8e1560679f108b57b1901442666109f30d",
+    "data/results/derived/process_metric_value/approximately_isolated_metric_pairs.csv": "17f5deee773d76cc50043185735d7931036e913bd551570f5568bb860148268e",
+    "data/results/derived/process_metric_value/metric_correlations.csv": "b9f22aec79ca47429150dd0d19132795d93a8f12210703bf97fc9d57a37a34e7",
+    "data/results/derived/process_metric_value/matched_pair_threshold_intervals.csv": "6cf77a2aa119e7c5e98d0b5347a93569059ecbd4d85873e8a5a595a4fad0440f",
+    "data/results/derived/process_metric_value/instruction_heterogeneity.csv": "29aa9e80ae038e79ad000a7d24f95bb3bb328f2c07611280939e8ae1af883326",
+    "data/results/derived/process_metric_value/outcome_by_scenario.csv": "633756cfdb49f5e1e4c68c8a5efd932b103d508c29511cbdff4163a49b7cee45",
+    "data/results/derived/process_metric_value/successful_zero_DR_loop_witnesses.csv": "0ab4eeaf0b0533f83ea433665d9018786c2e2f461156b62694c57d6a5dff21de",
+    "data/results/derived/process_metric_value/enriched_cases.csv": "8317f7e2e1d796ca96c2b03fc89e8f791e347b6335db4475e6d48bbec3dcc65d",
+    "data/results/derived/process_metric_value/behavior_patterns.csv": "bc43f44a17ec6902222b03b73c2f5794321f74a61debd7ec46cb0ddaed9e723b",
+    "data/results/derived/process_metric_value/same_task_same_outcome_pairs.csv": "dc98b1292e612b16a5cf3380036857b64f7613c44eb6a5dd9ee9a3e81ca2ff82",
+    "data/results/derived/process_metric_value/cost_cv_losses.csv": "894bf2d5e318984601d1b70de9edd81c6274e529db89362ecfed8ea383bb6249",
+    "data/results/derived/process_metric_value/matched_pair_cluster_intervals.csv": "321de7fc49c7c33c6ad8029641ba1b2320a6a9aa890940fc5077b81025b342fe",
+    "data/results/derived/process_metric_value/instruction_pairs.csv": "a128b7175ebdc72a1d127251bf0ba5ac8faa823c2d157f9a80368f75254d3a26",
+    "data/results/derived/process_metric_value/outcome_by_model_slug.csv": "7ddd798a49a017b8ebe59af0c05497e0902fd7a00747c275c403de238d7a5e86"
+  },
+  "tables": {
+    "paper/generated/full_matched_support_rows.tex": "7c110ed9e7fafc06824b7dfa9bda741835aab27064ef3e24e520e09aa23465b5",
+    "paper/generated/full_composition_rows.tex": "2bc0b9f79555176a223f67542a4422806c1d1c634cfb8f4f58cb87cad714dab3",
+    "paper/generated/full_loo_gain_rows.tex": "18ca7b6d3963181e503e6f0137e251603657c943e8557e684f7f3859bc1b2b3c",
+    "paper/generated/full_both_success_rows.tex": "e753cea5f8c5c76a66b88f313bb040fdc85a270bf32ab2aa9fb4f8a099651044",
+    "paper/generated/full_outcome_process_rows.tex": "ddc1916228290f4c898d3ed83fd9008eb216c19442359370fc1bb8de320d345a"
+  }
+}

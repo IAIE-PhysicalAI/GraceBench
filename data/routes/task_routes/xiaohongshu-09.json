@@ -1,0 +1,75 @@
+{
+  "run_id": "xiaohongshu-09",
+  "scenario": "xiaohongshu",
+  "task_number": 9,
+  "instruction": "我想打开{发现页第1篇作者入口可见笔记}进入作者主页，再打开{作者主页第1篇可见笔记}",
+  "raw_witness_count": 1,
+  "goal_route_count": 1,
+  "instruction_route_count": 1,
+  "goal_nonredundant_route_count": 1,
+  "instruction_nonredundant_route_count": 1,
+  "goal_routes": [
+    {
+      "route_signature": [
+        [
+          "page",
+          "xiaohongshu:0.1"
+        ],
+        [
+          "action",
+          "发现首页笔记卡"
+        ],
+        [
+          "page",
+          "xiaohongshu:0.1.0.0"
+        ],
+        [
+          "action",
+          "作者头像/昵称"
+        ],
+        [
+          "page",
+          "xiaohongshu:0.1.0.0.2.0"
+        ],
+        [
+          "action",
+          "作者主页笔记卡"
+        ],
+        [
+          "page",
+          "xiaohongshu:0.1.0.0.2.0.0.0"
+        ]
+      ],
+      "witnesses": [
+        {
+          "node_ids": [
+            "xiaohongshu:0",
+            "xiaohongshu:0.1",
+            "xiaohongshu:0.1.0",
+            "xiaohongshu:0.1.0.0",
+            "xiaohongshu:0.1.0.0.2",
+            "xiaohongshu:0.1.0.0.2.0",
+            "xiaohongshu:0.1.0.0.2.0.0",
+            "xiaohongshu:0.1.0.0.2.0.0.0"
+          ],
+          "labels": [
+            "小红书核心交互链路图",
+            "小红书首页推荐流",
+            "发现首页笔记卡",
+            "笔记详情页",
+            "作者头像/昵称",
+            "作者主页",
+            "作者主页笔记卡",
+            "作者笔记详情页"
+          ],
+          "meets_explicit_entry": true
+        }
+      ],
+      "nonredundant": true
+    }
+  ],
+  "execution_constraints": [
+    "作者主页笔记卡"
+  ],
+  "action_token_budget": 14
+}

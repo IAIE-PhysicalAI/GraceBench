@@ -1,0 +1,115 @@
+{
+  "run_id": "dianping-06",
+  "scenario": "dianping",
+  "task_number": 6,
+  "instruction": "我想搜索{labamba拉芭玛}，进入{搜索结果中第1家图片菜单可见商户}的图片菜单，打开{图片菜单第1张图片}并左滑{1次}",
+  "raw_witness_count": 1,
+  "goal_route_count": 1,
+  "instruction_route_count": 1,
+  "goal_nonredundant_route_count": 1,
+  "instruction_nonredundant_route_count": 1,
+  "goal_routes": [
+    {
+      "route_signature": [
+        [
+          "action",
+          "搜索入口"
+        ],
+        [
+          "page",
+          "dianping:0.1.0"
+        ],
+        [
+          "action",
+          "输入商户关键词"
+        ],
+        [
+          "page",
+          "dianping:0.1.0.0.0"
+        ],
+        [
+          "action",
+          "提交搜索"
+        ],
+        [
+          "page",
+          "dianping:0.1.0.0.0.0.0"
+        ],
+        [
+          "action",
+          "商户结果卡"
+        ],
+        [
+          "page",
+          "dianping:0.1.0.0.0.0.0.4.0"
+        ],
+        [
+          "action",
+          "菜单入口"
+        ],
+        [
+          "page",
+          "dianping:0.1.0.0.0.0.0.4.0.4.0.4.0"
+        ],
+        [
+          "action",
+          "图片菜单项"
+        ],
+        [
+          "page",
+          "dianping:0.1.0.0.0.0.0.4.0.4.0.4.0.0.0"
+        ]
+      ],
+      "witnesses": [
+        {
+          "node_ids": [
+            "dianping:0",
+            "dianping:0.1",
+            "dianping:0.1.0",
+            "dianping:0.1.0.0",
+            "dianping:0.1.0.0.0",
+            "dianping:0.1.0.0.0.0",
+            "dianping:0.1.0.0.0.0.0",
+            "dianping:0.1.0.0.0.0.0.4",
+            "dianping:0.1.0.0.0.0.0.4.0",
+            "dianping:0.1.0.0.0.0.0.4.0.4",
+            "dianping:0.1.0.0.0.0.0.4.0.4.0",
+            "dianping:0.1.0.0.0.0.0.4.0.4.0.4",
+            "dianping:0.1.0.0.0.0.0.4.0.4.0.4.0",
+            "dianping:0.1.0.0.0.0.0.4.0.4.0.4.0.0",
+            "dianping:0.1.0.0.0.0.0.4.0.4.0.4.0.0.0",
+            "dianping:0.1.0.0.0.0.0.4.0.4.0.4.0.0.0.0",
+            "dianping:0.1.0.0.0.0.0.4.0.4.0.4.0.0.0.0.0"
+          ],
+          "labels": [
+            "大众点评核心交互链路图",
+            "搜索入口",
+            "商户搜索输入页",
+            "输入商户关键词",
+            "商户搜索输入态",
+            "提交搜索",
+            "商户搜索结果页",
+            "商户结果卡",
+            "商户详情页",
+            "上滑商户详情",
+            "商户详情下滑后状态",
+            "菜单入口",
+            "商户菜单页",
+            "图片菜单项",
+            "菜单图片下一张态",
+            "左滑菜单图片",
+            "菜单图片下一张态"
+          ],
+          "meets_explicit_entry": true
+        }
+      ],
+      "nonredundant": true
+    }
+  ],
+  "execution_constraints": [
+    "输入商户关键词",
+    "商户结果卡",
+    "图片菜单项"
+  ],
+  "action_token_budget": 14
+}

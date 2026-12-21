@@ -1,0 +1,103 @@
+{
+  "run_id": "live-08",
+  "scenario": "live",
+  "task_number": 8,
+  "instruction": "我想进入{直播Tab第1个分享入口可见直播间}，从分享面板保存图片并查看图片浮窗",
+  "raw_witness_count": 1,
+  "goal_route_count": 1,
+  "instruction_route_count": 1,
+  "goal_nonredundant_route_count": 1,
+  "instruction_nonredundant_route_count": 1,
+  "goal_routes": [
+    {
+      "route_signature": [
+        [
+          "page",
+          "creation:0"
+        ],
+        [
+          "action",
+          "顶部直播tab"
+        ],
+        [
+          "page",
+          "live:0.0.0.2.0"
+        ],
+        [
+          "page",
+          "live:0.0.0.2.0.0"
+        ],
+        [
+          "action",
+          "点击进入直播间"
+        ],
+        [
+          "page",
+          "live:0.0.0.2.0.0.0.0"
+        ],
+        [
+          "action",
+          "底部分享"
+        ],
+        [
+          "page",
+          "live:0.0.0.2.0.0.0.0.7.0"
+        ],
+        [
+          "action",
+          "保存图片"
+        ],
+        [
+          "page",
+          "live:0.0.0.2.0.0.0.0.7.0.1.0"
+        ],
+        [
+          "action",
+          "退出浮窗"
+        ],
+        [
+          "page",
+          "live:0.0.0.2.0.0.0.0.7.0.1.0.0.0"
+        ]
+      ],
+      "witnesses": [
+        {
+          "node_ids": [
+            "creation:0",
+            "live:0.0.0.2",
+            "live:0.0.0.2.0",
+            "live:0.0.0.2.0.0",
+            "live:0.0.0.2.0.0.0",
+            "live:0.0.0.2.0.0.0.0",
+            "live:0.0.0.2.0.0.0.0.7",
+            "live:0.0.0.2.0.0.0.0.7.0",
+            "live:0.0.0.2.0.0.0.0.7.0.1",
+            "live:0.0.0.2.0.0.0.0.7.0.1.0",
+            "live:0.0.0.2.0.0.0.0.7.0.1.0.0",
+            "live:0.0.0.2.0.0.0.0.7.0.1.0.0.0"
+          ],
+          "labels": [
+            "推荐feed",
+            "顶部直播tab",
+            "直播Tab页",
+            "直播卡片待进入",
+            "点击进入直播间",
+            "直播间",
+            "底部分享",
+            "分享面板",
+            "保存图片",
+            "图片浮窗",
+            "退出浮窗",
+            "分享面板-返回态"
+          ],
+          "meets_explicit_entry": true
+        }
+      ],
+      "nonredundant": true
+    }
+  ],
+  "execution_constraints": [
+    "点击进入直播间"
+  ],
+  "action_token_budget": 14
+}

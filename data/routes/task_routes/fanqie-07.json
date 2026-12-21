@@ -1,0 +1,117 @@
+{
+  "run_id": "fanqie-07",
+  "scenario": "fanqie",
+  "task_number": 7,
+  "instruction": "我想选择{经典频道第1本支持听书的书籍}开始听书并打开音色列表",
+  "raw_witness_count": 1,
+  "goal_route_count": 1,
+  "instruction_route_count": 1,
+  "goal_nonredundant_route_count": 1,
+  "instruction_nonredundant_route_count": 1,
+  "goal_routes": [
+    {
+      "route_signature": [
+        [
+          "action",
+          "启动App"
+        ],
+        [
+          "page",
+          "fanqie:0.1.0"
+        ],
+        [
+          "action",
+          "顶部经典频道tab（误标修正）"
+        ],
+        [
+          "page",
+          "fanqie:0.1.0.16.0"
+        ],
+        [
+          "action",
+          "经典频道书卡"
+        ],
+        [
+          "page",
+          "fanqie:0.1.0.16.0.0.0"
+        ],
+        [
+          "action",
+          "听书"
+        ],
+        [
+          "page",
+          "fanqie:0.1.0.16.0.0.0.0.0"
+        ],
+        [
+          "action",
+          "暂停播放"
+        ],
+        [
+          "page",
+          "fanqie:0.1.0.16.0.0.0.0.0.0.0"
+        ],
+        [
+          "action",
+          "播放设置按钮"
+        ],
+        [
+          "page",
+          "fanqie:0.1.0.16.0.0.0.0.0.0.0.1.0"
+        ],
+        [
+          "action",
+          "音色"
+        ],
+        [
+          "page",
+          "fanqie:0.1.0.16.0.0.0.0.0.0.0.1.0.3.0"
+        ]
+      ],
+      "witnesses": [
+        {
+          "node_ids": [
+            "fanqie:0",
+            "fanqie:0.1",
+            "fanqie:0.1.0",
+            "fanqie:0.1.0.16",
+            "fanqie:0.1.0.16.0",
+            "fanqie:0.1.0.16.0.0",
+            "fanqie:0.1.0.16.0.0.0",
+            "fanqie:0.1.0.16.0.0.0.0",
+            "fanqie:0.1.0.16.0.0.0.0.0",
+            "fanqie:0.1.0.16.0.0.0.0.0.0",
+            "fanqie:0.1.0.16.0.0.0.0.0.0.0",
+            "fanqie:0.1.0.16.0.0.0.0.0.0.0.1",
+            "fanqie:0.1.0.16.0.0.0.0.0.0.0.1.0",
+            "fanqie:0.1.0.16.0.0.0.0.0.0.0.1.0.3",
+            "fanqie:0.1.0.16.0.0.0.0.0.0.0.1.0.3.0"
+          ],
+          "labels": [
+            "番茄小说核心交互链路图",
+            "启动App",
+            "书城首页",
+            "顶部经典频道tab（误标修正）",
+            "经典频道页",
+            "经典频道书卡",
+            "经典频道书籍详情页",
+            "听书",
+            "听书播放页",
+            "暂停播放",
+            "听书播放控制层",
+            "播放设置按钮",
+            "听书播放设置面板",
+            "音色",
+            "音色选择面板"
+          ],
+          "meets_explicit_entry": true
+        }
+      ],
+      "nonredundant": true
+    }
+  ],
+  "execution_constraints": [
+    "经典频道书卡"
+  ],
+  "action_token_budget": 15
+}

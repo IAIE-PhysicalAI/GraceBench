@@ -1,0 +1,75 @@
+{
+  "run_id": "xiaohongshu-08",
+  "scenario": "xiaohongshu",
+  "task_number": 8,
+  "instruction": "我想打开{下滑后第1个正文可展开的视频}，展开正文并上滑查看更多评论",
+  "raw_witness_count": 1,
+  "goal_route_count": 1,
+  "instruction_route_count": 1,
+  "goal_nonredundant_route_count": 1,
+  "instruction_nonredundant_route_count": 1,
+  "goal_routes": [
+    {
+      "route_signature": [
+        [
+          "page",
+          "xiaohongshu:0.1"
+        ],
+        [
+          "action",
+          "视频内容卡"
+        ],
+        [
+          "page",
+          "xiaohongshu:0.1.13.0.0.0"
+        ],
+        [
+          "action",
+          "展开正文"
+        ],
+        [
+          "page",
+          "xiaohongshu:0.1.13.0.0.0.0.0"
+        ]
+      ],
+      "witnesses": [
+        {
+          "node_ids": [
+            "xiaohongshu:0",
+            "xiaohongshu:0.1",
+            "xiaohongshu:0.1.13",
+            "xiaohongshu:0.1.13.0",
+            "xiaohongshu:0.1.13.0.0",
+            "xiaohongshu:0.1.13.0.0.0",
+            "xiaohongshu:0.1.13.0.0.0.0",
+            "xiaohongshu:0.1.13.0.0.0.0.0",
+            "xiaohongshu:0.1.13.0.0.0.0.0.0",
+            "xiaohongshu:0.1.13.0.0.0.0.0.0.0",
+            "xiaohongshu:0.1.13.0.0.0.0.0.0.0.2",
+            "xiaohongshu:0.1.13.0.0.0.0.0.0.0.2.0"
+          ],
+          "labels": [
+            "小红书核心交互链路图",
+            "小红书首页推荐流",
+            "上滑首页笔记流",
+            "首页笔记流下滑后状态",
+            "视频内容卡",
+            "视频笔记详情页",
+            "展开正文",
+            "视频笔记正文展开态",
+            "上滑评论列表",
+            "视频笔记评论列表下滑后状态",
+            "继续上滑评论列表",
+            "评论列表到底态"
+          ],
+          "meets_explicit_entry": true
+        }
+      ],
+      "nonredundant": true
+    }
+  ],
+  "execution_constraints": [
+    "视频内容卡"
+  ],
+  "action_token_budget": 14
+}

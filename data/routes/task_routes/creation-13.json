@@ -1,0 +1,98 @@
+{
+  "run_id": "creation-13",
+  "scenario": "creation",
+  "task_number": 13,
+  "instruction": "我想选择{相册中第1段可选视频}进入编辑页，开始剪辑，为视频添加{画面效果列表中第1个可预览效果}",
+  "raw_witness_count": 1,
+  "goal_route_count": 1,
+  "instruction_route_count": 1,
+  "goal_nonredundant_route_count": 1,
+  "instruction_nonredundant_route_count": 1,
+  "goal_routes": [
+    {
+      "route_signature": [
+        [
+          "page",
+          "creation:0"
+        ],
+        [
+          "action",
+          "加号"
+        ],
+        [
+          "action",
+          "相册"
+        ],
+        [
+          "action",
+          "选视频"
+        ],
+        [
+          "page",
+          "creation:0.0.1.9.0"
+        ],
+        [
+          "action",
+          "侧边栏"
+        ],
+        [
+          "action",
+          "剪辑"
+        ],
+        [
+          "action",
+          "底部效果功能"
+        ],
+        [
+          "action",
+          "底部画面效果功能"
+        ],
+        [
+          "action",
+          "选择画面效果"
+        ],
+        [
+          "page",
+          "creation:0.0.1.9.0.0.0.15.0.0.0"
+        ]
+      ],
+      "witnesses": [
+        {
+          "node_ids": [
+            "creation:0",
+            "creation:0.0",
+            "creation:0.0.1",
+            "creation:0.0.1.9",
+            "creation:0.0.1.9.0",
+            "creation:0.0.1.9.0.0",
+            "creation:0.0.1.9.0.0.0",
+            "creation:0.0.1.9.0.0.0.15",
+            "creation:0.0.1.9.0.0.0.15.0",
+            "creation:0.0.1.9.0.0.0.15.0.0",
+            "creation:0.0.1.9.0.0.0.15.0.0.0"
+          ],
+          "labels": [
+            "推荐feed",
+            "加号",
+            "相册",
+            "选视频",
+            "编辑页",
+            "侧边栏",
+            "剪辑",
+            "底部效果功能",
+            "底部画面效果功能",
+            "选择画面效果",
+            "效果轨道添加态"
+          ],
+          "meets_explicit_entry": true
+        }
+      ],
+      "nonredundant": true
+    }
+  ],
+  "execution_constraints": [
+    "选视频",
+    "选择画面效果"
+  ],
+  "action_token_budget": 14
+}

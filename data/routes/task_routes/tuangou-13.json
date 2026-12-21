@@ -1,0 +1,99 @@
+{
+  "run_id": "tuangou-13",
+  "scenario": "tuangou",
+  "task_number": 13,
+  "instruction": "我想在丽人美发筛选距离{500m}，进入{筛选结果中第1家可见商户}并打开{店铺中第1个可见服务}",
+  "raw_witness_count": 1,
+  "goal_route_count": 1,
+  "instruction_route_count": 1,
+  "goal_nonredundant_route_count": 1,
+  "instruction_nonredundant_route_count": 1,
+  "goal_routes": [
+    {
+      "route_signature": [
+        [
+          "page",
+          "creation:0"
+        ],
+        [
+          "action",
+          "团购/本地生活入口"
+        ],
+        [
+          "page",
+          "tuangou:0.0.0"
+        ],
+        [
+          "action",
+          "丽人/美发"
+        ],
+        [
+          "page",
+          "tuangou:0.0.0.7.0"
+        ],
+        [
+          "action",
+          "距离筛选chip选择500m"
+        ],
+        [
+          "page",
+          "tuangou:0.0.0.7.0.7.0"
+        ],
+        [
+          "action",
+          "商家列表卡"
+        ],
+        [
+          "page",
+          "tuangou:0.0.0.7.0.7.0.0.0"
+        ],
+        [
+          "action",
+          "店铺套餐/服务行"
+        ],
+        [
+          "page",
+          "tuangou:0.0.0.7.0.7.0.0.0.0.0"
+        ]
+      ],
+      "witnesses": [
+        {
+          "node_ids": [
+            "creation:0",
+            "@douyin:entry:tuangou",
+            "tuangou:0.0.0",
+            "tuangou:0.0.0.7",
+            "tuangou:0.0.0.7.0",
+            "tuangou:0.0.0.7.0.7",
+            "tuangou:0.0.0.7.0.7.0",
+            "tuangou:0.0.0.7.0.7.0.0",
+            "tuangou:0.0.0.7.0.7.0.0.0",
+            "tuangou:0.0.0.7.0.7.0.0.0.0",
+            "tuangou:0.0.0.7.0.7.0.0.0.0.0"
+          ],
+          "labels": [
+            "推荐feed",
+            "团购/本地生活入口",
+            "团购首页",
+            "丽人/美发",
+            "丽人/美发列表页",
+            "距离筛选chip选择500m",
+            "丽人距离筛选结果态",
+            "商家列表卡",
+            "丽人店铺页",
+            "店铺套餐/服务行",
+            "丽人团购商品详情页"
+          ],
+          "meets_explicit_entry": true
+        }
+      ],
+      "nonredundant": true
+    }
+  ],
+  "execution_constraints": [
+    "距离筛选chip选择500m",
+    "商家列表卡",
+    "店铺套餐/服务行"
+  ],
+  "action_token_budget": 14
+}

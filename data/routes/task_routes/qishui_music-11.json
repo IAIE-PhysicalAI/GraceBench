@@ -1,0 +1,53 @@
+{
+  "run_id": "qishui_music-11",
+  "scenario": "qishui_music",
+  "task_number": 11,
+  "instruction": "我想进入听抖音并上滑{1次}浏览后续视频内容",
+  "raw_witness_count": 1,
+  "goal_route_count": 1,
+  "instruction_route_count": 1,
+  "goal_nonredundant_route_count": 1,
+  "instruction_nonredundant_route_count": 1,
+  "goal_routes": [
+    {
+      "route_signature": [
+        [
+          "page",
+          "qishui_music:0.1"
+        ],
+        [
+          "action",
+          "听抖音tab"
+        ],
+        [
+          "page",
+          "qishui_music:0.1.15.0"
+        ]
+      ],
+      "witnesses": [
+        {
+          "node_ids": [
+            "qishui_music:0",
+            "qishui_music:0.1",
+            "qishui_music:0.1.15",
+            "qishui_music:0.1.15.0",
+            "qishui_music:0.1.15.0.8",
+            "qishui_music:0.1.15.0.8.0"
+          ],
+          "labels": [
+            "汽水音乐核心交互链路图",
+            "发现播放首页",
+            "听抖音tab",
+            "听抖音页",
+            "上滑视频内容列表",
+            "视频内容列表下滑后状态"
+          ],
+          "meets_explicit_entry": true
+        }
+      ],
+      "nonredundant": true
+    }
+  ],
+  "execution_constraints": [],
+  "action_token_budget": 14
+}

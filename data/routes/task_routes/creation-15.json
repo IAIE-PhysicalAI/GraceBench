@@ -1,0 +1,92 @@
+{
+  "run_id": "creation-15",
+  "scenario": "creation",
+  "task_number": 15,
+  "instruction": "我想选择{相册中最近2张可选图片}进入图文编辑页，再到发布页添加位置{上海迪士尼度假区}",
+  "raw_witness_count": 1,
+  "goal_route_count": 1,
+  "instruction_route_count": 1,
+  "goal_nonredundant_route_count": 1,
+  "instruction_nonredundant_route_count": 1,
+  "goal_routes": [
+    {
+      "route_signature": [
+        [
+          "page",
+          "creation:0"
+        ],
+        [
+          "action",
+          "加号"
+        ],
+        [
+          "action",
+          "相册"
+        ],
+        [
+          "action",
+          "选多张图片"
+        ],
+        [
+          "page",
+          "creation:0.0.1.11.0"
+        ],
+        [
+          "page",
+          "creation:0.0.1.11.0.0"
+        ],
+        [
+          "action",
+          "你在哪"
+        ],
+        [
+          "page",
+          "creation:0.0.1.11.0.0.2.0"
+        ],
+        [
+          "page",
+          "creation:0.0.1.11.0.0.2.0.0"
+        ],
+        [
+          "page",
+          "creation:0.0.1.11.0.0.2.0.0.0"
+        ]
+      ],
+      "witnesses": [
+        {
+          "node_ids": [
+            "creation:0",
+            "creation:0.0",
+            "creation:0.0.1",
+            "creation:0.0.1.11",
+            "creation:0.0.1.11.0",
+            "creation:0.0.1.11.0.0",
+            "creation:0.0.1.11.0.0.2",
+            "creation:0.0.1.11.0.0.2.0",
+            "creation:0.0.1.11.0.0.2.0.0",
+            "creation:0.0.1.11.0.0.2.0.0.0"
+          ],
+          "labels": [
+            "推荐feed",
+            "加号",
+            "相册",
+            "选多张图片",
+            "编辑页",
+            "发布页",
+            "你在哪",
+            "位置选择页",
+            "选择位置",
+            "发布页-位置已添加态"
+          ],
+          "meets_explicit_entry": true
+        }
+      ],
+      "nonredundant": true
+    }
+  ],
+  "execution_constraints": [
+    "选多张图片",
+    "选择位置"
+  ],
+  "action_token_budget": 13
+}

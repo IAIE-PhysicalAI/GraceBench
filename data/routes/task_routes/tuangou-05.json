@@ -1,0 +1,111 @@
+{
+  "run_id": "tuangou-05",
+  "scenario": "tuangou",
+  "task_number": 5,
+  "instruction": "我想在附近美食选择{美食类目栏中第1个非默认类目}，筛选人均{50-100元}并进入{筛选结果中第1家可见商户}",
+  "raw_witness_count": 1,
+  "goal_route_count": 1,
+  "instruction_route_count": 1,
+  "goal_nonredundant_route_count": 1,
+  "instruction_nonredundant_route_count": 1,
+  "goal_routes": [
+    {
+      "route_signature": [
+        [
+          "page",
+          "creation:0"
+        ],
+        [
+          "action",
+          "团购/本地生活入口"
+        ],
+        [
+          "page",
+          "tuangou:0.0.0"
+        ],
+        [
+          "action",
+          "附近美食"
+        ],
+        [
+          "page",
+          "tuangou:0.0.0.3.0"
+        ],
+        [
+          "action",
+          "美食类目tab"
+        ],
+        [
+          "page",
+          "tuangou:0.0.0.3.0.3.0"
+        ],
+        [
+          "action",
+          "筛选条件chips"
+        ],
+        [
+          "page",
+          "tuangou:0.0.0.3.0.3.0.0.0"
+        ],
+        [
+          "action",
+          "应用筛选"
+        ],
+        [
+          "page",
+          "tuangou:0.0.0.3.0.3.0.0.0.0.0"
+        ],
+        [
+          "action",
+          "商家列表卡"
+        ],
+        [
+          "page",
+          "tuangou:0.0.0.3.0.3.0.0.0.0.0.0.0"
+        ]
+      ],
+      "witnesses": [
+        {
+          "node_ids": [
+            "creation:0",
+            "@douyin:entry:tuangou",
+            "tuangou:0.0.0",
+            "tuangou:0.0.0.3",
+            "tuangou:0.0.0.3.0",
+            "tuangou:0.0.0.3.0.3",
+            "tuangou:0.0.0.3.0.3.0",
+            "tuangou:0.0.0.3.0.3.0.0",
+            "tuangou:0.0.0.3.0.3.0.0.0",
+            "tuangou:0.0.0.3.0.3.0.0.0.0",
+            "tuangou:0.0.0.3.0.3.0.0.0.0.0",
+            "tuangou:0.0.0.3.0.3.0.0.0.0.0.0",
+            "tuangou:0.0.0.3.0.3.0.0.0.0.0.0.0"
+          ],
+          "labels": [
+            "推荐feed",
+            "团购/本地生活入口",
+            "团购首页",
+            "附近美食",
+            "美食团购列表页",
+            "美食类目tab",
+            "美食类目切换态",
+            "筛选条件chips",
+            "选择人均50-100",
+            "应用筛选",
+            "筛选后商家列表",
+            "商家列表卡",
+            "店铺页"
+          ],
+          "meets_explicit_entry": true
+        }
+      ],
+      "nonredundant": true
+    }
+  ],
+  "execution_constraints": [
+    "美食类目tab",
+    "选择人均50-100",
+    "商家列表卡"
+  ],
+  "action_token_budget": 13
+}

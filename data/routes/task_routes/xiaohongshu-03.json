@@ -1,0 +1,101 @@
+{
+  "run_id": "xiaohongshu-03",
+  "scenario": "xiaohongshu",
+  "task_number": 3,
+  "instruction": "我想从首页视频进入话题内容，再查看该笔记作者主页",
+  "raw_witness_count": 1,
+  "goal_route_count": 1,
+  "instruction_route_count": 1,
+  "goal_nonredundant_route_count": 1,
+  "instruction_nonredundant_route_count": 1,
+  "goal_routes": [
+    {
+      "route_signature": [
+        [
+          "page",
+          "xiaohongshu:0.1"
+        ],
+        [
+          "action",
+          "视频内容卡"
+        ],
+        [
+          "page",
+          "xiaohongshu:0.1.13.0.0.0"
+        ],
+        [
+          "action",
+          "上滑视频详情流"
+        ],
+        [
+          "page",
+          "xiaohongshu:0.1.13.0.0.0.2.0"
+        ],
+        [
+          "action",
+          "话题标签"
+        ],
+        [
+          "page",
+          "xiaohongshu:0.1.13.0.0.0.2.0.2.0"
+        ],
+        [
+          "action",
+          "话题内容卡"
+        ],
+        [
+          "page",
+          "xiaohongshu:0.1.13.0.0.0.2.0.2.0.0.0"
+        ],
+        [
+          "action",
+          "作者头像/昵称"
+        ],
+        [
+          "page",
+          "xiaohongshu:0.1.13.0.0.0.2.0.2.0.0.0.3.0"
+        ]
+      ],
+      "witnesses": [
+        {
+          "node_ids": [
+            "xiaohongshu:0",
+            "xiaohongshu:0.1",
+            "xiaohongshu:0.1.13",
+            "xiaohongshu:0.1.13.0",
+            "xiaohongshu:0.1.13.0.0",
+            "xiaohongshu:0.1.13.0.0.0",
+            "xiaohongshu:0.1.13.0.0.0.2",
+            "xiaohongshu:0.1.13.0.0.0.2.0",
+            "xiaohongshu:0.1.13.0.0.0.2.0.2",
+            "xiaohongshu:0.1.13.0.0.0.2.0.2.0",
+            "xiaohongshu:0.1.13.0.0.0.2.0.2.0.0",
+            "xiaohongshu:0.1.13.0.0.0.2.0.2.0.0.0",
+            "xiaohongshu:0.1.13.0.0.0.2.0.2.0.0.0.3",
+            "xiaohongshu:0.1.13.0.0.0.2.0.2.0.0.0.3.0"
+          ],
+          "labels": [
+            "小红书核心交互链路图",
+            "小红书首页推荐流",
+            "上滑首页笔记流",
+            "首页笔记流下滑后状态",
+            "视频内容卡",
+            "视频笔记详情页",
+            "上滑视频详情流",
+            "下一个视频/笔记详情页",
+            "话题标签",
+            "话题聚合页",
+            "话题内容卡",
+            "话题笔记详情页",
+            "作者头像/昵称",
+            "话题笔记作者主页"
+          ],
+          "meets_explicit_entry": true
+        }
+      ],
+      "nonredundant": true
+    }
+  ],
+  "execution_constraints": [],
+  "action_token_budget": 14
+}

@@ -1,0 +1,2247 @@
+{
+  "name": "ROOT",
+  "type": "root",
+  "children": [
+    {
+      "name": "商城场景半自动探索图",
+      "type": "main",
+      "children": [
+        {
+          "name": "开始采集",
+          "type": "action",
+          "children": [
+            {
+              "name": "商城首页",
+              "type": "state",
+              "children": [
+                {
+                  "name": "搜索框",
+                  "type": "action",
+                  "children": [
+                    {
+                      "name": "商城搜索页",
+                      "type": "state",
+                      "children": [
+                        {
+                          "name": "返回",
+                          "type": "action",
+                          "children": [
+                            {
+                              "name": "商城首页",
+                              "type": "state",
+                              "children": []
+                            }
+                          ],
+                          "generated_by": "adb_screenshot_observation",
+                          "last_observed_at": "2026-08-26T11:47:21+08:00"
+                        },
+                        {
+                          "name": "搜索输入框",
+                          "type": "action",
+                          "children": [
+                            {
+                              "name": "商城搜索页",
+                              "type": "state",
+                              "children": []
+                            }
+                          ],
+                          "generated_by": "adb_screenshot_observation",
+                          "last_observed_at": "2026-08-26T11:47:21+08:00"
+                        },
+                        {
+                          "name": "拍照搜索入口",
+                          "type": "action",
+                          "children": [],
+                          "generated_by": "adb_screenshot_observation",
+                          "last_observed_at": "2026-08-26T11:47:21+08:00"
+                        },
+                        {
+                          "name": "搜索提交",
+                          "type": "action",
+                          "children": [],
+                          "generated_by": "adb_screenshot_observation",
+                          "last_observed_at": "2026-08-26T11:47:21+08:00"
+                        },
+                        {
+                          "name": "删除历史记录",
+                          "type": "action",
+                          "children": [],
+                          "generated_by": "adb_screenshot_observation",
+                          "last_observed_at": "2026-08-26T11:47:21+08:00"
+                        },
+                        {
+                          "name": "历史记录词条",
+                          "type": "action",
+                          "children": [],
+                          "generated_by": "adb_screenshot_observation",
+                          "last_observed_at": "2026-08-26T11:47:21+08:00"
+                        },
+                        {
+                          "name": "猜你想搜换一换",
+                          "type": "action",
+                          "children": [],
+                          "generated_by": "adb_screenshot_observation",
+                          "last_observed_at": "2026-08-26T11:47:21+08:00"
+                        },
+                        {
+                          "name": "猜你想搜词条",
+                          "type": "action",
+                          "children": [],
+                          "generated_by": "adb_screenshot_observation",
+                          "last_observed_at": "2026-08-26T11:47:21+08:00"
+                        },
+                        {
+                          "name": "搜索发现换一换",
+                          "type": "action",
+                          "children": [],
+                          "generated_by": "adb_screenshot_observation",
+                          "last_observed_at": "2026-08-26T11:47:21+08:00"
+                        },
+                        {
+                          "name": "搜索发现商品卡",
+                          "type": "action",
+                          "children": [
+                            {
+                              "name": "商品详情页",
+                              "type": "state",
+                              "children": [
+                                {
+                                  "name": "物流发货信息",
+                                  "type": "action",
+                                  "children": [
+                                    {
+                                      "name": "物流/发货说明面板",
+                                      "type": "state",
+                                      "children": [],
+                                      "pending": true,
+                                      "needs_verification": true,
+                                      "generated_by": "terminal_task_expansion",
+                                      "source_task_numbers": [
+                                        3
+                                      ],
+                                      "last_observed_at": "2026-08-28T00:00:00+08:00"
+                                    }
+                                  ],
+                                  "pending": true,
+                                  "needs_verification": true,
+                                  "generated_by": "terminal_task_expansion",
+                                  "source_task_numbers": [
+                                    3
+                                  ],
+                                  "last_observed_at": "2026-08-28T00:00:00+08:00"
+                                }
+                              ],
+                              "pending": true,
+                              "needs_verification": true,
+                              "generated_by": "terminal_task_expansion",
+                              "last_observed_at": "2026-08-28T00:00:00+08:00",
+                              "source_task_numbers": [
+                                3
+                              ]
+                            }
+                          ],
+                          "generated_by": "adb_screenshot_observation",
+                          "last_observed_at": "2026-08-26T11:47:21+08:00"
+                        },
+                        {
+                          "name": "输入无线耳机",
+                          "type": "action",
+                          "children": [
+                            {
+                              "name": "搜索提交",
+                              "type": "state",
+                              "children": [
+                                {
+                                  "name": "商城搜索结果页",
+                                  "type": "state",
+                                  "children": [
+                                    {
+                                      "name": "排序筛选",
+                                      "type": "state",
+                                      "children": [
+                                        {
+                                          "name": "选择销量优先",
+                                          "type": "action",
+                                          "children": [
+                                            {
+                                              "name": "排序后商品列表",
+                                              "type": "state",
+                                              "children": [
+                                                {
+                                                  "name": "商品卡",
+                                                  "type": "action",
+                                                  "children": [
+                                                    {
+                                                      "name": "商品详情页",
+                                                      "type": "state",
+                                                      "children": [],
+                                                      "pending": true,
+                                                      "needs_verification": true,
+                                                      "generated_by": "terminal_task_expansion",
+                                                      "source_task_numbers": [
+                                                        1
+                                                      ],
+                                                      "last_observed_at": "2026-08-28T00:00:00+08:00"
+                                                    }
+                                                  ],
+                                                  "pending": true,
+                                                  "needs_verification": true,
+                                                  "generated_by": "terminal_task_expansion",
+                                                  "source_task_numbers": [
+                                                    1
+                                                  ],
+                                                  "last_observed_at": "2026-08-28T00:00:00+08:00"
+                                                }
+                                              ],
+                                              "pending": true,
+                                              "needs_verification": true,
+                                              "generated_by": "terminal_task_expansion",
+                                              "source_task_numbers": [
+                                                1
+                                              ],
+                                              "last_observed_at": "2026-08-28T00:00:00+08:00"
+                                            }
+                                          ],
+                                          "pending": true,
+                                          "needs_verification": true,
+                                          "generated_by": "terminal_task_expansion",
+                                          "source_task_numbers": [
+                                            1
+                                          ],
+                                          "last_observed_at": "2026-08-28T00:00:00+08:00"
+                                        }
+                                      ],
+                                      "pending": true,
+                                      "needs_verification": true,
+                                      "generated_by": "terminal_task_expansion",
+                                      "source_task_numbers": [
+                                        1
+                                      ],
+                                      "last_observed_at": "2026-08-28T00:00:00+08:00"
+                                    }
+                                  ],
+                                  "pending": true,
+                                  "needs_verification": true,
+                                  "generated_by": "terminal_task_expansion",
+                                  "source_task_numbers": [
+                                    1
+                                  ],
+                                  "last_observed_at": "2026-08-28T00:00:00+08:00"
+                                }
+                              ],
+                              "pending": true,
+                              "needs_verification": true,
+                              "generated_by": "terminal_task_expansion",
+                              "source_task_numbers": [
+                                1
+                              ],
+                              "last_observed_at": "2026-08-28T00:00:00+08:00"
+                            }
+                          ],
+                          "pending": true,
+                          "needs_verification": true,
+                          "generated_by": "terminal_task_expansion",
+                          "source_task_numbers": [
+                            1
+                          ],
+                          "last_observed_at": "2026-08-28T00:00:00+08:00"
+                        },
+                        {
+                          "name": "输入保温杯",
+                          "type": "action",
+                          "children": [
+                            {
+                              "name": "搜索提交",
+                              "type": "state",
+                              "children": [
+                                {
+                                  "name": "商城搜索结果页",
+                                  "type": "state",
+                                  "children": [
+                                    {
+                                      "name": "筛选按钮",
+                                      "type": "state",
+                                      "children": [
+                                        {
+                                          "name": "选择价格50-100",
+                                          "type": "action",
+                                          "children": [
+                                            {
+                                              "name": "应用筛选",
+                                              "type": "state",
+                                              "children": [
+                                                {
+                                                  "name": "筛选后商品列表",
+                                                  "type": "state",
+                                                  "children": [
+                                                    {
+                                                      "name": "商品卡",
+                                                      "type": "state",
+                                                      "children": [
+                                                        {
+                                                          "name": "商品详情页",
+                                                          "type": "state",
+                                                          "children": [
+                                                            {
+                                                              "name": "商品参数/规格区",
+                                                              "type": "state",
+                                                              "children": [
+                                                                {
+                                                                  "name": "商品参数面板",
+                                                                  "type": "state",
+                                                                  "children": [],
+                                                                  "pending": true,
+                                                                  "needs_verification": true,
+                                                                  "generated_by": "terminal_task_expansion",
+                                                                  "source_task_numbers": [
+                                                                    2
+                                                                  ],
+                                                                  "last_observed_at": "2026-08-28T00:00:00+08:00"
+                                                                }
+                                                              ],
+                                                              "pending": true,
+                                                              "needs_verification": true,
+                                                              "generated_by": "terminal_task_expansion",
+                                                              "source_task_numbers": [
+                                                                2
+                                                              ],
+                                                              "last_observed_at": "2026-08-28T00:00:00+08:00"
+                                                            }
+                                                          ],
+                                                          "pending": true,
+                                                          "needs_verification": true,
+                                                          "generated_by": "terminal_task_expansion",
+                                                          "source_task_numbers": [
+                                                            2
+                                                          ],
+                                                          "last_observed_at": "2026-08-28T00:00:00+08:00"
+                                                        }
+                                                      ],
+                                                      "pending": true,
+                                                      "needs_verification": true,
+                                                      "generated_by": "terminal_task_expansion",
+                                                      "source_task_numbers": [
+                                                        2
+                                                      ],
+                                                      "last_observed_at": "2026-08-28T00:00:00+08:00"
+                                                    }
+                                                  ],
+                                                  "pending": true,
+                                                  "needs_verification": true,
+                                                  "generated_by": "terminal_task_expansion",
+                                                  "source_task_numbers": [
+                                                    2
+                                                  ],
+                                                  "last_observed_at": "2026-08-28T00:00:00+08:00"
+                                                }
+                                              ],
+                                              "pending": true,
+                                              "needs_verification": true,
+                                              "generated_by": "terminal_task_expansion",
+                                              "source_task_numbers": [
+                                                2
+                                              ],
+                                              "last_observed_at": "2026-08-28T00:00:00+08:00"
+                                            }
+                                          ],
+                                          "pending": true,
+                                          "needs_verification": true,
+                                          "generated_by": "terminal_task_expansion",
+                                          "source_task_numbers": [
+                                            2
+                                          ],
+                                          "last_observed_at": "2026-08-28T00:00:00+08:00"
+                                        }
+                                      ],
+                                      "pending": true,
+                                      "needs_verification": true,
+                                      "generated_by": "terminal_task_expansion",
+                                      "source_task_numbers": [
+                                        2
+                                      ],
+                                      "last_observed_at": "2026-08-28T00:00:00+08:00"
+                                    }
+                                  ],
+                                  "pending": true,
+                                  "needs_verification": true,
+                                  "generated_by": "terminal_task_expansion",
+                                  "source_task_numbers": [
+                                    2
+                                  ],
+                                  "last_observed_at": "2026-08-28T00:00:00+08:00"
+                                }
+                              ],
+                              "pending": true,
+                              "needs_verification": true,
+                              "generated_by": "terminal_task_expansion",
+                              "source_task_numbers": [
+                                2
+                              ],
+                              "last_observed_at": "2026-08-28T00:00:00+08:00"
+                            }
+                          ],
+                          "pending": true,
+                          "needs_verification": true,
+                          "generated_by": "terminal_task_expansion",
+                          "source_task_numbers": [
+                            2
+                          ],
+                          "last_observed_at": "2026-08-28T00:00:00+08:00"
+                        }
+                      ],
+                      "last_observed_at": "2026-08-26T11:47:21+08:00",
+                      "last_screenshot": "artifacts/mall_utg_session/screenshots/mall_search_page.png",
+                      "observed_signature": "mall_search_page_20260826",
+                      "observed_texts": [
+                        "返回",
+                        "搜索框：安踏",
+                        "拍照搜索",
+                        "搜索",
+                        "历史记录",
+                        "历史记录词条",
+                        "猜你想搜",
+                        "猜你想搜换一换",
+                        "猜你想搜词条",
+                        "搜索发现",
+                        "搜索发现换一换",
+                        "搜索发现商品卡",
+                        "软键盘搜索键"
+                      ]
+                    }
+                  ],
+                  "generated_by": "adb_screenshot_observation",
+                  "last_observed_at": "2026-08-26T11:47:21+08:00"
+                },
+                {
+                  "name": "搜索提交",
+                  "type": "action",
+                  "children": [],
+                  "generated_by": "adb_screenshot_observation",
+                  "last_observed_at": "2026-08-26T11:28:37+08:00"
+                },
+                {
+                  "name": "拍照搜索入口",
+                  "type": "action",
+                  "children": [],
+                  "generated_by": "adb_screenshot_observation",
+                  "last_observed_at": "2026-08-26T11:28:37+08:00"
+                },
+                {
+                  "name": "购物车入口",
+                  "type": "action",
+                  "children": [
+                    {
+                      "name": "购物车页（空车态）",
+                      "type": "state",
+                      "children": [
+                        {
+                          "name": "返回",
+                          "type": "action",
+                          "children": [
+                            {
+                              "name": "商城首页",
+                              "type": "state",
+                              "children": []
+                            }
+                          ],
+                          "generated_by": "adb_screenshot_observation",
+                          "last_observed_at": "2026-08-26T11:49:07+08:00"
+                        },
+                        {
+                          "name": "去购物",
+                          "type": "action",
+                          "children": [
+                            {
+                              "name": "商城首页/推荐商品流",
+                              "type": "state",
+                              "children": []
+                            }
+                          ],
+                          "generated_by": "adb_screenshot_observation",
+                          "last_observed_at": "2026-08-26T11:49:07+08:00"
+                        },
+                        {
+                          "name": "猜你喜欢商品卡",
+                          "type": "action",
+                          "children": [
+                            {
+                              "name": "商品详情页",
+                              "type": "state",
+                              "children": [
+                                {
+                                  "name": "收藏按钮",
+                                  "type": "action",
+                                  "children": [
+                                    {
+                                      "name": "收藏结果态",
+                                      "type": "state",
+                                      "children": [],
+                                      "pending": true,
+                                      "needs_verification": true,
+                                      "generated_by": "terminal_task_expansion",
+                                      "source_task_numbers": [
+                                        4
+                                      ],
+                                      "last_observed_at": "2026-08-28T00:00:00+08:00"
+                                    }
+                                  ],
+                                  "pending": true,
+                                  "needs_verification": true,
+                                  "generated_by": "terminal_task_expansion",
+                                  "source_task_numbers": [
+                                    4
+                                  ],
+                                  "last_observed_at": "2026-08-28T00:00:00+08:00"
+                                }
+                              ],
+                              "pending": true,
+                              "needs_verification": true,
+                              "generated_by": "terminal_task_expansion",
+                              "last_observed_at": "2026-08-28T00:00:00+08:00",
+                              "source_task_numbers": [
+                                4
+                              ]
+                            }
+                          ],
+                          "generated_by": "adb_screenshot_observation",
+                          "last_observed_at": "2026-08-26T11:49:07+08:00"
+                        }
+                      ],
+                      "last_observed_at": "2026-08-26T11:49:07+08:00",
+                      "last_screenshot": "artifacts/mall_utg_session/screenshots/mall_cart_page.png",
+                      "observed_signature": "mall_cart_empty_20260826",
+                      "observed_texts": [
+                        "购物车",
+                        "暂无商品",
+                        "挑点好物，装满购物车吧",
+                        "去购物",
+                        "你可能会喜欢",
+                        "推荐商品卡"
+                      ]
+                    }
+                  ],
+                  "generated_by": "adb_screenshot_observation",
+                  "last_observed_at": "2026-08-26T11:49:07+08:00"
+                },
+                {
+                  "name": "我的订单",
+                  "type": "action",
+                  "children": [
+                    {
+                      "name": "商城订单页",
+                      "type": "state",
+                      "children": [
+                        {
+                          "name": "返回",
+                          "type": "action",
+                          "children": [
+                            {
+                              "name": "商城首页",
+                              "type": "state",
+                              "children": []
+                            }
+                          ],
+                          "generated_by": "adb_screenshot_observation",
+                          "last_observed_at": "2026-08-26T11:50:06+08:00"
+                        },
+                        {
+                          "name": "订单搜索框",
+                          "type": "action",
+                          "children": [
+                            {
+                              "name": "商城订单搜索页",
+                              "type": "state",
+                              "children": [
+                                {
+                                  "name": "输入耳机",
+                                  "type": "action",
+                                  "children": [
+                                    {
+                                      "name": "搜索提交",
+                                      "type": "state",
+                                      "children": [
+                                        {
+                                          "name": "订单搜索结果列表",
+                                          "type": "state",
+                                          "children": [
+                                            {
+                                              "name": "订单卡片",
+                                              "type": "state",
+                                              "children": [
+                                                {
+                                                  "name": "订单详情页",
+                                                  "type": "state",
+                                                  "children": [],
+                                                  "pending": true,
+                                                  "needs_verification": true,
+                                                  "generated_by": "terminal_task_expansion",
+                                                  "source_task_numbers": [
+                                                    6
+                                                  ],
+                                                  "last_observed_at": "2026-08-28T00:00:00+08:00"
+                                                }
+                                              ],
+                                              "pending": true,
+                                              "needs_verification": true,
+                                              "generated_by": "terminal_task_expansion",
+                                              "source_task_numbers": [
+                                                6
+                                              ],
+                                              "last_observed_at": "2026-08-28T00:00:00+08:00"
+                                            }
+                                          ],
+                                          "pending": true,
+                                          "needs_verification": true,
+                                          "generated_by": "terminal_task_expansion",
+                                          "source_task_numbers": [
+                                            6
+                                          ],
+                                          "last_observed_at": "2026-08-28T00:00:00+08:00"
+                                        }
+                                      ],
+                                      "pending": true,
+                                      "needs_verification": true,
+                                      "generated_by": "terminal_task_expansion",
+                                      "source_task_numbers": [
+                                        6
+                                      ],
+                                      "last_observed_at": "2026-08-28T00:00:00+08:00"
+                                    }
+                                  ],
+                                  "pending": true,
+                                  "needs_verification": true,
+                                  "generated_by": "terminal_task_expansion",
+                                  "source_task_numbers": [
+                                    6
+                                  ],
+                                  "last_observed_at": "2026-08-28T00:00:00+08:00"
+                                }
+                              ],
+                              "pending": true,
+                              "needs_verification": true,
+                              "generated_by": "terminal_task_expansion",
+                              "last_observed_at": "2026-08-28T00:00:00+08:00",
+                              "source_task_numbers": [
+                                6
+                              ]
+                            }
+                          ],
+                          "generated_by": "adb_screenshot_observation",
+                          "last_observed_at": "2026-08-26T11:50:06+08:00"
+                        },
+                        {
+                          "name": "包裹入口",
+                          "type": "action",
+                          "children": [],
+                          "generated_by": "adb_screenshot_observation",
+                          "last_observed_at": "2026-08-26T11:50:06+08:00"
+                        },
+                        {
+                          "name": "更多菜单",
+                          "type": "action",
+                          "children": [],
+                          "generated_by": "adb_screenshot_observation",
+                          "last_observed_at": "2026-08-26T11:50:06+08:00"
+                        },
+                        {
+                          "name": "订单状态tab（全部/待支付/待发货/待收货/使用/评价/售后）",
+                          "type": "action",
+                          "children": [
+                            {
+                              "name": "待收货订单列表",
+                              "type": "state",
+                              "children": [
+                                {
+                                  "name": "包裹入口",
+                                  "type": "action",
+                                  "children": [
+                                    {
+                                      "name": "包裹/物流列表页",
+                                      "type": "state",
+                                      "children": [
+                                        {
+                                          "name": "包裹卡片",
+                                          "type": "action",
+                                          "children": [
+                                            {
+                                              "name": "物流详情页",
+                                              "type": "state",
+                                              "children": [],
+                                              "pending": true,
+                                              "needs_verification": true,
+                                              "generated_by": "terminal_task_expansion",
+                                              "source_task_numbers": [
+                                                5
+                                              ],
+                                              "last_observed_at": "2026-08-28T00:00:00+08:00"
+                                            }
+                                          ],
+                                          "pending": true,
+                                          "needs_verification": true,
+                                          "generated_by": "terminal_task_expansion",
+                                          "source_task_numbers": [
+                                            5
+                                          ],
+                                          "last_observed_at": "2026-08-28T00:00:00+08:00"
+                                        }
+                                      ],
+                                      "pending": true,
+                                      "needs_verification": true,
+                                      "generated_by": "terminal_task_expansion",
+                                      "source_task_numbers": [
+                                        5
+                                      ],
+                                      "last_observed_at": "2026-08-28T00:00:00+08:00"
+                                    }
+                                  ],
+                                  "pending": true,
+                                  "needs_verification": true,
+                                  "generated_by": "terminal_task_expansion",
+                                  "source_task_numbers": [
+                                    5
+                                  ],
+                                  "last_observed_at": "2026-08-28T00:00:00+08:00"
+                                }
+                              ],
+                              "pending": true,
+                              "needs_verification": true,
+                              "generated_by": "terminal_task_expansion",
+                              "source_task_numbers": [
+                                5
+                              ],
+                              "last_observed_at": "2026-08-28T00:00:00+08:00"
+                            }
+                          ],
+                          "generated_by": "adb_screenshot_observation",
+                          "last_observed_at": "2026-08-26T11:50:06+08:00"
+                        },
+                        {
+                          "name": "订单卡片",
+                          "type": "action",
+                          "children": [],
+                          "generated_by": "adb_screenshot_observation",
+                          "last_observed_at": "2026-08-26T11:50:06+08:00"
+                        },
+                        {
+                          "name": "删除订单",
+                          "type": "action",
+                          "children": [
+                            {
+                              "name": "删除订单确认/结果态（待探索）",
+                              "type": "state",
+                              "children": [],
+                              "pending": true
+                            }
+                          ],
+                          "generated_by": "adb_screenshot_observation",
+                          "last_observed_at": "2026-08-26T11:50:06+08:00"
+                        },
+                        {
+                          "name": "再来一单",
+                          "type": "action",
+                          "children": [],
+                          "generated_by": "adb_screenshot_observation",
+                          "last_observed_at": "2026-08-26T11:50:06+08:00"
+                        }
+                      ],
+                      "last_observed_at": "2026-08-26T11:50:06+08:00",
+                      "last_screenshot": "artifacts/mall_utg_session/screenshots/mall_orders_page.png",
+                      "observed_signature": "mall_orders_page_20260826",
+                      "observed_texts": [
+                        "商城订单页",
+                        "搜索商品名/订单号/快递单号",
+                        "包裹",
+                        "更多菜单",
+                        "全部",
+                        "待支付",
+                        "待发货",
+                        "待收货/使用",
+                        "评价",
+                        "售后",
+                        "订单卡片",
+                        "删除订单",
+                        "再来一单"
+                      ]
+                    }
+                  ],
+                  "generated_by": "adb_screenshot_observation",
+                  "last_observed_at": "2026-08-26T11:50:06+08:00"
+                },
+                {
+                  "name": "订单报销",
+                  "type": "action",
+                  "children": [
+                    {
+                      "name": "订单报销页",
+                      "type": "state",
+                      "children": [
+                        {
+                          "name": "返回",
+                          "type": "action",
+                          "children": [
+                            {
+                              "name": "商城首页",
+                              "type": "state",
+                              "children": []
+                            }
+                          ],
+                          "generated_by": "adb_screenshot_observation",
+                          "last_observed_at": "2026-08-26T12:01:03+08:00"
+                        },
+                        {
+                          "name": "更多菜单",
+                          "type": "action",
+                          "children": [
+                            {
+                              "name": "订单报销更多菜单（待探索）",
+                              "type": "state",
+                              "children": [],
+                              "pending": true
+                            }
+                          ],
+                          "generated_by": "adb_screenshot_observation",
+                          "last_observed_at": "2026-08-26T12:01:03+08:00"
+                        },
+                        {
+                          "name": "报销等级券",
+                          "type": "action",
+                          "children": [
+                            {
+                              "name": "订单报销券详情/规则页",
+                              "type": "state",
+                              "children": [
+                                {
+                                  "name": "查看适用范围/规则说明",
+                                  "type": "action",
+                                  "children": [
+                                    {
+                                      "name": "规则说明展开态",
+                                      "type": "state",
+                                      "children": [],
+                                      "pending": true,
+                                      "needs_verification": true,
+                                      "generated_by": "terminal_task_expansion",
+                                      "source_task_numbers": [
+                                        8
+                                      ],
+                                      "last_observed_at": "2026-08-28T00:00:00+08:00"
+                                    }
+                                  ],
+                                  "pending": true,
+                                  "needs_verification": true,
+                                  "generated_by": "terminal_task_expansion",
+                                  "source_task_numbers": [
+                                    8
+                                  ],
+                                  "last_observed_at": "2026-08-28T00:00:00+08:00"
+                                }
+                              ],
+                              "pending": true,
+                              "needs_verification": true,
+                              "generated_by": "terminal_task_expansion",
+                              "source_task_numbers": [
+                                8
+                              ],
+                              "last_observed_at": "2026-08-28T00:00:00+08:00"
+                            }
+                          ],
+                          "generated_by": "adb_screenshot_observation",
+                          "last_observed_at": "2026-08-26T12:01:03+08:00"
+                        },
+                        {
+                          "name": "去使用券",
+                          "type": "action",
+                          "children": [
+                            {
+                              "name": "商城搜索/商品列表页",
+                              "type": "state",
+                              "children": [
+                                {
+                                  "name": "商品卡",
+                                  "type": "action",
+                                  "children": [
+                                    {
+                                      "name": "商品详情页",
+                                      "type": "state",
+                                      "children": [
+                                        {
+                                          "name": "优惠信息/券入口",
+                                          "type": "action",
+                                          "children": [
+                                            {
+                                              "name": "商品优惠券面板",
+                                              "type": "state",
+                                              "children": [],
+                                              "pending": true,
+                                              "needs_verification": true,
+                                              "generated_by": "terminal_task_expansion",
+                                              "source_task_numbers": [
+                                                9
+                                              ],
+                                              "last_observed_at": "2026-08-28T00:00:00+08:00"
+                                            }
+                                          ],
+                                          "pending": true,
+                                          "needs_verification": true,
+                                          "generated_by": "terminal_task_expansion",
+                                          "source_task_numbers": [
+                                            9
+                                          ],
+                                          "last_observed_at": "2026-08-28T00:00:00+08:00"
+                                        }
+                                      ],
+                                      "pending": true,
+                                      "needs_verification": true,
+                                      "generated_by": "terminal_task_expansion",
+                                      "source_task_numbers": [
+                                        9
+                                      ],
+                                      "last_observed_at": "2026-08-28T00:00:00+08:00"
+                                    }
+                                  ],
+                                  "pending": true,
+                                  "needs_verification": true,
+                                  "generated_by": "terminal_task_expansion",
+                                  "source_task_numbers": [
+                                    9
+                                  ],
+                                  "last_observed_at": "2026-08-28T00:00:00+08:00"
+                                }
+                              ],
+                              "pending": true,
+                              "needs_verification": true,
+                              "generated_by": "terminal_task_expansion",
+                              "source_task_numbers": [
+                                9
+                              ],
+                              "last_observed_at": "2026-08-28T00:00:00+08:00"
+                            }
+                          ],
+                          "generated_by": "adb_screenshot_observation",
+                          "last_observed_at": "2026-08-26T12:01:03+08:00"
+                        },
+                        {
+                          "name": "报销商品搜索框",
+                          "type": "action",
+                          "children": [
+                            {
+                              "name": "商城搜索页",
+                              "type": "state",
+                              "children": [
+                                {
+                                  "name": "输入纸巾",
+                                  "type": "action",
+                                  "children": [
+                                    {
+                                      "name": "搜索提交",
+                                      "type": "state",
+                                      "children": [
+                                        {
+                                          "name": "商城搜索结果页",
+                                          "type": "state",
+                                          "children": [
+                                            {
+                                              "name": "商品卡",
+                                              "type": "state",
+                                              "children": [
+                                                {
+                                                  "name": "商品详情页",
+                                                  "type": "state",
+                                                  "children": [],
+                                                  "pending": true,
+                                                  "needs_verification": true,
+                                                  "generated_by": "terminal_task_expansion",
+                                                  "source_task_numbers": [
+                                                    7
+                                                  ],
+                                                  "last_observed_at": "2026-08-28T00:00:00+08:00"
+                                                }
+                                              ],
+                                              "pending": true,
+                                              "needs_verification": true,
+                                              "generated_by": "terminal_task_expansion",
+                                              "source_task_numbers": [
+                                                7
+                                              ],
+                                              "last_observed_at": "2026-08-28T00:00:00+08:00"
+                                            }
+                                          ],
+                                          "pending": true,
+                                          "needs_verification": true,
+                                          "generated_by": "terminal_task_expansion",
+                                          "source_task_numbers": [
+                                            7
+                                          ],
+                                          "last_observed_at": "2026-08-28T00:00:00+08:00"
+                                        }
+                                      ],
+                                      "pending": true,
+                                      "needs_verification": true,
+                                      "generated_by": "terminal_task_expansion",
+                                      "source_task_numbers": [
+                                        7
+                                      ],
+                                      "last_observed_at": "2026-08-28T00:00:00+08:00"
+                                    }
+                                  ],
+                                  "pending": true,
+                                  "needs_verification": true,
+                                  "generated_by": "terminal_task_expansion",
+                                  "source_task_numbers": [
+                                    7
+                                  ],
+                                  "last_observed_at": "2026-08-28T00:00:00+08:00"
+                                }
+                              ]
+                            }
+                          ],
+                          "generated_by": "adb_screenshot_observation",
+                          "last_observed_at": "2026-08-26T12:01:03+08:00"
+                        },
+                        {
+                          "name": "频道tab",
+                          "type": "action",
+                          "children": [
+                            {
+                              "name": "商城国补频道页",
+                              "type": "state",
+                              "children": [
+                                {
+                                  "name": "返回/切回推荐",
+                                  "type": "action",
+                                  "children": [
+                                    {
+                                      "name": "商城首页",
+                                      "type": "state",
+                                      "children": []
+                                    }
+                                  ],
+                                  "generated_by": "adb_screenshot_observation",
+                                  "last_observed_at": "2026-08-26T12:04:27+08:00"
+                                },
+                                {
+                                  "name": "国补资格banner",
+                                  "type": "action",
+                                  "children": [],
+                                  "generated_by": "adb_screenshot_observation",
+                                  "last_observed_at": "2026-08-26T12:04:27+08:00"
+                                },
+                                {
+                                  "name": "城市选择",
+                                  "type": "action",
+                                  "children": [],
+                                  "generated_by": "adb_screenshot_observation",
+                                  "last_observed_at": "2026-08-26T12:04:27+08:00"
+                                },
+                                {
+                                  "name": "品类chips",
+                                  "type": "action",
+                                  "children": [],
+                                  "generated_by": "adb_screenshot_observation",
+                                  "last_observed_at": "2026-08-26T12:04:27+08:00"
+                                },
+                                {
+                                  "name": "国补商品卡",
+                                  "type": "action",
+                                  "children": [
+                                    {
+                                      "name": "商品详情页",
+                                      "type": "state",
+                                      "children": [
+                                        {
+                                          "name": "返回",
+                                          "type": "action",
+                                          "children": [
+                                            {
+                                              "name": "商城国补频道页",
+                                              "type": "state",
+                                              "children": []
+                                            }
+                                          ],
+                                          "generated_by": "adb_screenshot_observation",
+                                          "last_observed_at": "2026-08-26T12:05:42+08:00"
+                                        },
+                                        {
+                                          "name": "搜索入口",
+                                          "type": "action",
+                                          "children": [
+                                            {
+                                              "name": "商城搜索页",
+                                              "type": "state",
+                                              "children": []
+                                            }
+                                          ],
+                                          "generated_by": "adb_screenshot_observation",
+                                          "last_observed_at": "2026-08-26T12:05:42+08:00"
+                                        },
+                                        {
+                                          "name": "购物车入口",
+                                          "type": "action",
+                                          "children": [],
+                                          "generated_by": "adb_screenshot_observation",
+                                          "last_observed_at": "2026-08-26T12:05:42+08:00"
+                                        },
+                                        {
+                                          "name": "收藏按钮",
+                                          "type": "action",
+                                          "children": [],
+                                          "generated_by": "adb_screenshot_observation",
+                                          "last_observed_at": "2026-08-26T12:05:42+08:00"
+                                        },
+                                        {
+                                          "name": "更多菜单",
+                                          "type": "action",
+                                          "children": [],
+                                          "generated_by": "adb_screenshot_observation",
+                                          "last_observed_at": "2026-08-26T12:05:42+08:00"
+                                        },
+                                        {
+                                          "name": "图片/视频轮播",
+                                          "type": "action",
+                                          "children": [],
+                                          "generated_by": "adb_screenshot_observation",
+                                          "last_observed_at": "2026-08-26T12:05:42+08:00"
+                                        },
+                                        {
+                                          "name": "更多视频入口",
+                                          "type": "action",
+                                          "children": [],
+                                          "generated_by": "adb_screenshot_observation",
+                                          "last_observed_at": "2026-08-26T12:05:42+08:00"
+                                        },
+                                        {
+                                          "name": "优惠信息/券入口",
+                                          "type": "action",
+                                          "children": [],
+                                          "generated_by": "adb_screenshot_observation",
+                                          "last_observed_at": "2026-08-26T12:05:42+08:00"
+                                        },
+                                        {
+                                          "name": "物流发货信息",
+                                          "type": "action",
+                                          "children": [],
+                                          "generated_by": "adb_screenshot_observation",
+                                          "last_observed_at": "2026-08-26T12:05:42+08:00"
+                                        },
+                                        {
+                                          "name": "商品参数/规格区",
+                                          "type": "action",
+                                          "children": [],
+                                          "generated_by": "adb_screenshot_observation",
+                                          "last_observed_at": "2026-08-26T12:05:42+08:00"
+                                        },
+                                        {
+                                          "name": "售后/退货服务区",
+                                          "type": "action",
+                                          "children": [],
+                                          "generated_by": "adb_screenshot_observation",
+                                          "last_observed_at": "2026-08-26T12:05:42+08:00"
+                                        },
+                                        {
+                                          "name": "店铺入口",
+                                          "type": "action",
+                                          "children": [],
+                                          "generated_by": "adb_screenshot_observation",
+                                          "last_observed_at": "2026-08-26T12:05:42+08:00"
+                                        },
+                                        {
+                                          "name": "客服入口",
+                                          "type": "action",
+                                          "children": [],
+                                          "generated_by": "adb_screenshot_observation",
+                                          "last_observed_at": "2026-08-26T12:05:42+08:00"
+                                        },
+                                        {
+                                          "name": "加入购物车按钮",
+                                          "type": "action",
+                                          "children": [],
+                                          "generated_by": "adb_screenshot_observation",
+                                          "last_observed_at": "2026-08-26T12:05:42+08:00"
+                                        },
+                                        {
+                                          "name": "领券抢购/购买按钮",
+                                          "type": "action",
+                                          "children": [],
+                                          "generated_by": "adb_screenshot_observation",
+                                          "last_observed_at": "2026-08-26T12:05:42+08:00"
+                                        }
+                                      ],
+                                      "last_observed_at": "2026-08-26T12:05:42+08:00",
+                                      "last_screenshot": "artifacts/mall_utg_session/screenshots/mall_product_detail_normal.png",
+                                      "observed_signature": "mall_product_detail_20260826",
+                                      "observed_texts": [
+                                        "商品详情页",
+                                        "商品图片/视频轮播",
+                                        "搜索",
+                                        "购物车",
+                                        "收藏",
+                                        "更多菜单",
+                                        "价格信息",
+                                        "国补优惠",
+                                        "商品标题",
+                                        "服务标签",
+                                        "发货信息",
+                                        "商品参数",
+                                        "店铺入口",
+                                        "客服",
+                                        "加入购物车",
+                                        "领券抢购"
+                                      ]
+                                    }
+                                  ],
+                                  "generated_by": "adb_screenshot_observation",
+                                  "last_observed_at": "2026-08-26T12:05:42+08:00"
+                                },
+                                {
+                                  "name": "补贴价/购买按钮",
+                                  "type": "action",
+                                  "children": [],
+                                  "generated_by": "adb_screenshot_observation",
+                                  "last_observed_at": "2026-08-26T12:04:27+08:00"
+                                }
+                              ],
+                              "last_observed_at": "2026-08-26T12:04:27+08:00",
+                              "last_screenshot": "artifacts/mall_utg_session/screenshots/mall_guobu_channel.png",
+                              "observed_signature": "mall_guobu_channel_20260826",
+                              "observed_texts": [
+                                "商城国补频道",
+                                "先领资格再买商品",
+                                "去领取",
+                                "上海",
+                                "精选",
+                                "手机",
+                                "笔记本电脑",
+                                "平板电脑",
+                                "国补商品列表",
+                                "国补后约省",
+                                "补贴后价格"
+                              ]
+                            }
+                          ],
+                          "generated_by": "adb_screenshot_observation",
+                          "last_observed_at": "2026-08-26T12:04:27+08:00"
+                        },
+                        {
+                          "name": "商品卡",
+                          "type": "action",
+                          "children": [
+                            {
+                              "name": "商品详情页",
+                              "type": "state",
+                              "children": [
+                                {
+                                  "name": "商品参数/规格区",
+                                  "type": "action",
+                                  "children": [
+                                    {
+                                      "name": "商品参数面板",
+                                      "type": "state",
+                                      "children": [],
+                                      "pending": true,
+                                      "needs_verification": true,
+                                      "generated_by": "terminal_task_expansion",
+                                      "source_task_numbers": [
+                                        10
+                                      ],
+                                      "last_observed_at": "2026-08-28T00:00:00+08:00"
+                                    }
+                                  ],
+                                  "pending": true,
+                                  "needs_verification": true,
+                                  "generated_by": "terminal_task_expansion",
+                                  "source_task_numbers": [
+                                    10
+                                  ],
+                                  "last_observed_at": "2026-08-28T00:00:00+08:00"
+                                }
+                              ],
+                              "pending": true,
+                              "needs_verification": true,
+                              "generated_by": "terminal_task_expansion",
+                              "source_task_numbers": [
+                                10
+                              ],
+                              "last_observed_at": "2026-08-28T00:00:00+08:00"
+                            }
+                          ],
+                          "generated_by": "adb_screenshot_observation",
+                          "last_observed_at": "2026-08-26T12:01:03+08:00"
+                        }
+                      ],
+                      "last_observed_at": "2026-08-26T12:01:03+08:00",
+                      "last_screenshot": "artifacts/mall_utg_session/screenshots/mall_invoice_page.png",
+                      "observed_signature": "mall_invoice_page_20260826",
+                      "observed_texts": [
+                        "订单报销",
+                        "多买多报",
+                        "等级券",
+                        "先下单再报销",
+                        "神券助力报销",
+                        "去使用",
+                        "搜索框",
+                        "频道tab",
+                        "商品卡"
+                      ]
+                    }
+                  ],
+                  "generated_by": "adb_screenshot_observation",
+                  "last_observed_at": "2026-08-26T12:01:03+08:00"
+                },
+                {
+                  "name": "天天抽券",
+                  "type": "action",
+                  "children": [
+                    {
+                      "name": "抽券活动页",
+                      "type": "state",
+                      "children": [
+                        {
+                          "name": "返回",
+                          "type": "action",
+                          "children": [
+                            {
+                              "name": "商城首页",
+                              "type": "state",
+                              "children": []
+                            }
+                          ],
+                          "generated_by": "adb_screenshot_observation",
+                          "last_observed_at": "2026-08-26T12:03:09+08:00"
+                        },
+                        {
+                          "name": "更多菜单",
+                          "type": "action",
+                          "children": [],
+                          "generated_by": "adb_screenshot_observation",
+                          "last_observed_at": "2026-08-26T12:03:09+08:00"
+                        },
+                        {
+                          "name": "每日好券区",
+                          "type": "action",
+                          "children": [
+                            {
+                              "name": "抽券规则/券详情页",
+                              "type": "state",
+                              "children": [],
+                              "pending": true,
+                              "needs_verification": true,
+                              "generated_by": "terminal_task_expansion",
+                              "last_observed_at": "2026-08-28T00:00:00+08:00",
+                              "source_task_numbers": [
+                                12
+                              ]
+                            }
+                          ],
+                          "generated_by": "adb_screenshot_observation",
+                          "last_observed_at": "2026-08-26T12:03:09+08:00"
+                        },
+                        {
+                          "name": "活动搜索框",
+                          "type": "action",
+                          "children": [
+                            {
+                              "name": "商城搜索页",
+                              "type": "state",
+                              "children": []
+                            }
+                          ],
+                          "generated_by": "adb_screenshot_observation",
+                          "last_observed_at": "2026-08-26T12:03:09+08:00"
+                        },
+                        {
+                          "name": "分类tab",
+                          "type": "action",
+                          "children": [
+                            {
+                              "name": "抽券商品分类切换态",
+                              "type": "state",
+                              "children": [
+                                {
+                                  "name": "活动商品卡",
+                                  "type": "action",
+                                  "children": [
+                                    {
+                                      "name": "商品详情页",
+                                      "type": "state",
+                                      "children": [],
+                                      "pending": true,
+                                      "needs_verification": true,
+                                      "generated_by": "terminal_task_expansion",
+                                      "source_task_numbers": [
+                                        11
+                                      ],
+                                      "last_observed_at": "2026-08-28T00:00:00+08:00"
+                                    }
+                                  ],
+                                  "pending": true,
+                                  "needs_verification": true,
+                                  "generated_by": "terminal_task_expansion",
+                                  "source_task_numbers": [
+                                    11
+                                  ],
+                                  "last_observed_at": "2026-08-28T00:00:00+08:00"
+                                }
+                              ],
+                              "pending": true,
+                              "needs_verification": true,
+                              "generated_by": "terminal_task_expansion",
+                              "last_observed_at": "2026-08-28T00:00:00+08:00",
+                              "source_task_numbers": [
+                                11
+                              ]
+                            }
+                          ],
+                          "generated_by": "adb_screenshot_observation",
+                          "last_observed_at": "2026-08-26T12:03:09+08:00"
+                        },
+                        {
+                          "name": "活动商品卡",
+                          "type": "action",
+                          "children": [],
+                          "generated_by": "adb_screenshot_observation",
+                          "last_observed_at": "2026-08-26T12:03:09+08:00"
+                        },
+                        {
+                          "name": "抢购/购买按钮",
+                          "type": "action",
+                          "children": [],
+                          "generated_by": "adb_screenshot_observation",
+                          "last_observed_at": "2026-08-26T12:03:09+08:00"
+                        }
+                      ],
+                      "last_observed_at": "2026-08-26T12:03:09+08:00",
+                      "last_screenshot": "artifacts/mall_utg_session/screenshots/mall_lottery_page.png",
+                      "observed_signature": "mall_lottery_page_20260826",
+                      "observed_texts": [
+                        "天天抽券",
+                        "最高88元",
+                        "每日好券开启中",
+                        "搜索框",
+                        "用券下单更优惠",
+                        "精选",
+                        "运动户外",
+                        "手机数码",
+                        "服饰鞋包",
+                        "家电",
+                        "商品卡",
+                        "抢"
+                      ]
+                    }
+                  ],
+                  "generated_by": "adb_screenshot_observation",
+                  "last_observed_at": "2026-08-26T12:03:09+08:00"
+                },
+                {
+                  "name": "充值中心",
+                  "type": "action",
+                  "children": [
+                    {
+                      "name": "充值中心页",
+                      "type": "state",
+                      "children": [
+                        {
+                          "name": "返回",
+                          "type": "action",
+                          "children": [
+                            {
+                              "name": "商城首页",
+                              "type": "state",
+                              "children": []
+                            }
+                          ],
+                          "generated_by": "adb_screenshot_observation",
+                          "last_observed_at": "2026-08-26T12:10:33+08:00"
+                        },
+                        {
+                          "name": "更多菜单",
+                          "type": "action",
+                          "children": [],
+                          "generated_by": "adb_screenshot_observation",
+                          "last_observed_at": "2026-08-26T12:10:33+08:00"
+                        },
+                        {
+                          "name": "充值类型tab（话费/流量/加油/水电煤）",
+                          "type": "action",
+                          "children": [
+                            {
+                              "name": "话费充值态",
+                              "type": "state",
+                              "children": [
+                                {
+                                  "name": "号码/账户选择",
+                                  "type": "action",
+                                  "children": [
+                                    {
+                                      "name": "充值账号选择/编辑态",
+                                      "type": "state",
+                                      "children": [
+                                        {
+                                          "name": "充值金额档位",
+                                          "type": "action",
+                                          "children": [
+                                            {
+                                              "name": "充值确认页/支付前置页",
+                                              "type": "state",
+                                              "children": [],
+                                              "pending": true,
+                                              "needs_verification": true,
+                                              "generated_by": "terminal_task_expansion",
+                                              "source_task_numbers": [
+                                                14
+                                              ],
+                                              "last_observed_at": "2026-08-28T00:00:00+08:00"
+                                            }
+                                          ],
+                                          "pending": true,
+                                          "needs_verification": true,
+                                          "generated_by": "terminal_task_expansion",
+                                          "source_task_numbers": [
+                                            14
+                                          ],
+                                          "last_observed_at": "2026-08-28T00:00:00+08:00"
+                                        }
+                                      ],
+                                      "pending": true,
+                                      "needs_verification": true,
+                                      "generated_by": "terminal_task_expansion",
+                                      "source_task_numbers": [
+                                        14
+                                      ],
+                                      "last_observed_at": "2026-08-28T00:00:00+08:00"
+                                    }
+                                  ],
+                                  "pending": true,
+                                  "needs_verification": true,
+                                  "generated_by": "terminal_task_expansion",
+                                  "source_task_numbers": [
+                                    14
+                                  ],
+                                  "last_observed_at": "2026-08-28T00:00:00+08:00"
+                                }
+                              ],
+                              "pending": true,
+                              "needs_verification": true,
+                              "generated_by": "terminal_task_expansion",
+                              "source_task_numbers": [
+                                14
+                              ],
+                              "last_observed_at": "2026-08-28T00:00:00+08:00"
+                            }
+                          ],
+                          "generated_by": "adb_screenshot_observation",
+                          "last_observed_at": "2026-08-26T12:10:33+08:00"
+                        },
+                        {
+                          "name": "号码/账户选择",
+                          "type": "action",
+                          "children": [],
+                          "generated_by": "adb_screenshot_observation",
+                          "last_observed_at": "2026-08-26T12:10:33+08:00"
+                        },
+                        {
+                          "name": "站内信提醒设置",
+                          "type": "action",
+                          "children": [
+                            {
+                              "name": "充值提醒设置页",
+                              "type": "state",
+                              "children": [],
+                              "pending": true,
+                              "needs_verification": true,
+                              "generated_by": "terminal_task_expansion",
+                              "last_observed_at": "2026-08-28T00:00:00+08:00",
+                              "source_task_numbers": [
+                                15
+                              ]
+                            }
+                          ],
+                          "generated_by": "adb_screenshot_observation",
+                          "last_observed_at": "2026-08-26T12:10:33+08:00"
+                        },
+                        {
+                          "name": "充值金额档位",
+                          "type": "action",
+                          "children": [],
+                          "generated_by": "adb_screenshot_observation",
+                          "last_observed_at": "2026-08-26T12:10:33+08:00"
+                        },
+                        {
+                          "name": "福利预告关闭",
+                          "type": "action",
+                          "children": [
+                            {
+                              "name": "充值中心展示态",
+                              "type": "state",
+                              "children": []
+                            }
+                          ],
+                          "generated_by": "adb_screenshot_observation",
+                          "last_observed_at": "2026-08-26T12:10:33+08:00"
+                        },
+                        {
+                          "name": "抽门票卡",
+                          "type": "action",
+                          "children": [],
+                          "generated_by": "adb_screenshot_observation",
+                          "last_observed_at": "2026-08-26T12:10:33+08:00"
+                        },
+                        {
+                          "name": "开宝箱卡",
+                          "type": "action",
+                          "children": [],
+                          "generated_by": "adb_screenshot_observation",
+                          "last_observed_at": "2026-08-26T12:10:33+08:00"
+                        },
+                        {
+                          "name": "活动banner",
+                          "type": "action",
+                          "children": [],
+                          "generated_by": "adb_screenshot_observation",
+                          "last_observed_at": "2026-08-26T12:10:33+08:00"
+                        },
+                        {
+                          "name": "提醒抢券",
+                          "type": "action",
+                          "children": [],
+                          "generated_by": "adb_screenshot_observation",
+                          "last_observed_at": "2026-08-26T12:10:33+08:00"
+                        }
+                      ],
+                      "last_observed_at": "2026-08-26T12:10:33+08:00",
+                      "last_screenshot": "artifacts/mall_utg_session/screenshots/mall_recharge_page.png",
+                      "observed_signature": "mall_recharge_page_20260826",
+                      "observed_texts": [
+                        "充值中心",
+                        "话费",
+                        "流量",
+                        "加油",
+                        "水电煤",
+                        "暂不支持此号码充值",
+                        "运营商维护提醒",
+                        "设置",
+                        "充值金额档位",
+                        "福利预告",
+                        "抽门票",
+                        "开宝箱",
+                        "去查看",
+                        "提醒抢券"
+                      ]
+                    }
+                  ],
+                  "generated_by": "adb_screenshot_observation",
+                  "last_observed_at": "2026-08-26T12:10:33+08:00"
+                },
+                {
+                  "name": "券红包",
+                  "type": "action",
+                  "children": [
+                    {
+                      "name": "券红包页",
+                      "type": "state",
+                      "children": [
+                        {
+                          "name": "返回",
+                          "type": "action",
+                          "children": [
+                            {
+                              "name": "商城首页",
+                              "type": "state",
+                              "children": []
+                            }
+                          ],
+                          "generated_by": "adb_screenshot_observation",
+                          "last_observed_at": "2026-08-26T12:02:12+08:00"
+                        },
+                        {
+                          "name": "分享入口",
+                          "type": "action",
+                          "children": [],
+                          "generated_by": "adb_screenshot_observation",
+                          "last_observed_at": "2026-08-26T12:02:12+08:00"
+                        },
+                        {
+                          "name": "更多菜单",
+                          "type": "action",
+                          "children": [],
+                          "generated_by": "adb_screenshot_observation",
+                          "last_observed_at": "2026-08-26T12:02:12+08:00"
+                        },
+                        {
+                          "name": "我的优惠卡",
+                          "type": "action",
+                          "children": [],
+                          "generated_by": "adb_screenshot_observation",
+                          "last_observed_at": "2026-08-26T12:02:12+08:00"
+                        },
+                        {
+                          "name": "更多优惠入口",
+                          "type": "action",
+                          "children": [],
+                          "generated_by": "adb_screenshot_observation",
+                          "last_observed_at": "2026-08-26T12:02:12+08:00"
+                        },
+                        {
+                          "name": "去使用券",
+                          "type": "action",
+                          "children": [],
+                          "generated_by": "adb_screenshot_observation",
+                          "last_observed_at": "2026-08-26T12:02:12+08:00"
+                        },
+                        {
+                          "name": "领优惠券包入口",
+                          "type": "action",
+                          "children": [],
+                          "generated_by": "adb_screenshot_observation",
+                          "last_observed_at": "2026-08-26T12:02:12+08:00"
+                        },
+                        {
+                          "name": "签到领券",
+                          "type": "action",
+                          "children": [],
+                          "generated_by": "adb_screenshot_observation",
+                          "last_observed_at": "2026-08-26T12:02:12+08:00"
+                        },
+                        {
+                          "name": "提醒开关",
+                          "type": "action",
+                          "children": [],
+                          "generated_by": "adb_screenshot_observation",
+                          "last_observed_at": "2026-08-26T12:02:12+08:00"
+                        },
+                        {
+                          "name": "分类tab",
+                          "type": "action",
+                          "children": [
+                            {
+                              "name": "券红包分类切换态",
+                              "type": "state",
+                              "children": [
+                                {
+                                  "name": "券商品卡",
+                                  "type": "action",
+                                  "children": [
+                                    {
+                                      "name": "商品详情页",
+                                      "type": "state",
+                                      "children": [],
+                                      "pending": true,
+                                      "needs_verification": true,
+                                      "generated_by": "terminal_task_expansion",
+                                      "source_task_numbers": [
+                                        13
+                                      ],
+                                      "last_observed_at": "2026-08-28T00:00:00+08:00"
+                                    }
+                                  ],
+                                  "pending": true,
+                                  "needs_verification": true,
+                                  "generated_by": "terminal_task_expansion",
+                                  "source_task_numbers": [
+                                    13
+                                  ],
+                                  "last_observed_at": "2026-08-28T00:00:00+08:00"
+                                }
+                              ],
+                              "pending": true,
+                              "needs_verification": true,
+                              "generated_by": "terminal_task_expansion",
+                              "last_observed_at": "2026-08-28T00:00:00+08:00",
+                              "source_task_numbers": [
+                                13
+                              ]
+                            }
+                          ],
+                          "generated_by": "adb_screenshot_observation",
+                          "last_observed_at": "2026-08-26T12:02:12+08:00"
+                        },
+                        {
+                          "name": "券商品卡",
+                          "type": "action",
+                          "children": [],
+                          "generated_by": "adb_screenshot_observation",
+                          "last_observed_at": "2026-08-26T12:02:12+08:00"
+                        },
+                        {
+                          "name": "立即领/入会领按钮",
+                          "type": "action",
+                          "children": [],
+                          "generated_by": "adb_screenshot_observation",
+                          "last_observed_at": "2026-08-26T12:02:12+08:00"
+                        }
+                      ],
+                      "last_observed_at": "2026-08-26T12:02:12+08:00",
+                      "last_screenshot": "artifacts/mall_utg_session/screenshots/mall_coupon_page.png",
+                      "observed_signature": "mall_coupon_page_20260826",
+                      "observed_texts": [
+                        "券红包",
+                        "我的优惠",
+                        "优惠券",
+                        "购物红包",
+                        "更多",
+                        "去使用",
+                        "领优惠券包",
+                        "签到领券",
+                        "提醒我",
+                        "精选",
+                        "家居百货",
+                        "食品酒饮",
+                        "运动户外",
+                        "男装",
+                        "券商品列表",
+                        "立即领"
+                      ]
+                    }
+                  ],
+                  "generated_by": "adb_screenshot_observation",
+                  "last_observed_at": "2026-08-26T12:02:12+08:00"
+                },
+                {
+                  "name": "限时活动卡",
+                  "type": "action",
+                  "children": [
+                    {
+                      "name": "限时活动会场页",
+                      "type": "state",
+                      "children": [
+                        {
+                          "name": "活动商品卡",
+                          "type": "action",
+                          "children": [
+                            {
+                              "name": "商品详情页",
+                              "type": "state",
+                              "children": [],
+                              "pending": true,
+                              "needs_verification": true,
+                              "generated_by": "terminal_task_expansion",
+                              "source_task_numbers": [
+                                20
+                              ],
+                              "last_observed_at": "2026-08-28T00:00:00+08:00"
+                            }
+                          ],
+                          "pending": true,
+                          "needs_verification": true,
+                          "generated_by": "terminal_task_expansion",
+                          "source_task_numbers": [
+                            20
+                          ],
+                          "last_observed_at": "2026-08-28T00:00:00+08:00"
+                        }
+                      ],
+                      "pending": true,
+                      "needs_verification": true,
+                      "generated_by": "terminal_task_expansion",
+                      "source_task_numbers": [
+                        20
+                      ],
+                      "last_observed_at": "2026-08-28T00:00:00+08:00"
+                    }
+                  ],
+                  "generated_by": "adb_screenshot_observation",
+                  "last_observed_at": "2026-08-26T11:28:37+08:00",
+                  "pending": true,
+                  "needs_verification": true,
+                  "source_task_numbers": [
+                    20
+                  ]
+                },
+                {
+                  "name": "大牌试用活动卡",
+                  "type": "action",
+                  "children": [],
+                  "generated_by": "adb_screenshot_observation",
+                  "last_observed_at": "2026-08-26T11:28:37+08:00"
+                },
+                {
+                  "name": "补贴券活动条",
+                  "type": "action",
+                  "children": [],
+                  "generated_by": "adb_screenshot_observation",
+                  "last_observed_at": "2026-08-26T11:28:37+08:00"
+                },
+                {
+                  "name": "频道tab（推荐/直播精选/国补/新品/关注等）",
+                  "type": "action",
+                  "children": [],
+                  "generated_by": "adb_screenshot_observation",
+                  "last_observed_at": "2026-08-26T11:28:37+08:00"
+                },
+                {
+                  "name": "直播商品卡",
+                  "type": "action",
+                  "children": [
+                    {
+                      "name": "商城直播间/直播商品页",
+                      "type": "state",
+                      "children": [
+                        {
+                          "name": "关闭",
+                          "type": "action",
+                          "children": [
+                            {
+                              "name": "商城首页",
+                              "type": "state",
+                              "children": []
+                            }
+                          ],
+                          "generated_by": "adb_screenshot_observation",
+                          "last_observed_at": "2026-08-27T15:41:52+08:00"
+                        },
+                        {
+                          "name": "主播信息入口",
+                          "type": "action",
+                          "children": [],
+                          "generated_by": "adb_screenshot_observation",
+                          "last_observed_at": "2026-08-27T15:41:52+08:00"
+                        },
+                        {
+                          "name": "关注按钮",
+                          "type": "action",
+                          "children": [],
+                          "generated_by": "adb_screenshot_observation",
+                          "last_observed_at": "2026-08-27T15:41:52+08:00"
+                        },
+                        {
+                          "name": "在线人数/热度入口",
+                          "type": "action",
+                          "children": [],
+                          "generated_by": "adb_screenshot_observation",
+                          "last_observed_at": "2026-08-27T15:41:52+08:00"
+                        },
+                        {
+                          "name": "带货榜/榜单入口",
+                          "type": "action",
+                          "children": [
+                            {
+                              "name": "直播带货榜单页/面板",
+                              "type": "state",
+                              "children": [],
+                              "pending": true,
+                              "needs_verification": true,
+                              "generated_by": "terminal_task_expansion",
+                              "last_observed_at": "2026-08-28T00:00:00+08:00",
+                              "source_task_numbers": [
+                                18
+                              ]
+                            }
+                          ],
+                          "generated_by": "adb_screenshot_observation",
+                          "last_observed_at": "2026-08-27T15:41:52+08:00"
+                        },
+                        {
+                          "name": "直播活动卡",
+                          "type": "action",
+                          "children": [],
+                          "generated_by": "adb_screenshot_observation",
+                          "last_observed_at": "2026-08-27T15:41:52+08:00"
+                        },
+                        {
+                          "name": "评论输入框",
+                          "type": "action",
+                          "children": [],
+                          "generated_by": "adb_screenshot_observation",
+                          "last_observed_at": "2026-08-27T15:41:52+08:00"
+                        },
+                        {
+                          "name": "表情入口",
+                          "type": "action",
+                          "children": [],
+                          "generated_by": "adb_screenshot_observation",
+                          "last_observed_at": "2026-08-27T15:41:52+08:00"
+                        },
+                        {
+                          "name": "小黄车/购物车入口",
+                          "type": "action",
+                          "children": [
+                            {
+                              "name": "直播商品列表面板",
+                              "type": "state",
+                              "children": [
+                                {
+                                  "name": "关闭/下滑返回直播间",
+                                  "type": "action",
+                                  "children": [
+                                    {
+                                      "name": "商城直播间/直播商品页",
+                                      "type": "state",
+                                      "children": []
+                                    }
+                                  ],
+                                  "generated_by": "adb_screenshot_observation",
+                                  "last_observed_at": "2026-08-27T15:44:07+08:00"
+                                },
+                                {
+                                  "name": "新人福利banner",
+                                  "type": "action",
+                                  "children": [],
+                                  "generated_by": "adb_screenshot_observation",
+                                  "last_observed_at": "2026-08-27T15:44:07+08:00"
+                                },
+                                {
+                                  "name": "商品搜索框",
+                                  "type": "action",
+                                  "children": [
+                                    {
+                                      "name": "输入纸巾",
+                                      "type": "state",
+                                      "children": [
+                                        {
+                                          "name": "直播商品搜索结果态",
+                                          "type": "state",
+                                          "children": [],
+                                          "pending": true,
+                                          "needs_verification": true,
+                                          "generated_by": "terminal_task_expansion",
+                                          "source_task_numbers": [
+                                            17
+                                          ],
+                                          "last_observed_at": "2026-08-28T00:00:00+08:00"
+                                        }
+                                      ],
+                                      "pending": true,
+                                      "needs_verification": true,
+                                      "generated_by": "terminal_task_expansion",
+                                      "source_task_numbers": [
+                                        17
+                                      ],
+                                      "last_observed_at": "2026-08-28T00:00:00+08:00"
+                                    }
+                                  ],
+                                  "generated_by": "adb_screenshot_observation",
+                                  "last_observed_at": "2026-08-27T15:44:07+08:00"
+                                },
+                                {
+                                  "name": "订单入口",
+                                  "type": "action",
+                                  "children": [
+                                    {
+                                      "name": "商城订单页",
+                                      "type": "state",
+                                      "children": []
+                                    }
+                                  ],
+                                  "generated_by": "adb_screenshot_observation",
+                                  "last_observed_at": "2026-08-27T15:44:07+08:00"
+                                },
+                                {
+                                  "name": "购物车入口",
+                                  "type": "action",
+                                  "children": [],
+                                  "generated_by": "adb_screenshot_observation",
+                                  "last_observed_at": "2026-08-27T15:44:07+08:00"
+                                },
+                                {
+                                  "name": "更多菜单",
+                                  "type": "action",
+                                  "children": [],
+                                  "generated_by": "adb_screenshot_observation",
+                                  "last_observed_at": "2026-08-27T15:44:07+08:00"
+                                },
+                                {
+                                  "name": "分类tab",
+                                  "type": "action",
+                                  "children": [],
+                                  "generated_by": "adb_screenshot_observation",
+                                  "last_observed_at": "2026-08-27T15:44:07+08:00"
+                                },
+                                {
+                                  "name": "直播商品列表卡",
+                                  "type": "action",
+                                  "children": [
+                                    {
+                                      "name": "直播商品详情浮窗",
+                                      "type": "state",
+                                      "children": [],
+                                      "pending": true,
+                                      "needs_verification": true,
+                                      "generated_by": "terminal_task_expansion",
+                                      "last_observed_at": "2026-08-28T00:00:00+08:00",
+                                      "source_task_numbers": [
+                                        16
+                                      ]
+                                    }
+                                  ],
+                                  "generated_by": "adb_screenshot_observation",
+                                  "last_observed_at": "2026-08-27T15:44:07+08:00"
+                                },
+                                {
+                                  "name": "商家信息入口",
+                                  "type": "action",
+                                  "children": [],
+                                  "generated_by": "adb_screenshot_observation",
+                                  "last_observed_at": "2026-08-27T15:44:07+08:00"
+                                },
+                                {
+                                  "name": "加购按钮",
+                                  "type": "action",
+                                  "children": [],
+                                  "generated_by": "adb_screenshot_observation",
+                                  "last_observed_at": "2026-08-27T15:44:07+08:00"
+                                },
+                                {
+                                  "name": "去抢购按钮",
+                                  "type": "action",
+                                  "children": [],
+                                  "generated_by": "adb_screenshot_observation",
+                                  "last_observed_at": "2026-08-27T15:44:07+08:00"
+                                },
+                                {
+                                  "name": "参与抽奖按钮",
+                                  "type": "action",
+                                  "children": [],
+                                  "generated_by": "adb_screenshot_observation",
+                                  "last_observed_at": "2026-08-27T15:44:07+08:00"
+                                }
+                              ],
+                              "last_observed_at": "2026-08-27T15:44:07+08:00",
+                              "last_screenshot": "artifacts/mall_utg_session/screenshots/live_product_list_panel.png",
+                              "observed_signature": "live_product_list_panel_20260827",
+                              "observed_texts": [
+                                "直播商品列表面板",
+                                "新人专享限时福利",
+                                "搜索商品/序号",
+                                "订单",
+                                "购物车",
+                                "更多",
+                                "全部",
+                                "休闲食品",
+                                "家清纸品",
+                                "个人护理",
+                                "餐饮厨具",
+                                "商品列表卡",
+                                "讲解中",
+                                "商家信息",
+                                "加购按钮",
+                                "去抢购",
+                                "参与抽奖"
+                              ]
+                            }
+                          ],
+                          "generated_by": "adb_screenshot_observation",
+                          "last_observed_at": "2026-08-27T15:44:07+08:00"
+                        },
+                        {
+                          "name": "礼物入口",
+                          "type": "action",
+                          "children": [],
+                          "generated_by": "adb_screenshot_observation",
+                          "last_observed_at": "2026-08-27T15:41:52+08:00"
+                        },
+                        {
+                          "name": "分享入口",
+                          "type": "action",
+                          "children": [],
+                          "generated_by": "adb_screenshot_observation",
+                          "last_observed_at": "2026-08-27T15:41:52+08:00"
+                        },
+                        {
+                          "name": "商品讲解卡",
+                          "type": "action",
+                          "children": [],
+                          "generated_by": "adb_screenshot_observation",
+                          "last_observed_at": "2026-08-27T15:41:52+08:00"
+                        },
+                        {
+                          "name": "抢购/购买按钮",
+                          "type": "action",
+                          "children": [],
+                          "generated_by": "adb_screenshot_observation",
+                          "last_observed_at": "2026-08-27T15:41:52+08:00"
+                        }
+                      ],
+                      "last_observed_at": "2026-08-27T15:41:52+08:00",
+                      "last_screenshot": "artifacts/mall_utg_session/screenshots/live_product_card_current.png",
+                      "observed_signature": "mall_live_product_current_20260827",
+                      "observed_texts": [
+                        "商城直播间/直播商品页",
+                        "主播头像/昵称",
+                        "关注",
+                        "在线人数/热度",
+                        "关闭",
+                        "个人护理榜第1名",
+                        "直播活动卡",
+                        "现货日活动卡",
+                        "评论区",
+                        "评论输入框",
+                        "表情入口",
+                        "小黄车/购物车入口",
+                        "礼物入口",
+                        "分享入口"
+                      ]
+                    }
+                  ],
+                  "generated_by": "adb_screenshot_observation",
+                  "last_observed_at": "2026-08-27T15:41:52+08:00"
+                },
+                {
+                  "name": "商品推荐卡",
+                  "type": "action",
+                  "children": [],
+                  "generated_by": "adb_screenshot_observation",
+                  "last_observed_at": "2026-08-26T11:28:37+08:00"
+                },
+                {
+                  "name": "店铺/主播入口",
+                  "type": "action",
+                  "children": [
+                    {
+                      "name": "店铺/主播页（待探索）",
+                      "type": "state",
+                      "children": [],
+                      "pending": true
+                    }
+                  ],
+                  "generated_by": "adb_screenshot_observation",
+                  "last_observed_at": "2026-08-26T11:28:37+08:00"
+                }
+              ],
+              "last_observed_at": "2026-08-26T11:28:37+08:00",
+              "observed_texts": [
+                "商城",
+                "搜索框：安踏",
+                "拍照搜索",
+                "购物车",
+                "我的订单",
+                "订单报销",
+                "天天抽券",
+                "充值中心",
+                "券红包",
+                "限时疯抢",
+                "大牌试用",
+                "商城补贴券",
+                "推荐",
+                "直播精选",
+                "国补",
+                "新品",
+                "关注",
+                "游戏CLUB",
+                "直播商品双列流"
+              ],
+              "last_screenshot": "artifacts/mall_utg_session/screenshots/mall_home_current.png",
+              "observed_signature": "mall_home_screenshot_20260826"
+            }
+          ],
+          "generated_by": "manual_bootstrap"
+        },
+        {
+          "name": "红线规则",
+          "type": "state",
+          "children": [
+            {
+              "name": "支付/提交订单/授权/充值等到展示态即停手",
+              "type": "action",
+              "children": [
+                {
+                  "name": "红线-不点击",
+                  "type": "state",
+                  "children": []
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

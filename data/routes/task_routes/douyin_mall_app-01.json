@@ -1,0 +1,107 @@
+{
+  "run_id": "douyin_mall_app-01",
+  "scenario": "douyin_mall_app",
+  "task_number": 1,
+  "instruction": "我想搜索{充电宝}，打开{搜索结果中第1个可见商品}并查看{保障面板中第1项可见服务}的保障说明",
+  "raw_witness_count": 1,
+  "goal_route_count": 1,
+  "instruction_route_count": 1,
+  "goal_nonredundant_route_count": 1,
+  "instruction_nonredundant_route_count": 1,
+  "goal_routes": [
+    {
+      "route_signature": [
+        [
+          "action",
+          "启动App"
+        ],
+        [
+          "page",
+          "douyin_mall_app:0.1.0"
+        ],
+        [
+          "action",
+          "搜索框"
+        ],
+        [
+          "page",
+          "douyin_mall_app:0.1.0.0.0"
+        ],
+        [
+          "action",
+          "搜索提交"
+        ],
+        [
+          "page",
+          "douyin_mall_app:0.1.0.0.0.1.0"
+        ],
+        [
+          "action",
+          "商品卡"
+        ],
+        [
+          "page",
+          "douyin_mall_app:0.1.0.0.0.1.0.10.0"
+        ],
+        [
+          "action",
+          "保障服务条"
+        ],
+        [
+          "page",
+          "douyin_mall_app:0.1.0.0.0.1.0.10.0.8.0"
+        ],
+        [
+          "action",
+          "服务条目详情"
+        ],
+        [
+          "page",
+          "douyin_mall_app:0.1.0.0.0.1.0.10.0.8.0.1.0"
+        ]
+      ],
+      "witnesses": [
+        {
+          "node_ids": [
+            "douyin_mall_app:0",
+            "douyin_mall_app:0.1",
+            "douyin_mall_app:0.1.0",
+            "douyin_mall_app:0.1.0.0",
+            "douyin_mall_app:0.1.0.0.0",
+            "douyin_mall_app:0.1.0.0.0.1",
+            "douyin_mall_app:0.1.0.0.0.1.0",
+            "douyin_mall_app:0.1.0.0.0.1.0.10",
+            "douyin_mall_app:0.1.0.0.0.1.0.10.0",
+            "douyin_mall_app:0.1.0.0.0.1.0.10.0.8",
+            "douyin_mall_app:0.1.0.0.0.1.0.10.0.8.0",
+            "douyin_mall_app:0.1.0.0.0.1.0.10.0.8.0.1",
+            "douyin_mall_app:0.1.0.0.0.1.0.10.0.8.0.1.0"
+          ],
+          "labels": [
+            "抖音商城App核心交互链路图",
+            "启动App",
+            "商城首页",
+            "搜索框",
+            "搜索输入态",
+            "搜索提交",
+            "商城搜索结果页",
+            "商品卡",
+            "商品详情页",
+            "保障服务条",
+            "保障服务说明面板",
+            "服务条目详情",
+            "单项服务说明态"
+          ],
+          "meets_explicit_entry": true
+        }
+      ],
+      "nonredundant": true
+    }
+  ],
+  "execution_constraints": [
+    "搜索提交",
+    "商品卡",
+    "保障服务条"
+  ],
+  "action_token_budget": 15
+}

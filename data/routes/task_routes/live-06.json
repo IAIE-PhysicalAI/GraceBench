@@ -1,0 +1,104 @@
+{
+  "run_id": "live-06",
+  "scenario": "live",
+  "task_number": 6,
+  "instruction": "我想进入{直播Tab第1个在线观众入口可见直播间}，打开观众榜并切换到{高等级}",
+  "raw_witness_count": 1,
+  "goal_route_count": 1,
+  "instruction_route_count": 1,
+  "goal_nonredundant_route_count": 1,
+  "instruction_nonredundant_route_count": 1,
+  "goal_routes": [
+    {
+      "route_signature": [
+        [
+          "page",
+          "creation:0"
+        ],
+        [
+          "action",
+          "顶部直播tab"
+        ],
+        [
+          "page",
+          "live:0.0.0.2.0"
+        ],
+        [
+          "page",
+          "live:0.0.0.2.0.0"
+        ],
+        [
+          "action",
+          "点击进入直播间"
+        ],
+        [
+          "page",
+          "live:0.0.0.2.0.0.0.0"
+        ],
+        [
+          "action",
+          "右上在线观众组"
+        ],
+        [
+          "page",
+          "live:0.0.0.2.0.0.0.0.3.0"
+        ],
+        [
+          "action",
+          "查看贡献榜"
+        ],
+        [
+          "page",
+          "live:0.0.0.2.0.0.0.0.3.0.0.0"
+        ],
+        [
+          "action",
+          "切换高等级tab"
+        ],
+        [
+          "page",
+          "live:0.0.0.2.0.0.0.0.3.0.0.0.0.0"
+        ]
+      ],
+      "witnesses": [
+        {
+          "node_ids": [
+            "creation:0",
+            "live:0.0.0.2",
+            "live:0.0.0.2.0",
+            "live:0.0.0.2.0.0",
+            "live:0.0.0.2.0.0.0",
+            "live:0.0.0.2.0.0.0.0",
+            "live:0.0.0.2.0.0.0.0.3",
+            "live:0.0.0.2.0.0.0.0.3.0",
+            "live:0.0.0.2.0.0.0.0.3.0.0",
+            "live:0.0.0.2.0.0.0.0.3.0.0.0",
+            "live:0.0.0.2.0.0.0.0.3.0.0.0.0",
+            "live:0.0.0.2.0.0.0.0.3.0.0.0.0.0"
+          ],
+          "labels": [
+            "推荐feed",
+            "顶部直播tab",
+            "直播Tab页",
+            "直播卡片待进入",
+            "点击进入直播间",
+            "直播间",
+            "右上在线观众组",
+            "观众榜",
+            "查看贡献榜",
+            "观众列表浏览态",
+            "切换高等级tab",
+            "高等级观众列表浏览态"
+          ],
+          "meets_explicit_entry": true
+        }
+      ],
+      "nonredundant": true
+    }
+  ],
+  "execution_constraints": [
+    "点击进入直播间",
+    "切换高等级tab"
+  ],
+  "action_token_budget": 14
+}

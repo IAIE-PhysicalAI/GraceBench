@@ -1,0 +1,28 @@
+\section{Conclusion}
+
+We introduced \textsc{GraceBench}, which aligns video-recorded trajectories with task-specific UI Transition Graphs to diagnose deviation, looping, and recovery during real mobile execution.
+Across eleven models and 3,718 trajectories, GraceBench reveals execution weaknesses hidden by SR and CR: lower-performing agents deviate and loop more often, while even the highest-SR model exhibits limited recovery on observed recovery opportunities.
+Successful trajectories, as well as trajectories with identical SR and CR, can still differ substantially in DR, LBR, and RA, showing that reliable GUI automation requires more than task completion alone.
+By providing graph-aligned evidence and process-level diagnostics, GraceBench supports future work on stronger state tracking, loop detection, and recovery policies for GUI agents.
+
+\subsection*{AI use statement}
+
+In this work, we used generative AI tools to assist benchmark construction, including drafting candidate task instructions, expanding parameterized task variants, and producing auxiliary transition annotations for GUI trajectory diagnosis.
+All AI-assisted outputs were treated as candidate artifacts rather than ground truth.
+The authors manually reviewed the retained UTGs, task definitions, task instructions, and screenshots to ensure state validity, transition executability, task feasibility, and consistency with the benchmark protocol.
+For step-level diagnostic labels, expert-agent outputs were not assumed to be fully human-labeled; instead, we conducted a preregistered, stratified audit in which sampled transition labels were validated against blinded human expert judgments, as described in Appendix~\ref{app:empirical_validation}.
+The reported quantitative results are computed from the documented evaluation records and metric definitions, and generative AI tools were not used to make final scientific claims without author verification.
+The authors take full responsibility for the final content of this work, including text, claims, data, and artifacts produced with the aid of generative AI.
+
+\subsection*{Ethics statement}
+
+GraceBench is designed to diagnose GUI-agent execution stability in controlled mobile environments.
+The benchmark does not involve human-subject experiments.
+Because GUI agents may interact with real applications, we constrain tasks to avoid irreversible or high-risk operations such as payment, order submission, purchases, account changes, or authorization changes.
+During UTG construction and evaluation, such operations are treated as boundary states and are not executed.
+Screenshots, videos, and traces are collected from controlled devices and benchmark accounts, and released artifacts will be reviewed to remove or anonymize sensitive information where necessary.
+The benchmark is intended for reliability diagnosis and safety-oriented analysis rather than for enabling harmful automation.
+
+\subsection*{Reproducibility statement}
+
+To support reproducibility, we will release the benchmark task definitions, instruction variants, UTG metadata, evaluation code, metric definitions, and trace/evaluation schemas, with detailed metric calculation rules provided in the appendix. For each evaluated run, GraceBench stores action traces, pre-action and post-action screenshots, action metadata, timing information, and synchronized video evidence, and we document the evaluation environment so that trajectory judgments can be audited despite changes in mobile applications, app versions, accounts, devices, and online content. The current analysis package contains per-trajectory evaluation records and the corresponding video and screenshot evidence for all eleven models.

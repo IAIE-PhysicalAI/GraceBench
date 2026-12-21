@@ -1,0 +1,76 @@
+\section{Introduction}
+
+Graphical user interface (GUI) agents are increasingly expected to operate real software environments on behalf of users~\citep{zhang2025largelanguagemodelbrained}, from completing routine mobile tasks~\citep{rawles2025androidworlddynamicbenchmarkingenvironment} to supporting software-testing data collection workflows.
+In such settings, an agent's capability is not determined solely by whether it eventually reaches a target state; the execution process itself is equally important.
+This is especially true in GUI-based automated testing, where system performance, logs, resource usage, and behavioral signals are often collected along the execution trajectory.
+If an agent gets off track, repeats actions, or fails to recover, these path-dependent measurements become noisy and difficult to interpret, reproduce, and trust~\citep{dong2021flakytest}.
+Execution stability is therefore a key requirement for reliable GUI-agent deployment in real interactive environments.
+
+Existing GUI-agent benchmarks primarily evaluate task completion, usually by checking whether the final state satisfies a goal condition~\citep{rawles2025androidworlddynamicbenchmarkingenvironment}.
+Although terminal success is useful, it offers little visibility into the stability of the execution process.
+Some recent work introduces intermediate milestones, such as essential states or subtasks, to measure staged progress~\citep{chai2026a3androidagentarena,chen2025spabenchcomprehensivebenchmarksmartphone}, but such evaluation remains coarse-grained: it implicitly treats tasks as mostly linear and overlooks the effect of each action in a complex interactive environment.
+By checking only predefined semantic milestones, milestone-based evaluation cannot assess execution stability between them.
+As shown in Figure~\ref{fig:gracebench_graph_diagnosis}, existing evaluation methods cannot distinguish whether a successful agent follows a stable path, deviates and recovers, or falls into a repeated loop before completion.
+Without step-level diagnostic signals, it is difficult to systematically understand execution instability in real GUI interactions.
+
+To address this gap, we introduce \textsc{GraceBench}, a benchmark for diagnosing the execution stability of GUI agents in real mobile applications.
+GraceBench uses UTGs to represent the finite reachable interaction space of an application as a graph.
+In a UTG, nodes correspond to GUI states and edges correspond to executable action transitions between states~\citep{yang2015staticwindowtransitiongraphs,wen2024autodroid}.
+This graph serves as a coordinate system for evaluating execution: nodes indicate where the agent is, edges indicate where the agent is moving, and the surrounding graph reveals what alternative interactions are available.
+GraceBench defines each task on a task-specific UTG subgraph and maps the recorded execution trajectory back onto this graph for step-level diagnosis.
+Because dynamic mobile UIs can change during and after an action, GraceBench uses synchronized video evidence to align observations with graph states and diagnose what happened between consecutive decisions.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\linewidth]{figures/gracebench_graph_diagnosis.pdf}
+\caption{Limitation of existing milestone-based process evaluation.
+A clean execution and an unstable execution with an intermediate loop can satisfy the same semantic milestones and therefore receive the same outcome.
+Observing only milestone attainment hides the loop, recovery behavior, and noise introduced along the execution trajectory.}
+\label{fig:gracebench_graph_diagnosis}
+\end{figure}
+
+Based on this UTG representation, GraceBench evaluates GUI agents beyond final success.
+It contains 169 tasks across 10 applications and multiple domains, built on 10 UTGs with 2,909 canonical GUI states; each task's matched states and their one-hop neighborhood cover 41.09 canonical GUI states on average, providing a local structural reference for step-level diagnosis.
+Each task is paired with concise and detailed instruction variants, allowing us to evaluate stability under both autonomous path planning and step-level execution guidance.
+Beyond success and completion rates, GraceBench reports deviation rate, loop burden rate, and recovery ability to evaluate the execution stability of GUI agents.
+
+We evaluate eleven models, including two GUI-specific models and nine general-purpose models, on all 169 tasks under two instruction conditions, yielding 3,718 trajectories.
+Instability drives GUI-agent failures and persists even behind successful outcomes.
+Across these trajectories, agents often fail through path deviation and looping, while 51.24\% of successful trajectories still contain a deviation or loop.
+Even GPT-5.6 Sol, which achieves the highest success rate, has the lowest recovery ability on its observed recovery opportunities.
+Outcome-controlled comparisons further show that trajectories with the same success and completion outcomes can differ substantially in recovery behavior, indicating that final success alone can overestimate GUI-agent reliability.
+
+\begin{table}[t]
+\centering
+\scriptsize
+\setlength{\tabcolsep}{4pt}
+\caption{Comparison with representative GUI-agent benchmarks.
+\textit{Venue} denotes the representative publication venue or preprint year; other columns summarize support for process evaluation, online execution, multi-path tasks, graph references, stability metrics, and video evidence.}
+\label{tab:benchmark_comparison}
+\resizebox{\linewidth}{!}{%
+\begin{tabular}{llcccccc}
+\toprule
+Benchmark & Venue & Process Eval & Online Env. & Multi-Path & Graph Ref. & Stability Metrics & Video Ev. \\
+\midrule
+AndroidWorld~\citep{rawles2025androidworlddynamicbenchmarkingenvironment} & ICLR 2025 & \xmark & \cmark & \xmark & \xmark & \xmark & \xmark \\
+SPA-Bench~\citep{chen2025spabenchcomprehensivebenchmarksmartphone} & ICLR 2025 & \cmark & \cmark & \xmark & \xmark & \xmark & \xmark \\
+A3~\citep{chai2026a3androidagentarena} & Findings ACL 2026 & \cmark & \cmark & \cmark & \xmark & \xmark & \xmark \\
+AndroidDaily~\citep{sui2026androiddaily} & arXiv 2026 & \cmark & \cmark & \cmark & \xmark & \xmark & \xmark \\
+ProBench~\citep{yang2025probenchbenchmarkingguiagents} & AAAI 2026 & \cmark & \cmark & \xmark & \xmark & \xmark & \xmark \\
+ColorBench~\citep{song2025colorbenchbenchmarkingmobileagents} & WWW 2026 & \cmark & \xmark & \cmark & \cmark & \xmark & \xmark \\
+MobiFlow~\citep{feng2026mobiflowrealworldmobileagent} & arXiv 2026 & \cmark & \xmark & \cmark & \cmark & \xmark & \xmark \\
+DAC-Bench~\citep{zhang2026dacbench} & ACL 2026 & \cmark & \xmark & \cmark & \xmark & \xmark & \xmark \\
+GUI-RobustEval~\citep{bu2026guirecoveringpolicyinducederrors} & ICML 2026 & \cmark & \cmark & \xmark & \xmark & \cmark & \xmark \\
+\midrule
+\textsc{GraceBench} & This work & \cmark & \cmark & \cmark & \cmark & \cmark & \cmark \\
+\bottomrule
+\end{tabular}
+}
+\end{table}
+
+Our contributions are summarized as follows:
+\begin{itemize}
+    \item We introduce \textsc{GraceBench}, a benchmark specifically designed to evaluate the execution stability of GUI agents in real mobile application environments.
+    \item We propose a video-grounded online evaluation framework that maps recorded agent trajectories onto UI transition graphs, enabling step-level diagnosis of deviation, looping, and recovery ability.
+    \item We systematically evaluate multiple types of GUI agents and identify shared instability patterns that are difficult to observe from final success alone, providing evidence for future diagnosis and optimization of GUI-agent capabilities.
+\end{itemize}

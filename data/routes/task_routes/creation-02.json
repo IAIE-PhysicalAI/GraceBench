@@ -1,0 +1,104 @@
+{
+  "run_id": "creation-02",
+  "scenario": "creation",
+  "task_number": 2,
+  "instruction": "我想进入拍摄页的选择音乐，选择{推荐列表中第1首显示剪辑按钮的音乐}，打开剪辑并截取{后半部分}后使用",
+  "raw_witness_count": 1,
+  "goal_route_count": 1,
+  "instruction_route_count": 1,
+  "goal_nonredundant_route_count": 1,
+  "instruction_nonredundant_route_count": 1,
+  "goal_routes": [
+    {
+      "route_signature": [
+        [
+          "page",
+          "creation:0"
+        ],
+        [
+          "action",
+          "加号"
+        ],
+        [
+          "page",
+          "creation:0.0.0"
+        ],
+        [
+          "action",
+          "选择音乐"
+        ],
+        [
+          "page",
+          "creation:0.0.0.4.0"
+        ],
+        [
+          "action",
+          "音乐条目"
+        ],
+        [
+          "page",
+          "creation:0.0.0.4.0.4.0"
+        ],
+        [
+          "action",
+          "音乐剪辑按钮"
+        ],
+        [
+          "page",
+          "creation:0.0.0.4.0.4.0.0.0"
+        ],
+        [
+          "action",
+          "拖动音乐片段"
+        ],
+        [
+          "action",
+          "确认使用"
+        ],
+        [
+          "page",
+          "creation:0.0.0.4.0.4.0.0.0.0.0.0"
+        ]
+      ],
+      "witnesses": [
+        {
+          "node_ids": [
+            "creation:0",
+            "creation:0.0",
+            "creation:0.0.0",
+            "creation:0.0.0.4",
+            "creation:0.0.0.4.0",
+            "creation:0.0.0.4.0.4",
+            "creation:0.0.0.4.0.4.0",
+            "creation:0.0.0.4.0.4.0.0",
+            "creation:0.0.0.4.0.4.0.0.0",
+            "creation:0.0.0.4.0.4.0.0.0.0",
+            "creation:0.0.0.4.0.4.0.0.0.0.0",
+            "creation:0.0.0.4.0.4.0.0.0.0.0.0"
+          ],
+          "labels": [
+            "推荐feed",
+            "加号",
+            "拍摄",
+            "选择音乐",
+            "音乐选择页",
+            "音乐条目",
+            "音乐条目状态",
+            "音乐剪辑按钮",
+            "音乐剪辑面板",
+            "拖动音乐片段",
+            "确认使用",
+            "拍摄页带剪辑音乐态"
+          ],
+          "meets_explicit_entry": true
+        }
+      ],
+      "nonredundant": true
+    }
+  ],
+  "execution_constraints": [
+    "音乐条目",
+    "拖动音乐片段"
+  ],
+  "action_token_budget": 14
+}

@@ -1,0 +1,105 @@
+{
+  "run_id": "fanqie-06",
+  "scenario": "fanqie",
+  "task_number": 6,
+  "instruction": "我想选择{首页第1本可免费阅读推荐书}进入阅读设置并将亮度调到约{40%}",
+  "raw_witness_count": 1,
+  "goal_route_count": 1,
+  "instruction_route_count": 1,
+  "goal_nonredundant_route_count": 1,
+  "instruction_nonredundant_route_count": 1,
+  "goal_routes": [
+    {
+      "route_signature": [
+        [
+          "action",
+          "启动App"
+        ],
+        [
+          "page",
+          "fanqie:0.1.0"
+        ],
+        [
+          "action",
+          "推荐书卡"
+        ],
+        [
+          "page",
+          "fanqie:0.1.0.6.0"
+        ],
+        [
+          "action",
+          "左滑开始阅读"
+        ],
+        [
+          "page",
+          "fanqie:0.1.0.6.0.10.0"
+        ],
+        [
+          "action",
+          "点击阅读区域"
+        ],
+        [
+          "page",
+          "fanqie:0.1.0.6.0.10.0.0.0"
+        ],
+        [
+          "action",
+          "背景/设置"
+        ],
+        [
+          "page",
+          "fanqie:0.1.0.6.0.10.0.0.0.10.0"
+        ],
+        [
+          "action",
+          "亮度滑杆"
+        ],
+        [
+          "page",
+          "fanqie:0.1.0.6.0.10.0.0.0.10.0.0.0"
+        ]
+      ],
+      "witnesses": [
+        {
+          "node_ids": [
+            "fanqie:0",
+            "fanqie:0.1",
+            "fanqie:0.1.0",
+            "fanqie:0.1.0.6",
+            "fanqie:0.1.0.6.0",
+            "fanqie:0.1.0.6.0.10",
+            "fanqie:0.1.0.6.0.10.0",
+            "fanqie:0.1.0.6.0.10.0.0",
+            "fanqie:0.1.0.6.0.10.0.0.0",
+            "fanqie:0.1.0.6.0.10.0.0.0.10",
+            "fanqie:0.1.0.6.0.10.0.0.0.10.0",
+            "fanqie:0.1.0.6.0.10.0.0.0.10.0.0",
+            "fanqie:0.1.0.6.0.10.0.0.0.10.0.0.0"
+          ],
+          "labels": [
+            "番茄小说核心交互链路图",
+            "启动App",
+            "书城首页",
+            "推荐书卡",
+            "书籍详情页",
+            "左滑开始阅读",
+            "正文阅读页",
+            "点击阅读区域",
+            "阅读器控制层",
+            "背景/设置",
+            "阅读设置面板",
+            "亮度滑杆",
+            "亮度调整态"
+          ],
+          "meets_explicit_entry": true
+        }
+      ],
+      "nonredundant": true
+    }
+  ],
+  "execution_constraints": [
+    "亮度滑杆"
+  ],
+  "action_token_budget": 15
+}

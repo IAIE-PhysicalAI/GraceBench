@@ -1,0 +1,98 @@
+{
+  "run_id": "creation-05",
+  "scenario": "creation",
+  "task_number": 5,
+  "instruction": "我想进入拍摄页的文字模式，输入{今天也要记录生活}并选择{文字样式列表中第1个可见样式}，然后进入发布页",
+  "raw_witness_count": 1,
+  "goal_route_count": 1,
+  "instruction_route_count": 1,
+  "goal_nonredundant_route_count": 1,
+  "instruction_nonredundant_route_count": 1,
+  "goal_routes": [
+    {
+      "route_signature": [
+        [
+          "page",
+          "creation:0"
+        ],
+        [
+          "action",
+          "加号"
+        ],
+        [
+          "page",
+          "creation:0.0.0"
+        ],
+        [
+          "action",
+          "创作入口tab"
+        ],
+        [
+          "page",
+          "creation:0.0.0.6.0"
+        ],
+        [
+          "action",
+          "文字模式"
+        ],
+        [
+          "page",
+          "creation:0.0.0.6.0.0.0"
+        ],
+        [
+          "action",
+          "输入文字内容"
+        ],
+        [
+          "page",
+          "creation:0.0.0.6.0.0.0.0.0"
+        ],
+        [
+          "action",
+          "下一步"
+        ],
+        [
+          "page",
+          "creation:0.0.0.6.0.0.0.0.0.0.0"
+        ]
+      ],
+      "witnesses": [
+        {
+          "node_ids": [
+            "creation:0",
+            "creation:0.0",
+            "creation:0.0.0",
+            "creation:0.0.0.6",
+            "creation:0.0.0.6.0",
+            "creation:0.0.0.6.0.0",
+            "creation:0.0.0.6.0.0.0",
+            "creation:0.0.0.6.0.0.0.0",
+            "creation:0.0.0.6.0.0.0.0.0",
+            "creation:0.0.0.6.0.0.0.0.0.0",
+            "creation:0.0.0.6.0.0.0.0.0.0.0"
+          ],
+          "labels": [
+            "推荐feed",
+            "加号",
+            "拍摄",
+            "创作入口tab",
+            "创作入口切换态",
+            "文字模式",
+            "文字创作页",
+            "输入文字内容",
+            "选择文字样式/背景",
+            "下一步",
+            "发布页"
+          ],
+          "meets_explicit_entry": true
+        }
+      ],
+      "nonredundant": true
+    }
+  ],
+  "execution_constraints": [
+    "输入文字内容",
+    "选择文字样式/背景"
+  ],
+  "action_token_budget": 13
+}

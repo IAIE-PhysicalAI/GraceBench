@@ -1,0 +1,99 @@
+{
+  "run_id": "tuangou-02",
+  "scenario": "tuangou",
+  "task_number": 2,
+  "instruction": "我想搜索{火锅}，切到{直播}结果并进入{直播结果中第1个可进入直播间}",
+  "raw_witness_count": 1,
+  "goal_route_count": 1,
+  "instruction_route_count": 1,
+  "goal_nonredundant_route_count": 1,
+  "instruction_nonredundant_route_count": 1,
+  "goal_routes": [
+    {
+      "route_signature": [
+        [
+          "page",
+          "creation:0"
+        ],
+        [
+          "action",
+          "团购/本地生活入口"
+        ],
+        [
+          "page",
+          "tuangou:0.0.0"
+        ],
+        [
+          "action",
+          "搜索框"
+        ],
+        [
+          "page",
+          "tuangou:0.0.0.0.0"
+        ],
+        [
+          "action",
+          "搜索提交"
+        ],
+        [
+          "page",
+          "tuangou:0.0.0.0.0.2.0"
+        ],
+        [
+          "action",
+          "结果tab（团购/直播/视频）"
+        ],
+        [
+          "page",
+          "tuangou:0.0.0.0.0.2.0.2.0"
+        ],
+        [
+          "action",
+          "相关直播卡"
+        ],
+        [
+          "page",
+          "tuangou:0.0.0.0.0.2.0.2.0.0.0"
+        ]
+      ],
+      "witnesses": [
+        {
+          "node_ids": [
+            "creation:0",
+            "@douyin:entry:tuangou",
+            "tuangou:0.0.0",
+            "tuangou:0.0.0.0",
+            "tuangou:0.0.0.0.0",
+            "tuangou:0.0.0.0.0.2",
+            "tuangou:0.0.0.0.0.2.0",
+            "tuangou:0.0.0.0.0.2.0.2",
+            "tuangou:0.0.0.0.0.2.0.2.0",
+            "tuangou:0.0.0.0.0.2.0.2.0.0",
+            "tuangou:0.0.0.0.0.2.0.2.0.0.0"
+          ],
+          "labels": [
+            "推荐feed",
+            "团购/本地生活入口",
+            "团购首页",
+            "搜索框",
+            "搜索页",
+            "搜索提交",
+            "搜索结果页",
+            "结果tab（团购/直播/视频）",
+            "直播结果列表",
+            "相关直播卡",
+            "店铺直播间"
+          ],
+          "meets_explicit_entry": true
+        }
+      ],
+      "nonredundant": true
+    }
+  ],
+  "execution_constraints": [
+    "搜索提交",
+    "结果tab（团购/直播/视频）",
+    "相关直播卡"
+  ],
+  "action_token_budget": 14
+}

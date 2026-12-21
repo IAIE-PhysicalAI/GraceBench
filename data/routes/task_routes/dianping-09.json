@@ -1,0 +1,102 @@
+{
+  "run_id": "dianping-09",
+  "scenario": "dianping",
+  "task_number": 9,
+  "instruction": "我想搜索{labamba拉芭玛}，进入{搜索结果中第1家支持点餐的商户}的点餐菜单并上滑{2次}查看更多菜品",
+  "raw_witness_count": 1,
+  "goal_route_count": 1,
+  "instruction_route_count": 1,
+  "goal_nonredundant_route_count": 1,
+  "instruction_nonredundant_route_count": 1,
+  "goal_routes": [
+    {
+      "route_signature": [
+        [
+          "action",
+          "搜索入口"
+        ],
+        [
+          "page",
+          "dianping:0.1.0"
+        ],
+        [
+          "action",
+          "输入商户关键词"
+        ],
+        [
+          "page",
+          "dianping:0.1.0.0.0"
+        ],
+        [
+          "action",
+          "提交搜索"
+        ],
+        [
+          "page",
+          "dianping:0.1.0.0.0.0.0"
+        ],
+        [
+          "action",
+          "商户结果卡"
+        ],
+        [
+          "page",
+          "dianping:0.1.0.0.0.0.0.4.0"
+        ],
+        [
+          "action",
+          "点餐入口"
+        ],
+        [
+          "page",
+          "dianping:0.1.0.0.0.0.0.4.0.8.0"
+        ]
+      ],
+      "witnesses": [
+        {
+          "node_ids": [
+            "dianping:0",
+            "dianping:0.1",
+            "dianping:0.1.0",
+            "dianping:0.1.0.0",
+            "dianping:0.1.0.0.0",
+            "dianping:0.1.0.0.0.0",
+            "dianping:0.1.0.0.0.0.0",
+            "dianping:0.1.0.0.0.0.0.4",
+            "dianping:0.1.0.0.0.0.0.4.0",
+            "dianping:0.1.0.0.0.0.0.4.0.8",
+            "dianping:0.1.0.0.0.0.0.4.0.8.0",
+            "dianping:0.1.0.0.0.0.0.4.0.8.0.0",
+            "dianping:0.1.0.0.0.0.0.4.0.8.0.0.0",
+            "dianping:0.1.0.0.0.0.0.4.0.8.0.0.0.0",
+            "dianping:0.1.0.0.0.0.0.4.0.8.0.0.0.0.0"
+          ],
+          "labels": [
+            "大众点评核心交互链路图",
+            "搜索入口",
+            "商户搜索输入页",
+            "输入商户关键词",
+            "商户搜索输入态",
+            "提交搜索",
+            "商户搜索结果页",
+            "商户结果卡",
+            "商户详情页",
+            "点餐入口",
+            "点餐菜单页",
+            "上滑菜品列表",
+            "点餐菜单下滑后状态",
+            "继续上滑菜品列表",
+            "点餐菜单更深位置"
+          ],
+          "meets_explicit_entry": true
+        }
+      ],
+      "nonredundant": true
+    }
+  ],
+  "execution_constraints": [
+    "输入商户关键词",
+    "商户结果卡"
+  ],
+  "action_token_budget": 14
+}

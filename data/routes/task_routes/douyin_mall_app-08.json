@@ -1,0 +1,81 @@
+{
+  "run_id": "douyin_mall_app-08",
+  "scenario": "douyin_mall_app",
+  "task_number": 8,
+  "instruction": "我想进入全部订单并打开{全部订单中第1条可见订单}",
+  "raw_witness_count": 1,
+  "goal_route_count": 1,
+  "instruction_route_count": 1,
+  "goal_nonredundant_route_count": 1,
+  "instruction_nonredundant_route_count": 1,
+  "goal_routes": [
+    {
+      "route_signature": [
+        [
+          "action",
+          "启动App"
+        ],
+        [
+          "page",
+          "douyin_mall_app:0.1.0"
+        ],
+        [
+          "action",
+          "我tab"
+        ],
+        [
+          "page",
+          "douyin_mall_app:0.1.0.17.0"
+        ],
+        [
+          "action",
+          "订单全部"
+        ],
+        [
+          "page",
+          "douyin_mall_app:0.1.0.17.0.10.0"
+        ],
+        [
+          "action",
+          "订单卡"
+        ],
+        [
+          "page",
+          "douyin_mall_app:0.1.0.17.0.10.0.5.0"
+        ]
+      ],
+      "witnesses": [
+        {
+          "node_ids": [
+            "douyin_mall_app:0",
+            "douyin_mall_app:0.1",
+            "douyin_mall_app:0.1.0",
+            "douyin_mall_app:0.1.0.17",
+            "douyin_mall_app:0.1.0.17.0",
+            "douyin_mall_app:0.1.0.17.0.10",
+            "douyin_mall_app:0.1.0.17.0.10.0",
+            "douyin_mall_app:0.1.0.17.0.10.0.5",
+            "douyin_mall_app:0.1.0.17.0.10.0.5.0"
+          ],
+          "labels": [
+            "抖音商城App核心交互链路图",
+            "启动App",
+            "商城首页",
+            "我tab",
+            "我的页",
+            "订单全部",
+            "订单列表页",
+            "订单卡",
+            "订单详情页"
+          ],
+          "meets_explicit_entry": true
+        }
+      ],
+      "nonredundant": true
+    }
+  ],
+  "execution_constraints": [
+    "订单卡"
+  ],
+  "action_token_budget": 15
+}

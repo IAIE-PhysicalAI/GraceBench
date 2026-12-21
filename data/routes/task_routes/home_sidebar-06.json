@@ -1,0 +1,92 @@
+{
+  "run_id": "home_sidebar-06",
+  "scenario": "home_sidebar",
+  "task_number": 6,
+  "instruction": "我想从主页侧边栏进入常用小程序，搜索{剧场}并查看结果",
+  "raw_witness_count": 1,
+  "goal_route_count": 1,
+  "instruction_route_count": 1,
+  "goal_nonredundant_route_count": 1,
+  "instruction_nonredundant_route_count": 1,
+  "goal_routes": [
+    {
+      "route_signature": [
+        [
+          "page",
+          "creation:0"
+        ],
+        [
+          "action",
+          "打开主页侧边栏"
+        ],
+        [
+          "page",
+          "home_sidebar:0.0.0"
+        ],
+        [
+          "action",
+          "常用小程序全部"
+        ],
+        [
+          "page",
+          "home_sidebar:0.0.0.9.0"
+        ],
+        [
+          "action",
+          "搜索"
+        ],
+        [
+          "page",
+          "home_sidebar:0.0.0.9.0.1.0"
+        ],
+        [
+          "action",
+          "输入剧场"
+        ],
+        [
+          "action",
+          "搜索提交"
+        ],
+        [
+          "page",
+          "home_sidebar:0.0.0.9.0.1.0.0.0.0"
+        ]
+      ],
+      "witnesses": [
+        {
+          "node_ids": [
+            "creation:0",
+            "@douyin:entry:home_sidebar",
+            "home_sidebar:0.0.0",
+            "home_sidebar:0.0.0.9",
+            "home_sidebar:0.0.0.9.0",
+            "home_sidebar:0.0.0.9.0.1",
+            "home_sidebar:0.0.0.9.0.1.0",
+            "home_sidebar:0.0.0.9.0.1.0.0",
+            "home_sidebar:0.0.0.9.0.1.0.0.0",
+            "home_sidebar:0.0.0.9.0.1.0.0.0.0"
+          ],
+          "labels": [
+            "推荐feed",
+            "打开主页侧边栏",
+            "主页侧边栏",
+            "常用小程序全部",
+            "常用小程序列表页",
+            "搜索",
+            "小程序搜索页（待探索）",
+            "输入剧场",
+            "搜索提交",
+            "小程序搜索结果列表"
+          ],
+          "meets_explicit_entry": true
+        }
+      ],
+      "nonredundant": true
+    }
+  ],
+  "execution_constraints": [
+    "输入剧场",
+    "搜索提交"
+  ],
+  "action_token_budget": 14
+}

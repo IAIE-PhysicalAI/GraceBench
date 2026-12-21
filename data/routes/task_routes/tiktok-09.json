@@ -1,0 +1,53 @@
+{
+  "run_id": "tiktok-09",
+  "scenario": "tiktok",
+  "task_number": 9,
+  "instruction": "I want to browse {the first card group in the trending creators rail} in the Following feed and then return to the previous group",
+  "raw_witness_count": 1,
+  "goal_route_count": 1,
+  "instruction_route_count": 1,
+  "goal_nonredundant_route_count": 1,
+  "instruction_nonredundant_route_count": 1,
+  "goal_routes": [
+    {
+      "route_signature": [
+        [
+          "action",
+          "关注Tab"
+        ],
+        [
+          "page",
+          "tiktok:0.10.0"
+        ]
+      ],
+      "witnesses": [
+        {
+          "node_ids": [
+            "tiktok:0",
+            "tiktok:0.10",
+            "tiktok:0.10.0",
+            "tiktok:0.10.0.0",
+            "tiktok:0.10.0.0.0",
+            "tiktok:0.10.0.0.0.0",
+            "tiktok:0.10.0.0.0.0.0"
+          ],
+          "labels": [
+            "TikTok核心交互链路图",
+            "关注Tab",
+            "关注Feed/热门创作者推荐页",
+            "左滑热门创作者卡片",
+            "更多热门创作者卡片态",
+            "右滑热门创作者卡片",
+            "热门创作者卡片回退态"
+          ],
+          "meets_explicit_entry": true
+        }
+      ],
+      "nonredundant": true
+    }
+  ],
+  "execution_constraints": [
+    "左滑热门创作者卡片"
+  ],
+  "action_token_budget": 14
+}

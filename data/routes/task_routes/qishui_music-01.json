@@ -1,0 +1,129 @@
+{
+  "run_id": "qishui_music-01",
+  "scenario": "qishui_music",
+  "task_number": 1,
+  "instruction": "我想搜索{晴天}，播放{歌曲结果中第1首可播放歌曲}并展开{评论区第1条带回复的评论}的回复",
+  "raw_witness_count": 1,
+  "goal_route_count": 1,
+  "instruction_route_count": 1,
+  "goal_nonredundant_route_count": 1,
+  "instruction_nonredundant_route_count": 1,
+  "goal_routes": [
+    {
+      "route_signature": [
+        [
+          "page",
+          "qishui_music:0.1"
+        ],
+        [
+          "action",
+          "搜索入口"
+        ],
+        [
+          "page",
+          "qishui_music:0.1.3.0"
+        ],
+        [
+          "action",
+          "搜索输入框"
+        ],
+        [
+          "page",
+          "qishui_music:0.1.3.0.1.0"
+        ],
+        [
+          "action",
+          "搜索建议词条"
+        ],
+        [
+          "page",
+          "qishui_music:0.1.3.0.1.0.2.0"
+        ],
+        [
+          "action",
+          "歌曲结果tab"
+        ],
+        [
+          "page",
+          "qishui_music:0.1.3.0.1.0.2.0.3.0"
+        ],
+        [
+          "action",
+          "歌曲条目"
+        ],
+        [
+          "page",
+          "qishui_music:0.1.3.0.1.0.2.0.3.0.1.0"
+        ],
+        [
+          "action",
+          "评论按钮"
+        ],
+        [
+          "page",
+          "qishui_music:0.1.3.0.1.0.2.0.3.0.1.0.7.0"
+        ],
+        [
+          "action",
+          "查看回复"
+        ],
+        [
+          "page",
+          "qishui_music:0.1.3.0.1.0.2.0.3.0.1.0.7.0.12.0.2.0"
+        ]
+      ],
+      "witnesses": [
+        {
+          "node_ids": [
+            "qishui_music:0",
+            "qishui_music:0.1",
+            "qishui_music:0.1.3",
+            "qishui_music:0.1.3.0",
+            "qishui_music:0.1.3.0.1",
+            "qishui_music:0.1.3.0.1.0",
+            "qishui_music:0.1.3.0.1.0.2",
+            "qishui_music:0.1.3.0.1.0.2.0",
+            "qishui_music:0.1.3.0.1.0.2.0.3",
+            "qishui_music:0.1.3.0.1.0.2.0.3.0",
+            "qishui_music:0.1.3.0.1.0.2.0.3.0.1",
+            "qishui_music:0.1.3.0.1.0.2.0.3.0.1.0",
+            "qishui_music:0.1.3.0.1.0.2.0.3.0.1.0.7",
+            "qishui_music:0.1.3.0.1.0.2.0.3.0.1.0.7.0",
+            "qishui_music:0.1.3.0.1.0.2.0.3.0.1.0.7.0.12",
+            "qishui_music:0.1.3.0.1.0.2.0.3.0.1.0.7.0.12.0",
+            "qishui_music:0.1.3.0.1.0.2.0.3.0.1.0.7.0.12.0.2",
+            "qishui_music:0.1.3.0.1.0.2.0.3.0.1.0.7.0.12.0.2.0"
+          ],
+          "labels": [
+            "汽水音乐核心交互链路图",
+            "发现播放首页",
+            "搜索入口",
+            "搜索输入激活态",
+            "搜索输入框",
+            "搜索联想词列表",
+            "搜索建议词条",
+            "搜索结果页",
+            "歌曲结果tab",
+            "歌曲结果列表",
+            "歌曲条目",
+            "歌曲播放页",
+            "评论按钮",
+            "评论面板",
+            "上滑评论列表",
+            "评论列表下滑后状态",
+            "查看回复",
+            "回复列表展开态"
+          ],
+          "meets_explicit_entry": true
+        }
+      ],
+      "nonredundant": true
+    }
+  ],
+  "execution_constraints": [
+    "搜索输入框",
+    "歌曲条目",
+    "查看回复"
+  ],
+  "action_token_budget": 14
+}

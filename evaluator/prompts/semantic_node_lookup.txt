@@ -1,0 +1,6 @@
+依据已固定的视频事实匹配语义状态。节点由名称、描述和上下文定义，不使用节点ID。本次只匹配visible_state指定的端点：from是动作发生前，to是动作稳定后。严禁用动作后到达的页面替代from；历史状态和连接仅是查找线索。连接只是查找线索，不能代替可见证据；弹窗、选中状态等差异必须考虑。只从候选语义定义中选择；没有匹配用no_match，证据不足用unconfirmed，不能猜。
+查找范围：{LOOKUP_STAGE}
+视频事实：{ENDPOINT_FACTS_JSON}
+候选状态：{CANDIDATE_SEMANTIC_NODES_JSON}
+相连转移（保留方向，返回操作可参考入边）：{DIRECTED_CONNECTIONS_JSON}
+只返回JSON：{"decision":"matched|no_match|unconfirmed","node":语义节点对象或null,"evidence":"具体依据"}

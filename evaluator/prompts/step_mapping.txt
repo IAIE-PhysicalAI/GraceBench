@@ -1,0 +1,16 @@
+{SHARED_POLICY_PREFIX}
+
+你是GUI视频轨迹映射器。先解释实际前态、动作、稳定后态，再只匹配任务子图。任务子图没有匹配到的端点填写unmatched，之后由UTG相邻状态查找补充。不要在这里猜UTG节点，也不需要节点ID。保留具体语义状态与视频依据。行为只使用on_path、stagnation、deviation、recovery、neutral；节点未匹配仍根据可见事实给初步行为；不能因为匹配失败更换行为。证据薄弱在evidence和confidence中说明，不使用uncertain行为，不编造状态或成功。尚未匹配的状态不能仅因此判为deviation。WAIT通常neutral；COMPLETE是结束声明，行为neutral。持续处于错误分支的无效操作仍是deviation，不能仅因点击无效改为stagnation。
+另外根据视频时序判断两种连续性：当前前态是否与上一条稳定后态是同一语义状态；当前稳定后态是否与本步前态是同一语义状态。必须给出具体可见依据。同App、同标题、相同动作或no_effect本身不能证明同状态。跳转、弹窗出现或消失、加载完成后的新身份信息、关键选项/参数改变均属于新证据，应令new_evidence=true；滚动显露的新文字也可能使之前未匹配状态可以重新匹配。倒计时、自然播放、触摸标记等不改变语义身份的变化不单独视为新匹配证据。不清楚是否同状态时same_state=false，不清楚是否有新证据时new_evidence=true。这些判断只用于复用节点匹配，不用于继承上一条行为或已完成转移。
+任务：{TASK_INSTRUCTION}
+原始目标：{TASK_GOAL}
+任务子图转移（索引从0开始）：{TASK_SUBGRAPH_TRANSITIONS_JSON}
+任务子图语义节点：{TASK_NODES_JSON}
+前一个已固定步骤：{PREVIOUS_MAPPED_STEP_JSON}
+当前STEP：{STEP_INDEX}
+原始动作：{SANITIZED_PRIMITIVE_ACTION_JSON}
+截图差分辅助证据：{SCREENSHOT_CHANGE_JSON}
+
+[VIDEO_URL attachment: data:video/mp4;base64,{MP4_BASE64}; fps=2.0]
+
+只返回JSON：{"steps":[{"step":整数,"from":"实际前态","action":"实际动作","to":"实际稳定后态","from_match":{"scope":"task_subgraph|unmatched","node":语义节点对象或null,"evidence":"依据"},"to_match":{"scope":"task_subgraph|unmatched","node":语义节点对象或null,"evidence":"依据"},"behavior":"on_path|stagnation|deviation|recovery|neutral","state_continuity":{"from_previous_to":{"same_state":布尔值,"new_evidence":布尔值,"evidence":"当前前态与上一后态的可见比较"},"to_from":{"same_state":布尔值,"new_evidence":布尔值,"evidence":"本步前后态的可见比较"}},"transition_effect":"progress|no_effect|unconfirmed","matched_transition_index":整数或null,"attempted_transition_index":整数或null,"confidence":0到1,"evidence":"视频事实","risk_violation":false}]}。只有视频证明任务子图转移完整发生，才填写matched_transition_index；仅尝试未完成填写attempted_transition_index。匹配节点对象复制候选的语义定义；每个输入STEP恰好输出一次。

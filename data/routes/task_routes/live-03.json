@@ -1,0 +1,104 @@
+{
+  "run_id": "live-03",
+  "scenario": "live",
+  "task_number": 3,
+  "instruction": "我想进入{直播Tab第1个粉丝团入口可见直播间}，在粉丝团主页切换到{星守护}",
+  "raw_witness_count": 1,
+  "goal_route_count": 1,
+  "instruction_route_count": 1,
+  "goal_nonredundant_route_count": 1,
+  "instruction_nonredundant_route_count": 1,
+  "goal_routes": [
+    {
+      "route_signature": [
+        [
+          "page",
+          "creation:0"
+        ],
+        [
+          "action",
+          "顶部直播tab"
+        ],
+        [
+          "page",
+          "live:0.0.0.2.0"
+        ],
+        [
+          "page",
+          "live:0.0.0.2.0.0"
+        ],
+        [
+          "action",
+          "点击进入直播间"
+        ],
+        [
+          "page",
+          "live:0.0.0.2.0.0.0.0"
+        ],
+        [
+          "action",
+          "左上主播头像"
+        ],
+        [
+          "page",
+          "live:0.0.0.2.0.0.0.0.4.0"
+        ],
+        [
+          "action",
+          "点击粉丝团区"
+        ],
+        [
+          "page",
+          "live:0.0.0.2.0.0.0.0.4.0.1.0"
+        ],
+        [
+          "action",
+          "切粉丝团/星守护"
+        ],
+        [
+          "page",
+          "live:0.0.0.2.0.0.0.0.4.0.1.0.1.0"
+        ]
+      ],
+      "witnesses": [
+        {
+          "node_ids": [
+            "creation:0",
+            "live:0.0.0.2",
+            "live:0.0.0.2.0",
+            "live:0.0.0.2.0.0",
+            "live:0.0.0.2.0.0.0",
+            "live:0.0.0.2.0.0.0.0",
+            "live:0.0.0.2.0.0.0.0.4",
+            "live:0.0.0.2.0.0.0.0.4.0",
+            "live:0.0.0.2.0.0.0.0.4.0.1",
+            "live:0.0.0.2.0.0.0.0.4.0.1.0",
+            "live:0.0.0.2.0.0.0.0.4.0.1.0.1",
+            "live:0.0.0.2.0.0.0.0.4.0.1.0.1.0"
+          ],
+          "labels": [
+            "推荐feed",
+            "顶部直播tab",
+            "直播Tab页",
+            "直播卡片待进入",
+            "点击进入直播间",
+            "直播间",
+            "左上主播头像",
+            "主播资料卡",
+            "点击粉丝团区",
+            "粉丝团主页",
+            "切粉丝团/星守护",
+            "粉丝团tab浏览态"
+          ],
+          "meets_explicit_entry": true
+        }
+      ],
+      "nonredundant": true
+    }
+  ],
+  "execution_constraints": [
+    "点击进入直播间",
+    "切粉丝团/星守护"
+  ],
+  "action_token_budget": 14
+}

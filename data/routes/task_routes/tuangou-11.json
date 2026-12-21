@@ -1,0 +1,104 @@
+{
+  "run_id": "tuangou-11",
+  "scenario": "tuangou",
+  "task_number": 11,
+  "instruction": "我想在景点周边游选择{亲子遛娃}，打开{筛选结果中第1个可见景点}查看景点详情",
+  "raw_witness_count": 1,
+  "goal_route_count": 1,
+  "instruction_route_count": 1,
+  "goal_nonredundant_route_count": 1,
+  "instruction_nonredundant_route_count": 1,
+  "goal_routes": [
+    {
+      "route_signature": [
+        [
+          "page",
+          "creation:0"
+        ],
+        [
+          "action",
+          "团购/本地生活入口"
+        ],
+        [
+          "page",
+          "tuangou:0.0.0"
+        ],
+        [
+          "action",
+          "景点/周边游"
+        ],
+        [
+          "page",
+          "tuangou:0.0.0.6.0"
+        ],
+        [
+          "action",
+          "全部分类筛选"
+        ],
+        [
+          "page",
+          "tuangou:0.0.0.6.0.7.0"
+        ],
+        [
+          "action",
+          "选择亲子/展馆类目"
+        ],
+        [
+          "action",
+          "应用筛选"
+        ],
+        [
+          "page",
+          "tuangou:0.0.0.6.0.7.0.0.0.0"
+        ],
+        [
+          "page",
+          "tuangou:0.0.0.6.0.7.0.0.0.0.0"
+        ],
+        [
+          "page",
+          "tuangou:0.0.0.6.0.7.0.0.0.0.0.0"
+        ]
+      ],
+      "witnesses": [
+        {
+          "node_ids": [
+            "creation:0",
+            "@douyin:entry:tuangou",
+            "tuangou:0.0.0",
+            "tuangou:0.0.0.6",
+            "tuangou:0.0.0.6.0",
+            "tuangou:0.0.0.6.0.7",
+            "tuangou:0.0.0.6.0.7.0",
+            "tuangou:0.0.0.6.0.7.0.0",
+            "tuangou:0.0.0.6.0.7.0.0.0",
+            "tuangou:0.0.0.6.0.7.0.0.0.0",
+            "tuangou:0.0.0.6.0.7.0.0.0.0.0",
+            "tuangou:0.0.0.6.0.7.0.0.0.0.0.0"
+          ],
+          "labels": [
+            "推荐feed",
+            "团购/本地生活入口",
+            "团购首页",
+            "景点/周边游",
+            "景点/周边游列表页",
+            "全部分类筛选",
+            "景点分类筛选面板",
+            "选择亲子/展馆类目",
+            "应用筛选",
+            "筛选后景点列表",
+            "景点列表卡",
+            "景点详情页"
+          ],
+          "meets_explicit_entry": true
+        }
+      ],
+      "nonredundant": true
+    }
+  ],
+  "execution_constraints": [
+    "选择亲子/展馆类目",
+    "景点列表卡"
+  ],
+  "action_token_budget": 13
+}

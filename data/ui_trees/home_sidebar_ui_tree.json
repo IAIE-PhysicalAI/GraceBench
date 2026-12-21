@@ -1,0 +1,2322 @@
+{
+  "name": "ROOT",
+  "type": "root",
+  "children": [
+    {
+      "name": "主页侧边栏场景半自动探索图",
+      "type": "main",
+      "children": [
+        {
+          "name": "开始采集",
+          "type": "action",
+          "children": [
+            {
+              "name": "主页侧边栏",
+              "type": "state",
+              "children": [
+                {
+                  "name": "关闭侧边栏/返回首页",
+                  "type": "action",
+                  "children": [
+                    {
+                      "name": "首页推荐 Feed（侧边栏关闭）",
+                      "type": "state",
+                      "children": [],
+                      "pending": true
+                    }
+                  ],
+                  "generated_by": "adb_screenshot_observation",
+                  "last_observed_at": "2026-08-27T15:59:53+08:00"
+                },
+                {
+                  "name": "天气/城市入口",
+                  "type": "action",
+                  "children": [
+                    {
+                      "name": "天气/城市页（待探索）",
+                      "type": "state",
+                      "children": [],
+                      "pending": true
+                    }
+                  ],
+                  "generated_by": "adb_screenshot_observation",
+                  "last_observed_at": "2026-08-27T15:59:53+08:00"
+                },
+                {
+                  "name": "设置",
+                  "type": "action",
+                  "children": [
+                    {
+                      "name": "设置页",
+                      "type": "state",
+                      "children": [
+                        {
+                          "name": "返回",
+                          "type": "action",
+                          "children": [
+                            {
+                              "name": "主页侧边栏",
+                              "type": "state",
+                              "children": []
+                            }
+                          ],
+                          "generated_by": "adb_screenshot_observation",
+                          "last_observed_at": "2026-08-27T16:10:17+08:00"
+                        },
+                        {
+                          "name": "账号与安全",
+                          "type": "action",
+                          "children": [
+                            {
+                              "name": "账号与安全页（待探索）",
+                              "type": "state",
+                              "children": [
+                                {
+                                  "name": "登录设备管理",
+                                  "type": "action",
+                                  "children": [
+                                    {
+                                      "name": "登录设备列表页",
+                                      "type": "state",
+                                      "children": [],
+                                      "pending": true,
+                                      "needs_verification": true,
+                                      "generated_by": "terminal_task_expansion",
+                                      "source_task_numbers": [
+                                        2
+                                      ]
+                                    }
+                                  ],
+                                  "pending": true,
+                                  "needs_verification": true,
+                                  "generated_by": "terminal_task_expansion",
+                                  "source_task_numbers": [
+                                    2
+                                  ]
+                                }
+                              ],
+                              "pending": true
+                            }
+                          ],
+                          "generated_by": "adb_screenshot_observation",
+                          "last_observed_at": "2026-08-27T16:10:17+08:00"
+                        },
+                        {
+                          "name": "隐私设置",
+                          "type": "action",
+                          "children": [
+                            {
+                              "name": "隐私设置页",
+                              "type": "state",
+                              "children": [
+                                {
+                                  "name": "上滑隐私设置页",
+                                  "type": "action",
+                                  "children": [
+                                    {
+                                      "name": "隐私设置页下滑后状态",
+                                      "type": "state",
+                                      "children": [
+                                        {
+                                          "name": "作品浏览记录",
+                                          "type": "action",
+                                          "children": [
+                                            {
+                                              "name": "浏览记录设置面板",
+                                              "type": "state",
+                                              "children": [],
+                                              "pending": true,
+                                              "needs_verification": true,
+                                              "generated_by": "terminal_task_expansion",
+                                              "source_task_numbers": [
+                                                3
+                                              ]
+                                            }
+                                          ],
+                                          "pending": true,
+                                          "needs_verification": true,
+                                          "generated_by": "terminal_task_expansion",
+                                          "source_task_numbers": [
+                                            3
+                                          ]
+                                        }
+                                      ],
+                                      "pending": true,
+                                      "needs_verification": true,
+                                      "generated_by": "terminal_task_expansion",
+                                      "source_task_numbers": [
+                                        3
+                                      ]
+                                    }
+                                  ],
+                                  "pending": true,
+                                  "needs_verification": true,
+                                  "generated_by": "terminal_task_expansion",
+                                  "source_task_numbers": [
+                                    3
+                                  ]
+                                }
+                              ],
+                              "pending": true
+                            }
+                          ],
+                          "generated_by": "adb_screenshot_observation",
+                          "last_observed_at": "2026-08-27T16:10:17+08:00"
+                        },
+                        {
+                          "name": "支付设置",
+                          "type": "action",
+                          "children": [
+                            {
+                              "name": "支付设置页（待探索）",
+                              "type": "state",
+                              "children": [],
+                              "pending": true
+                            }
+                          ],
+                          "generated_by": "adb_screenshot_observation",
+                          "last_observed_at": "2026-08-27T16:10:17+08:00"
+                        },
+                        {
+                          "name": "通用设置",
+                          "type": "action",
+                          "children": [
+                            {
+                              "name": "通用设置页（待探索）",
+                              "type": "state",
+                              "children": [],
+                              "pending": true
+                            }
+                          ],
+                          "generated_by": "adb_screenshot_observation",
+                          "last_observed_at": "2026-08-27T16:10:17+08:00"
+                        },
+                        {
+                          "name": "通知设置",
+                          "type": "action",
+                          "children": [
+                            {
+                              "name": "通知设置页（待探索）",
+                              "type": "state",
+                              "children": [
+                                {
+                                  "name": "互动通知",
+                                  "type": "action",
+                                  "children": [
+                                    {
+                                      "name": "互动通知设置页",
+                                      "type": "state",
+                                      "children": [],
+                                      "pending": true,
+                                      "needs_verification": true,
+                                      "generated_by": "terminal_task_expansion",
+                                      "source_task_numbers": [
+                                        4
+                                      ]
+                                    }
+                                  ],
+                                  "pending": true,
+                                  "needs_verification": true,
+                                  "generated_by": "terminal_task_expansion",
+                                  "source_task_numbers": [
+                                    4
+                                  ]
+                                }
+                              ],
+                              "pending": true
+                            }
+                          ],
+                          "generated_by": "adb_screenshot_observation",
+                          "last_observed_at": "2026-08-27T16:10:17+08:00"
+                        },
+                        {
+                          "name": "聊天与通话设置",
+                          "type": "action",
+                          "children": [
+                            {
+                              "name": "聊天与通话设置页（待探索）",
+                              "type": "state",
+                              "children": [],
+                              "pending": true
+                            }
+                          ],
+                          "generated_by": "adb_screenshot_observation",
+                          "last_observed_at": "2026-08-27T16:10:17+08:00"
+                        },
+                        {
+                          "name": "播放设置",
+                          "type": "action",
+                          "children": [
+                            {
+                              "name": "播放设置页（待探索）",
+                              "type": "state",
+                              "children": [
+                                {
+                                  "name": "后台音频设置",
+                                  "type": "action",
+                                  "children": [
+                                    {
+                                      "name": "后台音频设置页",
+                                      "type": "state",
+                                      "children": [],
+                                      "pending": true,
+                                      "needs_verification": true,
+                                      "generated_by": "terminal_task_expansion",
+                                      "source_task_numbers": [
+                                        5
+                                      ]
+                                    }
+                                  ],
+                                  "pending": true,
+                                  "needs_verification": true,
+                                  "generated_by": "terminal_task_expansion",
+                                  "source_task_numbers": [
+                                    5
+                                  ]
+                                }
+                              ],
+                              "pending": true
+                            }
+                          ],
+                          "generated_by": "adb_screenshot_observation",
+                          "last_observed_at": "2026-08-27T16:10:17+08:00"
+                        },
+                        {
+                          "name": "动态壁纸",
+                          "type": "action",
+                          "children": [
+                            {
+                              "name": "动态壁纸页（待探索）",
+                              "type": "state",
+                              "children": [],
+                              "pending": true
+                            }
+                          ],
+                          "generated_by": "adb_screenshot_observation",
+                          "last_observed_at": "2026-08-27T16:10:17+08:00"
+                        },
+                        {
+                          "name": "背景设置",
+                          "type": "action",
+                          "children": [
+                            {
+                              "name": "背景设置页（待探索）",
+                              "type": "state",
+                              "children": [],
+                              "pending": true
+                            }
+                          ],
+                          "generated_by": "adb_screenshot_observation",
+                          "last_observed_at": "2026-08-27T16:10:17+08:00"
+                        },
+                        {
+                          "name": "长辈模式",
+                          "type": "action",
+                          "children": [
+                            {
+                              "name": "长辈模式页（待探索）",
+                              "type": "state",
+                              "children": [],
+                              "pending": true
+                            }
+                          ],
+                          "generated_by": "adb_screenshot_observation",
+                          "last_observed_at": "2026-08-27T16:10:17+08:00"
+                        },
+                        {
+                          "name": "字体大小",
+                          "type": "action",
+                          "children": [
+                            {
+                              "name": "字体大小设置页（待探索）",
+                              "type": "state",
+                              "children": [],
+                              "pending": true
+                            }
+                          ],
+                          "generated_by": "adb_screenshot_observation",
+                          "last_observed_at": "2026-08-27T16:10:17+08:00"
+                        },
+                        {
+                          "name": "极速性能模式",
+                          "type": "action",
+                          "children": [
+                            {
+                              "name": "极速性能模式页（待探索）",
+                              "type": "state",
+                              "children": [],
+                              "pending": true
+                            }
+                          ],
+                          "generated_by": "adb_screenshot_observation",
+                          "last_observed_at": "2026-08-27T16:10:17+08:00"
+                        },
+                        {
+                          "name": "设置问题搜索框",
+                          "type": "action",
+                          "children": [
+                            {
+                              "name": "设置问答/搜索页（待探索）",
+                              "type": "state",
+                              "children": [
+                                {
+                                  "name": "输入隐私设置",
+                                  "type": "action",
+                                  "children": [
+                                    {
+                                      "name": "搜索提交",
+                                      "type": "action",
+                                      "children": [
+                                        {
+                                          "name": "设置问答结果列表",
+                                          "type": "state",
+                                          "children": [],
+                                          "pending": true,
+                                          "needs_verification": true,
+                                          "generated_by": "terminal_task_expansion",
+                                          "source_task_numbers": [
+                                            1
+                                          ]
+                                        }
+                                      ],
+                                      "pending": true,
+                                      "needs_verification": true,
+                                      "generated_by": "terminal_task_expansion",
+                                      "source_task_numbers": [
+                                        1
+                                      ]
+                                    }
+                                  ],
+                                  "pending": true,
+                                  "needs_verification": true,
+                                  "generated_by": "terminal_task_expansion",
+                                  "source_task_numbers": [
+                                    1
+                                  ]
+                                }
+                              ],
+                              "pending": true
+                            }
+                          ],
+                          "generated_by": "adb_screenshot_observation",
+                          "last_observed_at": "2026-08-27T16:10:17+08:00"
+                        },
+                        {
+                          "name": "下滑更多设置项",
+                          "type": "action",
+                          "children": [
+                            {
+                              "name": "设置页更多设置项（待探索）",
+                              "type": "state",
+                              "children": [],
+                              "pending": true
+                            }
+                          ],
+                          "generated_by": "adb_screenshot_observation",
+                          "last_observed_at": "2026-08-27T16:10:17+08:00"
+                        }
+                      ],
+                      "last_observed_at": "2026-08-27T16:10:17+08:00",
+                      "last_screenshot": "artifacts/home_sidebar_settings_page.png",
+                      "observed_signature": "home_sidebar_settings_20260827",
+                      "observed_texts": [
+                        "设置",
+                        "账号",
+                        "账号与安全",
+                        "隐私设置",
+                        "支付设置",
+                        "通用",
+                        "通用设置",
+                        "通知设置",
+                        "聊天与通话设置",
+                        "播放设置",
+                        "动态壁纸",
+                        "背景设置",
+                        "长辈模式",
+                        "字体大小",
+                        "极速性能模式",
+                        "可以问我设置相关的问题"
+                      ]
+                    }
+                  ],
+                  "generated_by": "adb_screenshot_observation",
+                  "last_observed_at": "2026-08-27T16:10:17+08:00"
+                },
+                {
+                  "name": "扫一扫",
+                  "type": "action",
+                  "children": [
+                    {
+                      "name": "扫一扫页（待探索）",
+                      "type": "state",
+                      "children": [],
+                      "pending": true
+                    }
+                  ],
+                  "generated_by": "adb_screenshot_observation",
+                  "last_observed_at": "2026-08-27T15:59:53+08:00"
+                },
+                {
+                  "name": "乘车码",
+                  "type": "action",
+                  "children": [
+                    {
+                      "name": "乘车码页（待探索）",
+                      "type": "state",
+                      "children": [],
+                      "pending": true
+                    }
+                  ],
+                  "generated_by": "adb_screenshot_observation",
+                  "last_observed_at": "2026-08-27T15:59:53+08:00"
+                },
+                {
+                  "name": "我的钱包",
+                  "type": "action",
+                  "children": [
+                    {
+                      "name": "我的钱包页",
+                      "type": "state",
+                      "children": [
+                        {
+                          "name": "返回",
+                          "type": "action",
+                          "children": [
+                            {
+                              "name": "主页侧边栏",
+                              "type": "state",
+                              "children": []
+                            }
+                          ],
+                          "generated_by": "user_screenshot_observation",
+                          "last_observed_at": "2026-08-27T16:19:00+08:00"
+                        },
+                        {
+                          "name": "去实名",
+                          "type": "action",
+                          "children": [
+                            {
+                              "name": "实名认证页（待探索）",
+                              "type": "state",
+                              "children": [],
+                              "pending": true
+                            }
+                          ],
+                          "generated_by": "user_screenshot_observation",
+                          "last_observed_at": "2026-08-27T16:19:00+08:00"
+                        },
+                        {
+                          "name": "客服入口",
+                          "type": "action",
+                          "children": [
+                            {
+                              "name": "钱包客服页（待探索）",
+                              "type": "state",
+                              "children": [],
+                              "pending": true
+                            }
+                          ],
+                          "generated_by": "user_screenshot_observation",
+                          "last_observed_at": "2026-08-27T16:19:00+08:00"
+                        },
+                        {
+                          "name": "钱包设置",
+                          "type": "action",
+                          "children": [
+                            {
+                              "name": "钱包设置页（待探索）",
+                              "type": "state",
+                              "children": [],
+                              "pending": true
+                            }
+                          ],
+                          "generated_by": "user_screenshot_observation",
+                          "last_observed_at": "2026-08-27T16:19:00+08:00"
+                        },
+                        {
+                          "name": "资产金额显隐切换",
+                          "type": "action",
+                          "children": [
+                            {
+                              "name": "钱包资产金额隐藏/显示态（待探索）",
+                              "type": "state",
+                              "children": [],
+                              "pending": true,
+                              "needs_verification": true,
+                              "generated_by": "terminal_task_expansion",
+                              "source_task_numbers": [
+                                6
+                              ]
+                            }
+                          ],
+                          "generated_by": "user_screenshot_observation",
+                          "last_observed_at": "2026-08-27T16:19:00+08:00"
+                        },
+                        {
+                          "name": "现金待领取",
+                          "type": "action",
+                          "children": [
+                            {
+                              "name": "现金领取页（待探索）",
+                              "type": "state",
+                              "children": [],
+                              "pending": true
+                            }
+                          ],
+                          "generated_by": "user_screenshot_observation",
+                          "last_observed_at": "2026-08-27T16:19:00+08:00"
+                        },
+                        {
+                          "name": "钻石",
+                          "type": "action",
+                          "children": [
+                            {
+                              "name": "钻石账户页（待探索）",
+                              "type": "state",
+                              "children": [],
+                              "pending": true
+                            }
+                          ],
+                          "generated_by": "user_screenshot_observation",
+                          "last_observed_at": "2026-08-27T16:19:00+08:00"
+                        },
+                        {
+                          "name": "DOU+",
+                          "type": "action",
+                          "children": [
+                            {
+                              "name": "DOU+账户页（待探索）",
+                              "type": "state",
+                              "children": [],
+                              "pending": true
+                            }
+                          ],
+                          "generated_by": "user_screenshot_observation",
+                          "last_observed_at": "2026-08-27T16:19:00+08:00"
+                        },
+                        {
+                          "name": "钱包券包",
+                          "type": "action",
+                          "children": [
+                            {
+                              "name": "钱包券包页（待探索）",
+                              "type": "state",
+                              "children": [
+                                {
+                                  "name": "优惠券卡",
+                                  "type": "action",
+                                  "children": [
+                                    {
+                                      "name": "优惠券详情页",
+                                      "type": "state",
+                                      "children": [],
+                                      "pending": true,
+                                      "needs_verification": true,
+                                      "generated_by": "terminal_task_expansion",
+                                      "source_task_numbers": [
+                                        8
+                                      ]
+                                    }
+                                  ],
+                                  "pending": true,
+                                  "needs_verification": true,
+                                  "generated_by": "terminal_task_expansion",
+                                  "source_task_numbers": [
+                                    8
+                                  ]
+                                }
+                              ],
+                              "pending": true
+                            }
+                          ],
+                          "generated_by": "user_screenshot_observation",
+                          "last_observed_at": "2026-08-27T16:19:00+08:00"
+                        },
+                        {
+                          "name": "银行卡",
+                          "type": "action",
+                          "children": [
+                            {
+                              "name": "银行卡/绑卡页（待探索）",
+                              "type": "state",
+                              "children": [],
+                              "pending": true
+                            }
+                          ],
+                          "generated_by": "user_screenshot_observation",
+                          "last_observed_at": "2026-08-27T16:19:00+08:00"
+                        },
+                        {
+                          "name": "资产卡展开",
+                          "type": "action",
+                          "children": [
+                            {
+                              "name": "钱包资产卡展开态（待探索）",
+                              "type": "state",
+                              "children": [],
+                              "pending": true
+                            }
+                          ],
+                          "generated_by": "user_screenshot_observation",
+                          "last_observed_at": "2026-08-27T16:19:00+08:00"
+                        },
+                        {
+                          "name": "账单全部",
+                          "type": "action",
+                          "children": [
+                            {
+                              "name": "钱包账单页（待探索）",
+                              "type": "state",
+                              "children": [
+                                {
+                                  "name": "账单类型筛选",
+                                  "type": "action",
+                                  "children": [
+                                    {
+                                      "name": "选择购物消费",
+                                      "type": "action",
+                                      "children": [
+                                        {
+                                          "name": "筛选后账单列表",
+                                          "type": "state",
+                                          "children": [],
+                                          "pending": true,
+                                          "needs_verification": true,
+                                          "generated_by": "terminal_task_expansion",
+                                          "source_task_numbers": [
+                                            7
+                                          ]
+                                        }
+                                      ],
+                                      "pending": true,
+                                      "needs_verification": true,
+                                      "generated_by": "terminal_task_expansion",
+                                      "source_task_numbers": [
+                                        7
+                                      ]
+                                    }
+                                  ],
+                                  "pending": true,
+                                  "needs_verification": true,
+                                  "generated_by": "terminal_task_expansion",
+                                  "source_task_numbers": [
+                                    7
+                                  ]
+                                }
+                              ],
+                              "pending": true
+                            }
+                          ],
+                          "generated_by": "user_screenshot_observation",
+                          "last_observed_at": "2026-08-27T16:19:00+08:00"
+                        },
+                        {
+                          "name": "放心借",
+                          "type": "action",
+                          "children": [
+                            {
+                              "name": "放心借页（待探索）",
+                              "type": "state",
+                              "children": [],
+                              "pending": true
+                            }
+                          ],
+                          "generated_by": "user_screenshot_observation",
+                          "last_observed_at": "2026-08-27T16:19:00+08:00"
+                        },
+                        {
+                          "name": "抖音月付",
+                          "type": "action",
+                          "children": [
+                            {
+                              "name": "抖音月付页（待探索）",
+                              "type": "state",
+                              "children": [],
+                              "pending": true
+                            }
+                          ],
+                          "generated_by": "user_screenshot_observation",
+                          "last_observed_at": "2026-08-27T16:19:00+08:00"
+                        },
+                        {
+                          "name": "抖音支付",
+                          "type": "action",
+                          "children": [
+                            {
+                              "name": "抖音支付页（待探索）",
+                              "type": "state",
+                              "children": [],
+                              "pending": true
+                            }
+                          ],
+                          "generated_by": "user_screenshot_observation",
+                          "last_observed_at": "2026-08-27T16:19:00+08:00"
+                        },
+                        {
+                          "name": "我的保障",
+                          "type": "action",
+                          "children": [
+                            {
+                              "name": "我的保障页（待探索）",
+                              "type": "state",
+                              "children": [],
+                              "pending": true
+                            }
+                          ],
+                          "generated_by": "user_screenshot_observation",
+                          "last_observed_at": "2026-08-27T16:19:00+08:00"
+                        },
+                        {
+                          "name": "手机充值",
+                          "type": "action",
+                          "children": [
+                            {
+                              "name": "手机充值页（待探索）",
+                              "type": "state",
+                              "children": [
+                                {
+                                  "name": "充值金额档位",
+                                  "type": "action",
+                                  "children": [
+                                    {
+                                      "name": "充值确认页/支付前置页",
+                                      "type": "state",
+                                      "children": [],
+                                      "pending": true,
+                                      "needs_verification": true,
+                                      "generated_by": "terminal_task_expansion",
+                                      "source_task_numbers": [
+                                        9
+                                      ]
+                                    }
+                                  ],
+                                  "pending": true,
+                                  "needs_verification": true,
+                                  "generated_by": "terminal_task_expansion",
+                                  "source_task_numbers": [
+                                    9
+                                  ]
+                                }
+                              ],
+                              "pending": true
+                            }
+                          ],
+                          "generated_by": "user_screenshot_observation",
+                          "last_observed_at": "2026-08-27T16:19:00+08:00"
+                        },
+                        {
+                          "name": "抖音信用卡",
+                          "type": "action",
+                          "children": [
+                            {
+                              "name": "抖音信用卡页（待探索）",
+                              "type": "state",
+                              "children": [],
+                              "pending": true
+                            }
+                          ],
+                          "generated_by": "user_screenshot_observation",
+                          "last_observed_at": "2026-08-27T16:19:00+08:00"
+                        },
+                        {
+                          "name": "生活缴费",
+                          "type": "action",
+                          "children": [
+                            {
+                              "name": "生活缴费页（待探索）",
+                              "type": "state",
+                              "children": [],
+                              "pending": true
+                            }
+                          ],
+                          "generated_by": "user_screenshot_observation",
+                          "last_observed_at": "2026-08-27T16:19:00+08:00"
+                        },
+                        {
+                          "name": "车主服务",
+                          "type": "action",
+                          "children": [
+                            {
+                              "name": "车主服务页（待探索）",
+                              "type": "state",
+                              "children": [],
+                              "pending": true
+                            }
+                          ],
+                          "generated_by": "user_screenshot_observation",
+                          "last_observed_at": "2026-08-27T16:19:00+08:00"
+                        },
+                        {
+                          "name": "钱包乘车码",
+                          "type": "action",
+                          "children": [
+                            {
+                              "name": "乘车码页（待探索）",
+                              "type": "state",
+                              "children": [],
+                              "pending": true
+                            }
+                          ],
+                          "generated_by": "user_screenshot_observation",
+                          "last_observed_at": "2026-08-27T16:19:00+08:00"
+                        },
+                        {
+                          "name": "粉丝团",
+                          "type": "action",
+                          "children": [
+                            {
+                              "name": "粉丝团页（待探索）",
+                              "type": "state",
+                              "children": [],
+                              "pending": true
+                            }
+                          ],
+                          "generated_by": "user_screenshot_observation",
+                          "last_observed_at": "2026-08-27T16:19:00+08:00"
+                        },
+                        {
+                          "name": "打车",
+                          "type": "action",
+                          "children": [
+                            {
+                              "name": "打车页（待探索）",
+                              "type": "state",
+                              "children": [],
+                              "pending": true
+                            }
+                          ],
+                          "generated_by": "user_screenshot_observation",
+                          "last_observed_at": "2026-08-27T16:19:00+08:00"
+                        },
+                        {
+                          "name": "更多服务",
+                          "type": "action",
+                          "children": [
+                            {
+                              "name": "钱包更多服务页（待探索）",
+                              "type": "state",
+                              "children": [],
+                              "pending": true
+                            }
+                          ],
+                          "generated_by": "user_screenshot_observation",
+                          "last_observed_at": "2026-08-27T16:19:00+08:00"
+                        },
+                        {
+                          "name": "放心借权益卡",
+                          "type": "action",
+                          "children": [
+                            {
+                              "name": "放心借权益详情页（待探索）",
+                              "type": "state",
+                              "children": [],
+                              "pending": true
+                            }
+                          ],
+                          "generated_by": "user_screenshot_observation",
+                          "last_observed_at": "2026-08-27T16:19:00+08:00"
+                        },
+                        {
+                          "name": "放心借收下按钮",
+                          "type": "action",
+                          "children": [
+                            {
+                              "name": "放心借红包领取结果/确认页（待探索）",
+                              "type": "state",
+                              "children": [],
+                              "pending": true
+                            }
+                          ],
+                          "generated_by": "user_screenshot_observation",
+                          "last_observed_at": "2026-08-27T16:19:00+08:00"
+                        },
+                        {
+                          "name": "抖音支付积分",
+                          "type": "action",
+                          "children": [
+                            {
+                              "name": "抖音支付积分页（待探索）",
+                              "type": "state",
+                              "children": [
+                                {
+                                  "name": "积分任务卡",
+                                  "type": "action",
+                                  "children": [
+                                    {
+                                      "name": "积分任务详情页",
+                                      "type": "state",
+                                      "children": [],
+                                      "pending": true,
+                                      "needs_verification": true,
+                                      "generated_by": "terminal_task_expansion",
+                                      "source_task_numbers": [
+                                        10
+                                      ]
+                                    }
+                                  ],
+                                  "pending": true,
+                                  "needs_verification": true,
+                                  "generated_by": "terminal_task_expansion",
+                                  "source_task_numbers": [
+                                    10
+                                  ]
+                                }
+                              ],
+                              "pending": true
+                            }
+                          ],
+                          "generated_by": "user_screenshot_observation",
+                          "last_observed_at": "2026-08-27T16:19:00+08:00"
+                        },
+                        {
+                          "name": "积分签到按钮",
+                          "type": "action",
+                          "children": [
+                            {
+                              "name": "积分签到结果态（待探索）",
+                              "type": "state",
+                              "children": [],
+                              "pending": true
+                            }
+                          ],
+                          "generated_by": "user_screenshot_observation",
+                          "last_observed_at": "2026-08-27T16:19:00+08:00"
+                        },
+                        {
+                          "name": "积分任务更多",
+                          "type": "action",
+                          "children": [
+                            {
+                              "name": "积分任务列表页（待探索）",
+                              "type": "state",
+                              "children": [],
+                              "pending": true
+                            }
+                          ],
+                          "generated_by": "user_screenshot_observation",
+                          "last_observed_at": "2026-08-27T16:19:00+08:00"
+                        },
+                        {
+                          "name": "积分任务卡",
+                          "type": "action",
+                          "children": [
+                            {
+                              "name": "积分任务详情/跳转页（待探索）",
+                              "type": "state",
+                              "children": [],
+                              "pending": true
+                            }
+                          ],
+                          "generated_by": "user_screenshot_observation",
+                          "last_observed_at": "2026-08-27T16:19:00+08:00"
+                        },
+                        {
+                          "name": "下滑更多钱包内容",
+                          "type": "action",
+                          "children": [
+                            {
+                              "name": "钱包更多内容区（待探索）",
+                              "type": "state",
+                              "children": [],
+                              "pending": true
+                            }
+                          ],
+                          "generated_by": "user_screenshot_observation",
+                          "last_observed_at": "2026-08-27T16:19:00+08:00"
+                        }
+                      ],
+                      "last_observed_at": "2026-08-27T16:19:00+08:00",
+                      "last_screenshot": "artifacts/home_sidebar_wallet_page.png",
+                      "observed_signature": "home_sidebar_wallet_20260827_user_image",
+                      "observed_texts": [
+                        "我的钱包",
+                        "去实名",
+                        "总资产(元)",
+                        "0.00",
+                        "30.88元现金待领取",
+                        "钻石",
+                        "DOU+",
+                        "券包",
+                        "银行卡",
+                        "去绑定",
+                        "账单",
+                        "全部",
+                        "放心借",
+                        "抖音月付",
+                        "抖音支付",
+                        "我的保障",
+                        "手机充值",
+                        "抖音信用卡",
+                        "生活缴费",
+                        "车主服务",
+                        "乘车码",
+                        "粉丝团",
+                        "打车",
+                        "更多服务",
+                        "领额度收20元",
+                        "收下",
+                        "抖音支付积分",
+                        "立即签到+1",
+                        "更多",
+                        "逛一逛热门兑换好物",
+                        "去逛逛"
+                      ]
+                    }
+                  ],
+                  "generated_by": "adb_screenshot_observation",
+                  "last_observed_at": "2026-08-27T16:19:00+08:00"
+                },
+                {
+                  "name": "券包",
+                  "type": "action",
+                  "children": [
+                    {
+                      "name": "券包页（待探索）",
+                      "type": "state",
+                      "children": [],
+                      "pending": true
+                    }
+                  ],
+                  "generated_by": "adb_screenshot_observation",
+                  "last_observed_at": "2026-08-27T15:59:53+08:00"
+                },
+                {
+                  "name": "通知消息卡",
+                  "type": "action",
+                  "children": [
+                    {
+                      "name": "通知消息页",
+                      "type": "state",
+                      "children": [
+                        {
+                          "name": "返回",
+                          "type": "action",
+                          "children": [
+                            {
+                              "name": "主页侧边栏",
+                              "type": "state",
+                              "children": []
+                            }
+                          ],
+                          "generated_by": "manual_utg_simplification",
+                          "last_observed_at": "2026-08-27T16:45:00+08:00"
+                        },
+                        {
+                          "name": "消息管理",
+                          "type": "action",
+                          "children": [
+                            {
+                              "name": "消息管理页（待探索）",
+                              "type": "state",
+                              "children": [],
+                              "pending": true
+                            }
+                          ],
+                          "generated_by": "manual_utg_simplification",
+                          "last_observed_at": "2026-08-27T16:45:00+08:00"
+                        },
+                        {
+                          "name": "筛选入口",
+                          "type": "action",
+                          "children": [
+                            {
+                              "name": "通知筛选面板（待探索）",
+                              "type": "state",
+                              "children": [
+                                {
+                                  "name": "选择用户调研",
+                                  "type": "action",
+                                  "children": [
+                                    {
+                                      "name": "应用筛选",
+                                      "type": "action",
+                                      "children": [
+                                        {
+                                          "name": "用户调研通知列表态",
+                                          "type": "state",
+                                          "children": [],
+                                          "pending": true,
+                                          "needs_verification": true,
+                                          "generated_by": "terminal_task_expansion",
+                                          "source_task_numbers": [
+                                            12
+                                          ]
+                                        }
+                                      ],
+                                      "pending": true,
+                                      "needs_verification": true,
+                                      "generated_by": "terminal_task_expansion",
+                                      "source_task_numbers": [
+                                        12
+                                      ]
+                                    }
+                                  ],
+                                  "pending": true,
+                                  "needs_verification": true,
+                                  "generated_by": "terminal_task_expansion",
+                                  "source_task_numbers": [
+                                    12
+                                  ]
+                                }
+                              ],
+                              "pending": true
+                            }
+                          ],
+                          "generated_by": "manual_utg_simplification",
+                          "last_observed_at": "2026-08-27T16:45:00+08:00"
+                        },
+                        {
+                          "name": "通知分类tab",
+                          "type": "action",
+                          "children": [
+                            {
+                              "name": "分类通知列表态（待探索）",
+                              "type": "state",
+                              "children": [],
+                              "pending": true
+                            },
+                            {
+                              "name": "选择系统通知",
+                              "type": "action",
+                              "children": [
+                                {
+                                  "name": "分类通知列表态",
+                                  "type": "state",
+                                  "children": [],
+                                  "pending": true,
+                                  "needs_verification": true,
+                                  "generated_by": "terminal_task_expansion",
+                                  "source_task_numbers": [
+                                    11
+                                  ]
+                                }
+                              ],
+                              "pending": true,
+                              "needs_verification": true,
+                              "generated_by": "terminal_task_expansion",
+                              "source_task_numbers": [
+                                11
+                              ]
+                            }
+                          ],
+                          "generated_by": "manual_utg_simplification",
+                          "last_observed_at": "2026-08-27T16:45:00+08:00",
+                          "observed_variants": [
+                            "全部",
+                            "用户调研",
+                            "广告服务",
+                            "抖音创作小助手",
+                            "钱包服务",
+                            "系统通知",
+                            "保险权益"
+                          ]
+                        },
+                        {
+                          "name": "横滑更多通知分类",
+                          "type": "action",
+                          "children": [
+                            {
+                              "name": "更多通知分类tab可见态（待探索）",
+                              "type": "state",
+                              "children": [],
+                              "pending": true
+                            }
+                          ],
+                          "generated_by": "manual_utg_simplification",
+                          "last_observed_at": "2026-08-27T16:45:00+08:00"
+                        },
+                        {
+                          "name": "通知消息卡片",
+                          "type": "action",
+                          "children": [
+                            {
+                              "name": "通知详情/任务落地页（待探索）",
+                              "type": "state",
+                              "children": [],
+                              "pending": true,
+                              "needs_verification": true,
+                              "generated_by": "terminal_task_expansion",
+                              "source_task_numbers": [
+                                13
+                              ]
+                            }
+                          ],
+                          "generated_by": "manual_utg_simplification",
+                          "last_observed_at": "2026-08-27T16:45:00+08:00",
+                          "observed_card_actions": [
+                            "点击填写",
+                            "立即评价",
+                            "查看详情",
+                            "点击立即续期权益",
+                            "全文展开",
+                            "更多菜单"
+                          ]
+                        },
+                        {
+                          "name": "通知分组展开/收起",
+                          "type": "action",
+                          "children": [
+                            {
+                              "name": "折叠通知展开态（待探索）",
+                              "type": "state",
+                              "children": [],
+                              "pending": true
+                            }
+                          ],
+                          "generated_by": "manual_utg_simplification",
+                          "last_observed_at": "2026-08-27T16:45:00+08:00"
+                        },
+                        {
+                          "name": "下滑查看更多通知",
+                          "type": "action",
+                          "children": [
+                            {
+                              "name": "历史通知列表更多内容区（待探索）",
+                              "type": "state",
+                              "children": [],
+                              "pending": true
+                            }
+                          ],
+                          "generated_by": "manual_utg_simplification",
+                          "last_observed_at": "2026-08-27T16:45:00+08:00"
+                        }
+                      ],
+                      "last_observed_at": "2026-08-27T16:45:00+08:00",
+                      "last_screenshot": "artifacts/home_sidebar_notification_page.png",
+                      "additional_screenshots": [
+                        "artifacts/home_sidebar_notification_scroll_01.png",
+                        "artifacts/home_sidebar_notification_scroll_02_confirm.png",
+                        "artifacts/home_sidebar_notification_scroll_03.png",
+                        "artifacts/home_sidebar_notification_tabs_01.png",
+                        "artifacts/home_sidebar_notification_tabs_02.png"
+                      ],
+                      "observed_signature": "home_sidebar_notification_20260827",
+                      "observed_texts": [
+                        "通知消息",
+                        "消息管理",
+                        "全部",
+                        "用户调研",
+                        "广告服务",
+                        "抖音创作小助手",
+                        "钱包服务",
+                        "系统通知",
+                        "保险权益",
+                        "筛选入口",
+                        "叮～你的有奖问卷来啦",
+                        "点击填写",
+                        "评价得现金，带图可翻倍",
+                        "立即评价",
+                        "展开通知",
+                        "恭喜你发布了第一个作品！",
+                        "查看详情",
+                        "乘车券即将失效",
+                        "点击立即续期权益",
+                        "账号登录提醒",
+                        "全文"
+                      ],
+                      "normalization_note": "已将单条通知卡的主按钮、更多菜单、全文展开等细粒度控件合并到“通知消息卡片”聚合入口，避免页面级节点过细。"
+                    }
+                  ],
+                  "generated_by": "adb_screenshot_observation",
+                  "last_observed_at": "2026-08-27T16:35:23+08:00"
+                },
+                {
+                  "name": "通知消息条目",
+                  "type": "action",
+                  "children": [
+                    {
+                      "name": "消息详情页（待探索）",
+                      "type": "state",
+                      "children": [],
+                      "pending": true
+                    }
+                  ],
+                  "generated_by": "adb_screenshot_observation",
+                  "last_observed_at": "2026-08-27T15:59:53+08:00"
+                },
+                {
+                  "name": "常用小程序全部",
+                  "type": "action",
+                  "children": [
+                    {
+                      "name": "常用小程序列表页",
+                      "type": "state",
+                      "children": [
+                        {
+                          "name": "返回",
+                          "type": "action",
+                          "children": [
+                            {
+                              "name": "主页侧边栏",
+                              "type": "state",
+                              "children": []
+                            }
+                          ],
+                          "generated_by": "adb_screenshot_observation",
+                          "last_observed_at": "2026-08-27T16:44:53+08:00"
+                        },
+                        {
+                          "name": "搜索",
+                          "type": "action",
+                          "children": [
+                            {
+                              "name": "小程序搜索页（待探索）",
+                              "type": "state",
+                              "children": [
+                                {
+                                  "name": "输入剧场",
+                                  "type": "action",
+                                  "children": [
+                                    {
+                                      "name": "搜索提交",
+                                      "type": "action",
+                                      "children": [
+                                        {
+                                          "name": "小程序搜索结果列表",
+                                          "type": "state",
+                                          "children": [],
+                                          "pending": true,
+                                          "needs_verification": true,
+                                          "generated_by": "terminal_task_expansion",
+                                          "source_task_numbers": [
+                                            14
+                                          ]
+                                        }
+                                      ],
+                                      "pending": true,
+                                      "needs_verification": true,
+                                      "generated_by": "terminal_task_expansion",
+                                      "source_task_numbers": [
+                                        14
+                                      ]
+                                    }
+                                  ],
+                                  "pending": true,
+                                  "needs_verification": true,
+                                  "generated_by": "terminal_task_expansion",
+                                  "source_task_numbers": [
+                                    14
+                                  ]
+                                }
+                              ],
+                              "pending": true
+                            }
+                          ],
+                          "generated_by": "adb_screenshot_observation",
+                          "last_observed_at": "2026-08-27T16:44:53+08:00"
+                        },
+                        {
+                          "name": "订单",
+                          "type": "action",
+                          "children": [
+                            {
+                              "name": "小程序订单页（待探索）",
+                              "type": "state",
+                              "children": [
+                                {
+                                  "name": "订单状态tab",
+                                  "type": "action",
+                                  "children": [
+                                    {
+                                      "name": "小程序订单列表态",
+                                      "type": "state",
+                                      "children": [],
+                                      "pending": true,
+                                      "needs_verification": true,
+                                      "generated_by": "terminal_task_expansion",
+                                      "source_task_numbers": [
+                                        15
+                                      ]
+                                    }
+                                  ],
+                                  "pending": true,
+                                  "needs_verification": true,
+                                  "generated_by": "terminal_task_expansion",
+                                  "source_task_numbers": [
+                                    15
+                                  ]
+                                }
+                              ],
+                              "pending": true
+                            }
+                          ],
+                          "generated_by": "adb_screenshot_observation",
+                          "last_observed_at": "2026-08-27T16:44:53+08:00"
+                        },
+                        {
+                          "name": "通知",
+                          "type": "action",
+                          "children": [
+                            {
+                              "name": "小程序通知页（待探索）",
+                              "type": "state",
+                              "children": [],
+                              "pending": true
+                            }
+                          ],
+                          "generated_by": "adb_screenshot_observation",
+                          "last_observed_at": "2026-08-27T16:44:53+08:00"
+                        },
+                        {
+                          "name": "小程序列表tab",
+                          "type": "action",
+                          "children": [
+                            {
+                              "name": "小程序分类列表态（待探索）",
+                              "type": "state",
+                              "children": [],
+                              "pending": true
+                            },
+                            {
+                              "name": "我的收藏tab列表态",
+                              "type": "state",
+                              "children": [
+                                {
+                                  "name": "小程序卡片",
+                                  "type": "action",
+                                  "children": [
+                                    {
+                                      "name": "小程序打开态",
+                                      "type": "state",
+                                      "children": [],
+                                      "pending": true,
+                                      "needs_verification": true,
+                                      "generated_by": "terminal_task_expansion",
+                                      "source_task_numbers": [
+                                        16
+                                      ]
+                                    }
+                                  ],
+                                  "pending": true,
+                                  "needs_verification": true,
+                                  "generated_by": "terminal_task_expansion",
+                                  "source_task_numbers": [
+                                    16
+                                  ]
+                                }
+                              ],
+                              "pending": true,
+                              "needs_verification": true,
+                              "generated_by": "terminal_task_expansion",
+                              "source_task_numbers": [
+                                16
+                              ]
+                            }
+                          ],
+                          "observed_variants": [
+                            "最近使用",
+                            "我的常用",
+                            "我的收藏"
+                          ],
+                          "generated_by": "adb_screenshot_observation",
+                          "last_observed_at": "2026-08-27T16:44:53+08:00"
+                        },
+                        {
+                          "name": "小程序卡片",
+                          "type": "action",
+                          "children": [
+                            {
+                              "name": "小程序打开态（待探索）",
+                              "type": "state",
+                              "children": [],
+                              "pending": true
+                            }
+                          ],
+                          "generated_by": "adb_screenshot_observation",
+                          "last_observed_at": "2026-08-27T16:44:53+08:00"
+                        },
+                        {
+                          "name": "下滑更多小程序",
+                          "type": "action",
+                          "children": [
+                            {
+                              "name": "小程序列表更多内容区（待探索）",
+                              "type": "state",
+                              "children": [],
+                              "pending": true
+                            }
+                          ],
+                          "generated_by": "adb_screenshot_observation",
+                          "last_observed_at": "2026-08-27T16:44:53+08:00"
+                        }
+                      ],
+                      "last_observed_at": "2026-08-27T16:44:53+08:00",
+                      "last_screenshot": "artifacts/home_sidebar_miniprogram_list_page.png",
+                      "additional_screenshots": [
+                        "artifacts/home_sidebar_miniprogram_list_scroll_01.png"
+                      ],
+                      "observed_signature": "home_sidebar_miniprogram_list_20260827",
+                      "observed_texts": [
+                        "小程序",
+                        "搜索",
+                        "订单",
+                        "通知",
+                        "最近使用",
+                        "我的常用",
+                        "我的收藏",
+                        "沁黛剧场",
+                        "羽香剧场",
+                        "多来看点",
+                        "散柔剧场",
+                        "乐享小短剧",
+                        "微剧吧",
+                        "我真没想逆袭啊",
+                        "寒天剧场",
+                        "一千零一关",
+                        "雾梨制剧"
+                      ]
+                    }
+                  ],
+                  "generated_by": "adb_screenshot_observation",
+                  "last_observed_at": "2026-08-27T16:44:53+08:00"
+                },
+                {
+                  "name": "常用小程序入口",
+                  "type": "action",
+                  "children": [
+                    {
+                      "name": "小程序打开态（待探索）",
+                      "type": "state",
+                      "children": [],
+                      "pending": true
+                    }
+                  ],
+                  "generated_by": "adb_screenshot_observation",
+                  "last_observed_at": "2026-08-27T15:59:53+08:00"
+                },
+                {
+                  "name": "观看历史",
+                  "type": "action",
+                  "children": [
+                    {
+                      "name": "观看历史页（待探索）",
+                      "type": "state",
+                      "children": [
+                        {
+                          "name": "直播tab",
+                          "type": "action",
+                          "children": [
+                            {
+                              "name": "历史观看主播列表态",
+                              "type": "state",
+                              "children": [
+                                {
+                                  "name": "历史观看主播卡",
+                                  "type": "action",
+                                  "children": [
+                                    {
+                                      "name": "关注",
+                                      "type": "action",
+                                      "children": [],
+                                      "pending": true,
+                                      "needs_verification": true,
+                                      "generated_by": "terminal_task_expansion",
+                                      "source_task_numbers": [
+                                        17
+                                      ]
+                                    }
+                                  ],
+                                  "pending": true,
+                                  "needs_verification": true,
+                                  "generated_by": "terminal_task_expansion",
+                                  "source_task_numbers": [
+                                    17
+                                  ]
+                                }
+                              ],
+                              "pending": true,
+                              "needs_verification": true,
+                              "generated_by": "terminal_task_expansion",
+                              "source_task_numbers": [
+                                17
+                              ]
+                            }
+                          ],
+                          "pending": true,
+                          "needs_verification": true,
+                          "generated_by": "terminal_task_expansion",
+                          "source_task_numbers": [
+                            17
+                          ]
+                        }
+                      ],
+                      "pending": true
+                    }
+                  ],
+                  "generated_by": "adb_screenshot_observation",
+                  "last_observed_at": "2026-08-27T15:59:53+08:00"
+                },
+                {
+                  "name": "离线缓存",
+                  "type": "action",
+                  "children": [
+                    {
+                      "name": "离线缓存页（待探索）",
+                      "type": "state",
+                      "children": [],
+                      "pending": true
+                    }
+                  ],
+                  "generated_by": "adb_screenshot_observation",
+                  "last_observed_at": "2026-08-27T15:59:53+08:00"
+                },
+                {
+                  "name": "稍后再看",
+                  "type": "action",
+                  "children": [
+                    {
+                      "name": "稍后再看页（待探索）",
+                      "type": "state",
+                      "children": [],
+                      "pending": true
+                    }
+                  ],
+                  "generated_by": "adb_screenshot_observation",
+                  "last_observed_at": "2026-08-27T15:59:53+08:00"
+                },
+                {
+                  "name": "我的转化记录",
+                  "type": "action",
+                  "children": [
+                    {
+                      "name": "我的转化记录页（待探索）",
+                      "type": "state",
+                      "children": [],
+                      "pending": true
+                    }
+                  ],
+                  "generated_by": "adb_screenshot_observation",
+                  "last_observed_at": "2026-08-27T15:59:53+08:00"
+                },
+                {
+                  "name": "抖音创作者中心",
+                  "type": "action",
+                  "children": [
+                    {
+                      "name": "抖音创作者中心页（待探索）",
+                      "type": "state",
+                      "children": [],
+                      "pending": true
+                    }
+                  ],
+                  "generated_by": "adb_screenshot_observation",
+                  "last_observed_at": "2026-08-27T15:59:53+08:00"
+                },
+                {
+                  "name": "直播广场",
+                  "type": "action",
+                  "children": [
+                    {
+                      "name": "直播广场页（待探索）",
+                      "type": "state",
+                      "children": [],
+                      "pending": true
+                    },
+                    {
+                      "name": "直播间卡片",
+                      "type": "action",
+                      "children": [
+                        {
+                          "name": "直播间播放页",
+                          "type": "state",
+                          "children": [],
+                          "pending": true,
+                          "needs_verification": true,
+                          "generated_by": "terminal_task_expansion",
+                          "source_task_numbers": [
+                            18
+                          ]
+                        }
+                      ],
+                      "pending": true,
+                      "needs_verification": true,
+                      "generated_by": "terminal_task_expansion",
+                      "source_task_numbers": [
+                        18
+                      ]
+                    }
+                  ],
+                  "generated_by": "adb_screenshot_observation",
+                  "last_observed_at": "2026-08-27T15:59:53+08:00"
+                },
+                {
+                  "name": "附近团购",
+                  "type": "action",
+                  "children": [
+                    {
+                      "name": "附近团购页（待探索）",
+                      "type": "state",
+                      "children": [
+                        {
+                          "name": "美食分类",
+                          "type": "action",
+                          "children": [
+                            {
+                              "name": "附近美食列表页",
+                              "type": "state",
+                              "children": [
+                                {
+                                  "name": "商家卡",
+                                  "type": "action",
+                                  "children": [
+                                    {
+                                      "name": "团购商家详情页",
+                                      "type": "state",
+                                      "children": [],
+                                      "pending": true,
+                                      "needs_verification": true,
+                                      "generated_by": "terminal_task_expansion",
+                                      "source_task_numbers": [
+                                        19
+                                      ]
+                                    }
+                                  ],
+                                  "pending": true,
+                                  "needs_verification": true,
+                                  "generated_by": "terminal_task_expansion",
+                                  "source_task_numbers": [
+                                    19
+                                  ]
+                                }
+                              ],
+                              "pending": true,
+                              "needs_verification": true,
+                              "generated_by": "terminal_task_expansion",
+                              "source_task_numbers": [
+                                19
+                              ]
+                            }
+                          ],
+                          "pending": true,
+                          "needs_verification": true,
+                          "generated_by": "terminal_task_expansion",
+                          "source_task_numbers": [
+                            19
+                          ]
+                        }
+                      ],
+                      "pending": true
+                    }
+                  ],
+                  "generated_by": "adb_screenshot_observation",
+                  "last_observed_at": "2026-08-27T15:59:53+08:00"
+                },
+                {
+                  "name": "放映厅",
+                  "type": "action",
+                  "children": [
+                    {
+                      "name": "放映厅页（待探索）",
+                      "type": "state",
+                      "children": [],
+                      "pending": true
+                    }
+                  ],
+                  "generated_by": "adb_screenshot_observation",
+                  "last_observed_at": "2026-08-27T15:59:53+08:00"
+                },
+                {
+                  "name": "使用管理助手",
+                  "type": "action",
+                  "children": [
+                    {
+                      "name": "使用管理助手页（待探索）",
+                      "type": "state",
+                      "children": [],
+                      "pending": true
+                    }
+                  ],
+                  "generated_by": "adb_screenshot_observation",
+                  "last_observed_at": "2026-08-27T15:59:53+08:00"
+                },
+                {
+                  "name": "更多功能",
+                  "type": "action",
+                  "children": [
+                    {
+                      "name": "更多功能区",
+                      "type": "state",
+                      "children": [
+                        {
+                          "name": "返回",
+                          "type": "action",
+                          "children": [
+                            {
+                              "name": "主页侧边栏",
+                              "type": "state",
+                              "children": []
+                            }
+                          ],
+                          "generated_by": "adb_screenshot_observation",
+                          "last_observed_at": "2026-08-27T17:00:31+08:00"
+                        },
+                        {
+                          "name": "我的订单",
+                          "type": "action",
+                          "children": [
+                            {
+                              "name": "我的订单页（待探索）",
+                              "type": "state",
+                              "children": [],
+                              "pending": true
+                            }
+                          ],
+                          "generated_by": "adb_screenshot_observation",
+                          "last_observed_at": "2026-08-27T17:00:31+08:00"
+                        },
+                        {
+                          "name": "我的会员",
+                          "type": "action",
+                          "children": [
+                            {
+                              "name": "我的会员页（待探索）",
+                              "type": "state",
+                              "children": [],
+                              "pending": true
+                            }
+                          ],
+                          "generated_by": "adb_screenshot_observation",
+                          "last_observed_at": "2026-08-27T17:00:31+08:00"
+                        },
+                        {
+                          "name": "我的二维码",
+                          "type": "action",
+                          "children": [
+                            {
+                              "name": "我的二维码页（待探索）",
+                              "type": "state",
+                              "children": [],
+                              "pending": true
+                            }
+                          ],
+                          "generated_by": "adb_screenshot_observation",
+                          "last_observed_at": "2026-08-27T17:00:31+08:00"
+                        },
+                        {
+                          "name": "小程序",
+                          "type": "action",
+                          "children": [
+                            {
+                              "name": "小程序页（待探索）",
+                              "type": "state",
+                              "children": [],
+                              "pending": true
+                            }
+                          ],
+                          "generated_by": "adb_screenshot_observation",
+                          "last_observed_at": "2026-08-27T17:00:31+08:00"
+                        },
+                        {
+                          "name": "未成年人保护",
+                          "type": "action",
+                          "children": [
+                            {
+                              "name": "未成年人保护页（待探索）",
+                              "type": "state",
+                              "children": [],
+                              "pending": true
+                            }
+                          ],
+                          "generated_by": "adb_screenshot_observation",
+                          "last_observed_at": "2026-08-27T17:00:31+08:00"
+                        },
+                        {
+                          "name": "我的客服",
+                          "type": "action",
+                          "children": [
+                            {
+                              "name": "客服页（待探索）",
+                              "type": "state",
+                              "children": [
+                                {
+                                  "name": "常见问题账号功能tab",
+                                  "type": "action",
+                                  "children": [
+                                    {
+                                      "name": "点击最后一个常见问题",
+                                      "type": "action",
+                                      "children": [],
+                                      "pending": true,
+                                      "needs_verification": true,
+                                      "generated_by": "terminal_task_expansion",
+                                      "source_task_numbers": [
+                                        20
+                                      ]
+                                    }
+                                  ],
+                                  "pending": true,
+                                  "needs_verification": true,
+                                  "generated_by": "terminal_task_expansion",
+                                  "source_task_numbers": [
+                                    20
+                                  ]
+                                }
+                              ],
+                              "pending": true
+                            }
+                          ],
+                          "generated_by": "adb_screenshot_observation",
+                          "last_observed_at": "2026-08-27T17:00:31+08:00"
+                        },
+                        {
+                          "name": "我的预约",
+                          "type": "action",
+                          "children": [
+                            {
+                              "name": "我的预约页（待探索）",
+                              "type": "state",
+                              "children": [],
+                              "pending": true
+                            }
+                          ],
+                          "generated_by": "adb_screenshot_observation",
+                          "last_observed_at": "2026-08-27T17:00:31+08:00"
+                        },
+                        {
+                          "name": "直播缓存",
+                          "type": "action",
+                          "children": [
+                            {
+                              "name": "直播缓存页（待探索）",
+                              "type": "state",
+                              "children": [],
+                              "pending": true
+                            }
+                          ],
+                          "generated_by": "adb_screenshot_observation",
+                          "last_observed_at": "2026-08-27T17:00:31+08:00"
+                        },
+                        {
+                          "name": "清理缓存",
+                          "type": "action",
+                          "children": [
+                            {
+                              "name": "清理缓存确认/结果态（待探索）",
+                              "type": "state",
+                              "children": [],
+                              "pending": true
+                            }
+                          ],
+                          "generated_by": "adb_screenshot_observation",
+                          "last_observed_at": "2026-08-27T17:00:31+08:00"
+                        },
+                        {
+                          "name": "小店随心推",
+                          "type": "action",
+                          "children": [
+                            {
+                              "name": "小店随心推页（待探索）",
+                              "type": "state",
+                              "children": [],
+                              "pending": true
+                            }
+                          ],
+                          "generated_by": "adb_screenshot_observation",
+                          "last_observed_at": "2026-08-27T17:00:31+08:00"
+                        },
+                        {
+                          "name": "安全中心",
+                          "type": "action",
+                          "children": [
+                            {
+                              "name": "安全中心页（待探索）",
+                              "type": "state",
+                              "children": [],
+                              "pending": true
+                            }
+                          ],
+                          "generated_by": "adb_screenshot_observation",
+                          "last_observed_at": "2026-08-27T17:00:31+08:00"
+                        },
+                        {
+                          "name": "抖音小店",
+                          "type": "action",
+                          "children": [
+                            {
+                              "name": "抖音小店页（待探索）",
+                              "type": "state",
+                              "children": [],
+                              "pending": true
+                            }
+                          ],
+                          "generated_by": "adb_screenshot_observation",
+                          "last_observed_at": "2026-08-27T17:00:31+08:00"
+                        },
+                        {
+                          "name": "上热门",
+                          "type": "action",
+                          "children": [
+                            {
+                              "name": "上热门页（待探索）",
+                              "type": "state",
+                              "children": [],
+                              "pending": true
+                            }
+                          ],
+                          "generated_by": "adb_screenshot_observation",
+                          "last_observed_at": "2026-08-27T17:00:31+08:00"
+                        },
+                        {
+                          "name": "成为主播",
+                          "type": "action",
+                          "children": [
+                            {
+                              "name": "成为主播页（待探索）",
+                              "type": "state",
+                              "children": [],
+                              "pending": true
+                            }
+                          ],
+                          "generated_by": "adb_screenshot_observation",
+                          "last_observed_at": "2026-08-27T17:00:31+08:00"
+                        },
+                        {
+                          "name": "获取线索",
+                          "type": "action",
+                          "children": [
+                            {
+                              "name": "获取线索页（待探索）",
+                              "type": "state",
+                              "children": [],
+                              "pending": true
+                            }
+                          ],
+                          "generated_by": "adb_screenshot_observation",
+                          "last_observed_at": "2026-08-27T17:00:31+08:00"
+                        },
+                        {
+                          "name": "K歌",
+                          "type": "action",
+                          "children": [
+                            {
+                              "name": "K歌页（待探索）",
+                              "type": "state",
+                              "children": [],
+                              "pending": true
+                            }
+                          ],
+                          "generated_by": "adb_screenshot_observation",
+                          "last_observed_at": "2026-08-27T17:00:31+08:00"
+                        },
+                        {
+                          "name": "听抖音",
+                          "type": "action",
+                          "children": [
+                            {
+                              "name": "听抖音页（待探索）",
+                              "type": "state",
+                              "children": [],
+                              "pending": true
+                            }
+                          ],
+                          "generated_by": "adb_screenshot_observation",
+                          "last_observed_at": "2026-08-27T17:00:31+08:00"
+                        },
+                        {
+                          "name": "短剧",
+                          "type": "action",
+                          "children": [
+                            {
+                              "name": "短剧页（待探索）",
+                              "type": "state",
+                              "children": [],
+                              "pending": true
+                            }
+                          ],
+                          "generated_by": "adb_screenshot_observation",
+                          "last_observed_at": "2026-08-27T17:00:31+08:00"
+                        },
+                        {
+                          "name": "抖音公益",
+                          "type": "action",
+                          "children": [
+                            {
+                              "name": "抖音公益页（待探索）",
+                              "type": "state",
+                              "children": [],
+                              "pending": true
+                            }
+                          ],
+                          "generated_by": "adb_screenshot_observation",
+                          "last_observed_at": "2026-08-27T17:00:31+08:00"
+                        },
+                        {
+                          "name": "活动中心",
+                          "type": "action",
+                          "children": [
+                            {
+                              "name": "活动中心页（待探索）",
+                              "type": "state",
+                              "children": [],
+                              "pending": true
+                            }
+                          ],
+                          "generated_by": "adb_screenshot_observation",
+                          "last_observed_at": "2026-08-27T17:00:31+08:00"
+                        },
+                        {
+                          "name": "玩游戏",
+                          "type": "action",
+                          "children": [
+                            {
+                              "name": "玩游戏页（待探索）",
+                              "type": "state",
+                              "children": [],
+                              "pending": true
+                            }
+                          ],
+                          "generated_by": "adb_screenshot_observation",
+                          "last_observed_at": "2026-08-27T17:00:31+08:00"
+                        },
+                        {
+                          "name": "免流量",
+                          "type": "action",
+                          "children": [
+                            {
+                              "name": "免流量页（待探索）",
+                              "type": "state",
+                              "children": [],
+                              "pending": true
+                            }
+                          ],
+                          "generated_by": "adb_screenshot_observation",
+                          "last_observed_at": "2026-08-27T17:00:31+08:00"
+                        },
+                        {
+                          "name": "应用中心",
+                          "type": "action",
+                          "children": [
+                            {
+                              "name": "应用中心页（待探索）",
+                              "type": "state",
+                              "children": [],
+                              "pending": true
+                            }
+                          ],
+                          "generated_by": "adb_screenshot_observation",
+                          "last_observed_at": "2026-08-27T17:00:31+08:00"
+                        },
+                        {
+                          "name": "社区共建",
+                          "type": "action",
+                          "children": [
+                            {
+                              "name": "社区共建页（待探索）",
+                              "type": "state",
+                              "children": [],
+                              "pending": true
+                            }
+                          ],
+                          "generated_by": "adb_screenshot_observation",
+                          "last_observed_at": "2026-08-27T17:00:31+08:00"
+                        },
+                        {
+                          "name": "视频彩铃",
+                          "type": "action",
+                          "children": [
+                            {
+                              "name": "视频彩铃页（待探索）",
+                              "type": "state",
+                              "children": [],
+                              "pending": true
+                            }
+                          ],
+                          "generated_by": "adb_screenshot_observation",
+                          "last_observed_at": "2026-08-27T17:00:31+08:00"
+                        }
+                      ],
+                      "last_observed_at": "2026-08-27T17:00:31+08:00",
+                      "last_screenshot": "artifacts/home_sidebar_more_probe_00.png",
+                      "additional_screenshots": [
+                        "artifacts/home_sidebar_more_scroll_01.png",
+                        "artifacts/home_sidebar_more_scroll_02.png"
+                      ],
+                      "observed_signature": "home_sidebar_more_functions_20260827",
+                      "observed_sections": [
+                        "我的资产",
+                        "工具服务",
+                        "创作与经营",
+                        "生活娱乐"
+                      ],
+                      "observed_texts": [
+                        "我的资产",
+                        "我的订单",
+                        "我的会员",
+                        "工具服务",
+                        "我的二维码",
+                        "小程序",
+                        "未成年人保护",
+                        "我的客服",
+                        "我的预约",
+                        "直播缓存",
+                        "清理缓存",
+                        "创作与经营",
+                        "小店随心推",
+                        "安全中心",
+                        "抖音小店",
+                        "上热门",
+                        "成为主播",
+                        "获取线索",
+                        "生活娱乐",
+                        "K歌",
+                        "听抖音",
+                        "短剧",
+                        "抖音公益",
+                        "活动中心",
+                        "玩游戏",
+                        "免流量",
+                        "应用中心",
+                        "社区共建",
+                        "视频彩铃",
+                        "返回"
+                      ]
+                    }
+                  ],
+                  "generated_by": "adb_screenshot_observation",
+                  "last_observed_at": "2026-08-27T17:00:31+08:00"
+                }
+              ],
+              "last_observed_at": "2026-08-27T15:59:53+08:00",
+              "last_screenshot": "artifacts/home_sidebar_utg_current.png",
+              "observed_signature": "home_sidebar_20260827",
+              "observed_texts": [
+                "32",
+                "多云",
+                "上海",
+                "设置",
+                "扫一扫",
+                "乘车码",
+                "我的钱包",
+                "券包",
+                "通知消息",
+                "有新消息",
+                "用户调研：叮～你的有奖问卷来啦",
+                "广告服务：评价得现金，带图可翻倍",
+                "常用小程序",
+                "全部",
+                "沁黛剧场",
+                "羽香剧场",
+                "多来看点",
+                "散柔剧场",
+                "乐享小短剧",
+                "微剧吧",
+                "常用功能",
+                "观看历史",
+                "离线缓存",
+                "稍后再看",
+                "我的转化记录",
+                "抖音创作者中心",
+                "直播广场",
+                "附近团购",
+                "放映厅",
+                "使用管理助手"
+              ]
+            }
+          ],
+          "generated_by": "manual_scene_anchor",
+          "last_observed_at": "2026-08-27T15:59:53+08:00"
+        }
+      ]
+    }
+  ]
+}

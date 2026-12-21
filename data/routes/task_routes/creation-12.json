@@ -1,0 +1,110 @@
+{
+  "run_id": "creation-12",
+  "scenario": "creation",
+  "task_number": 12,
+  "instruction": "我想选择{相册中第1段人声清晰的可选视频}进入编辑页，开始剪辑，生成字幕并把{第1条识别出的字幕}改为{今天出发}",
+  "raw_witness_count": 1,
+  "goal_route_count": 1,
+  "instruction_route_count": 1,
+  "goal_nonredundant_route_count": 1,
+  "instruction_nonredundant_route_count": 1,
+  "goal_routes": [
+    {
+      "route_signature": [
+        [
+          "page",
+          "creation:0"
+        ],
+        [
+          "action",
+          "加号"
+        ],
+        [
+          "action",
+          "相册"
+        ],
+        [
+          "action",
+          "选视频"
+        ],
+        [
+          "page",
+          "creation:0.0.1.9.0"
+        ],
+        [
+          "action",
+          "侧边栏"
+        ],
+        [
+          "action",
+          "剪辑"
+        ],
+        [
+          "action",
+          "底部文字功能 & 底部贴纸功能"
+        ],
+        [
+          "action",
+          "添加字幕"
+        ],
+        [
+          "action",
+          "底部批量编辑功能"
+        ],
+        [
+          "page",
+          "creation:0.0.1.9.0.0.0.6.2.0.0"
+        ],
+        [
+          "action",
+          "确认字幕修改"
+        ],
+        [
+          "page",
+          "creation:0.0.1.9.0.0.0.6.2.0.0.0.0"
+        ]
+      ],
+      "witnesses": [
+        {
+          "node_ids": [
+            "creation:0",
+            "creation:0.0",
+            "creation:0.0.1",
+            "creation:0.0.1.9",
+            "creation:0.0.1.9.0",
+            "creation:0.0.1.9.0.0",
+            "creation:0.0.1.9.0.0.0",
+            "creation:0.0.1.9.0.0.0.6",
+            "creation:0.0.1.9.0.0.0.6.2",
+            "creation:0.0.1.9.0.0.0.6.2.0",
+            "creation:0.0.1.9.0.0.0.6.2.0.0",
+            "creation:0.0.1.9.0.0.0.6.2.0.0.0",
+            "creation:0.0.1.9.0.0.0.6.2.0.0.0.0"
+          ],
+          "labels": [
+            "推荐feed",
+            "加号",
+            "相册",
+            "选视频",
+            "编辑页",
+            "侧边栏",
+            "剪辑",
+            "底部文字功能 & 底部贴纸功能",
+            "添加字幕",
+            "底部批量编辑功能",
+            "修改字幕文本",
+            "确认字幕修改",
+            "字幕轨道更新态"
+          ],
+          "meets_explicit_entry": true
+        }
+      ],
+      "nonredundant": true
+    }
+  ],
+  "execution_constraints": [
+    "选视频",
+    "修改字幕文本"
+  ],
+  "action_token_budget": 13
+}

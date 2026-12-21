@@ -1,0 +1,99 @@
+{
+  "run_id": "tuangou-12",
+  "scenario": "tuangou",
+  "task_number": 12,
+  "instruction": "我想进入丽人美发{男士版}，选择{男士理发}并打开{结果中第1个可见服务}",
+  "raw_witness_count": 1,
+  "goal_route_count": 1,
+  "instruction_route_count": 1,
+  "goal_nonredundant_route_count": 1,
+  "instruction_nonredundant_route_count": 1,
+  "goal_routes": [
+    {
+      "route_signature": [
+        [
+          "page",
+          "creation:0"
+        ],
+        [
+          "action",
+          "团购/本地生活入口"
+        ],
+        [
+          "page",
+          "tuangou:0.0.0"
+        ],
+        [
+          "action",
+          "丽人/美发"
+        ],
+        [
+          "page",
+          "tuangou:0.0.0.7.0"
+        ],
+        [
+          "action",
+          "男士版入口"
+        ],
+        [
+          "page",
+          "tuangou:0.0.0.7.0.2.0"
+        ],
+        [
+          "action",
+          "丽人类目入口"
+        ],
+        [
+          "page",
+          "tuangou:0.0.0.7.0.2.0.0.0"
+        ],
+        [
+          "action",
+          "店铺套餐/服务行"
+        ],
+        [
+          "page",
+          "tuangou:0.0.0.7.0.2.0.0.0.0.0"
+        ]
+      ],
+      "witnesses": [
+        {
+          "node_ids": [
+            "creation:0",
+            "@douyin:entry:tuangou",
+            "tuangou:0.0.0",
+            "tuangou:0.0.0.7",
+            "tuangou:0.0.0.7.0",
+            "tuangou:0.0.0.7.0.2",
+            "tuangou:0.0.0.7.0.2.0",
+            "tuangou:0.0.0.7.0.2.0.0",
+            "tuangou:0.0.0.7.0.2.0.0.0",
+            "tuangou:0.0.0.7.0.2.0.0.0.0",
+            "tuangou:0.0.0.7.0.2.0.0.0.0.0"
+          ],
+          "labels": [
+            "推荐feed",
+            "团购/本地生活入口",
+            "团购首页",
+            "丽人/美发",
+            "丽人/美发列表页",
+            "男士版入口",
+            "男士丽人/美发列表页",
+            "丽人类目入口",
+            "男士理发类目结果",
+            "店铺套餐/服务行",
+            "丽人团购商品详情页"
+          ],
+          "meets_explicit_entry": true
+        }
+      ],
+      "nonredundant": true
+    }
+  ],
+  "execution_constraints": [
+    "男士版入口",
+    "丽人类目入口",
+    "店铺套餐/服务行"
+  ],
+  "action_token_budget": 14
+}

@@ -1,0 +1,105 @@
+{
+  "run_id": "tuangou-07",
+  "scenario": "tuangou",
+  "task_number": 7,
+  "instruction": "我想搜索{温泉酒店}并进入{搜索结果中第1家可见酒店}",
+  "raw_witness_count": 1,
+  "goal_route_count": 1,
+  "instruction_route_count": 1,
+  "goal_nonredundant_route_count": 1,
+  "instruction_nonredundant_route_count": 1,
+  "goal_routes": [
+    {
+      "route_signature": [
+        [
+          "page",
+          "creation:0"
+        ],
+        [
+          "action",
+          "团购/本地生活入口"
+        ],
+        [
+          "page",
+          "tuangou:0.0.0"
+        ],
+        [
+          "action",
+          "酒店民宿"
+        ],
+        [
+          "page",
+          "tuangou:0.0.0.4.0"
+        ],
+        [
+          "action",
+          "酒店搜索框"
+        ],
+        [
+          "page",
+          "tuangou:0.0.0.4.0.2.0"
+        ],
+        [
+          "action",
+          "输入住宿关键词"
+        ],
+        [
+          "action",
+          "搜索提交"
+        ],
+        [
+          "page",
+          "tuangou:0.0.0.4.0.2.0.0.0.0"
+        ],
+        [
+          "page",
+          "tuangou:0.0.0.4.0.2.0.0.0.0.0"
+        ],
+        [
+          "page",
+          "tuangou:0.0.0.4.0.2.0.0.0.0.0.0"
+        ]
+      ],
+      "witnesses": [
+        {
+          "node_ids": [
+            "creation:0",
+            "@douyin:entry:tuangou",
+            "tuangou:0.0.0",
+            "tuangou:0.0.0.4",
+            "tuangou:0.0.0.4.0",
+            "tuangou:0.0.0.4.0.2",
+            "tuangou:0.0.0.4.0.2.0",
+            "tuangou:0.0.0.4.0.2.0.0",
+            "tuangou:0.0.0.4.0.2.0.0.0",
+            "tuangou:0.0.0.4.0.2.0.0.0.0",
+            "tuangou:0.0.0.4.0.2.0.0.0.0.0",
+            "tuangou:0.0.0.4.0.2.0.0.0.0.0.0"
+          ],
+          "labels": [
+            "推荐feed",
+            "团购/本地生活入口",
+            "团购首页",
+            "酒店民宿",
+            "酒店民宿列表页",
+            "酒店搜索框",
+            "酒店搜索页",
+            "输入住宿关键词",
+            "搜索提交",
+            "酒店搜索结果列表页",
+            "酒店列表卡",
+            "酒店详情页"
+          ],
+          "meets_explicit_entry": true
+        }
+      ],
+      "nonredundant": true
+    }
+  ],
+  "execution_constraints": [
+    "输入住宿关键词",
+    "搜索提交",
+    "酒店列表卡"
+  ],
+  "action_token_budget": 13
+}

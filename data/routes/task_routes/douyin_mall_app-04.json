@@ -1,0 +1,86 @@
+{
+  "run_id": "douyin_mall_app-04",
+  "scenario": "douyin_mall_app",
+  "task_number": 4,
+  "instruction": "我想搜索{咖啡}并从结果进入{结果中第1家带店铺入口的商户}",
+  "raw_witness_count": 1,
+  "goal_route_count": 1,
+  "instruction_route_count": 1,
+  "goal_nonredundant_route_count": 1,
+  "instruction_nonredundant_route_count": 1,
+  "goal_routes": [
+    {
+      "route_signature": [
+        [
+          "action",
+          "启动App"
+        ],
+        [
+          "page",
+          "douyin_mall_app:0.1.0"
+        ],
+        [
+          "action",
+          "搜索框"
+        ],
+        [
+          "page",
+          "douyin_mall_app:0.1.0.0.0"
+        ],
+        [
+          "action",
+          "搜索提交"
+        ],
+        [
+          "page",
+          "douyin_mall_app:0.1.0.0.0.1.0"
+        ],
+        [
+          "action",
+          "店铺入口"
+        ],
+        [
+          "page",
+          "douyin_mall_app:0.1.0.0.0.1.0.12.0.1.0"
+        ]
+      ],
+      "witnesses": [
+        {
+          "node_ids": [
+            "douyin_mall_app:0",
+            "douyin_mall_app:0.1",
+            "douyin_mall_app:0.1.0",
+            "douyin_mall_app:0.1.0.0",
+            "douyin_mall_app:0.1.0.0.0",
+            "douyin_mall_app:0.1.0.0.0.1",
+            "douyin_mall_app:0.1.0.0.0.1.0",
+            "douyin_mall_app:0.1.0.0.0.1.0.12",
+            "douyin_mall_app:0.1.0.0.0.1.0.12.0",
+            "douyin_mall_app:0.1.0.0.0.1.0.12.0.1",
+            "douyin_mall_app:0.1.0.0.0.1.0.12.0.1.0"
+          ],
+          "labels": [
+            "抖音商城App核心交互链路图",
+            "启动App",
+            "商城首页",
+            "搜索框",
+            "搜索输入态",
+            "搜索提交",
+            "商城搜索结果页",
+            "上滑商品结果列表",
+            "商品结果列表下滑后状态",
+            "店铺入口",
+            "店铺页"
+          ],
+          "meets_explicit_entry": true
+        }
+      ],
+      "nonredundant": true
+    }
+  ],
+  "execution_constraints": [
+    "搜索提交",
+    "店铺入口"
+  ],
+  "action_token_budget": 15
+}

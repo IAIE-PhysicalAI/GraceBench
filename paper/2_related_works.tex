@@ -1,0 +1,20 @@
+\section{Related Work}
+
+\subsection{Mobile GUI Agent Benchmarks}
+Early GUI agent benchmarks mainly rely on offline evaluation, where predicted actions are matched against a single golden trajectory step by step~\citep{rawles2023androidwildlargescaledataset,li2024effectsdatascaleui}.
+While scalable, such protocols reduce GUI control to trajectory imitation, ignoring multiple valid paths and the agent's ability to recover from deviations.
+Recent online benchmarks, represented by AndroidWorld~\citep{rawles2025androidworlddynamicbenchmarkingenvironment}, allow agents to interact with executable environments and evaluate task completion from the final UI state.
+However, final-success metrics remain coarse: they reveal whether a task is completed, but not how reliably it is executed.
+Process-aware benchmarks further introduce intermediate supervision.
+A3~\citep{chai2026a3androidagentarena} evaluates the completion ratio of essential semantic states, SPA-Bench~\citep{chen2025spabenchcomprehensivebenchmarksmartphone} verifies predefined app-level subtasks, and ProBench~\citep{yang2025probenchbenchmarkingguiagents} captures process information to check key-step completion.
+These works move beyond outcome-only evaluation, but their signals are still mostly defined over milestones or semantic checkpoints.
+Consequently, they provide limited visibility into failures occurring between milestones, and cannot distinguish merely successful executions from stable executions.
+Our work focuses on this missing layer by evaluating GUI agents at the granularity of execution states and action transitions.
+
+\subsection{Graph-Structured Representations for GUI Agents}
+Graph structures have been widely used to model GUI interaction as transitions over discrete interface states.
+Existing works use such representations for app exploration and knowledge construction~\citep{sun2025guixploreempoweringgeneralizablegui,chai2026uikobeknowledgeorientedbehaviorexploration}, task generation and pretraining~\citep{ye2025mobileagentv3fundamentalagentsgui,wu2024mobilevlmvisionlanguagemodelbetter}, and runtime planning or recovery~\citep{yu2026graphpilotguitaskautomation,guo2025agentsamastateawaremobileassistant,zhong2026actionenginereactiveprogrammaticgui}.
+These methods demonstrate that graphs provide a natural abstraction for multi-step, multi-path GUI interaction.
+In GUI-agent evaluation, ColorBench~\citep{song2025colorbenchbenchmarkingmobileagents} traverses UI states to construct an application-level graph, while MobiFlow~\citep{feng2026mobiflowrealworldmobileagent} builds a more abstract graph through trajectory fusion and state compression.
+Both works use graph structures to make offline evaluation closer to real interaction.
+However, they still overlook how dynamic changes in real environments, such as changing content and UI components, affect agent execution, whereas GraceBench aligns live execution traces with UI transition graphs to diagnose step-level deviation, stagnation, recovery, and execution stability.

@@ -1,0 +1,114 @@
+{
+  "run_id": "fanqie-03",
+  "scenario": "fanqie",
+  "task_number": 3,
+  "instruction": "我想选择{榜单第1本可免费阅读书籍}，浏览更多书评后进入正文，打开阅读器控制层将章节进度调到约{50%}",
+  "raw_witness_count": 1,
+  "goal_route_count": 1,
+  "instruction_route_count": 1,
+  "goal_nonredundant_route_count": 1,
+  "instruction_nonredundant_route_count": 1,
+  "goal_routes": [
+    {
+      "route_signature": [
+        [
+          "action",
+          "启动App"
+        ],
+        [
+          "page",
+          "fanqie:0.1.0"
+        ],
+        [
+          "action",
+          "榜单书籍条目"
+        ],
+        [
+          "page",
+          "fanqie:0.1.0.5.0"
+        ],
+        [
+          "action",
+          "更多书评"
+        ],
+        [
+          "page",
+          "fanqie:0.1.0.5.0.1.0"
+        ],
+        [
+          "action",
+          "立即阅读"
+        ],
+        [
+          "page",
+          "fanqie:0.1.0.5.0.1.0.5.0.4.0"
+        ],
+        [
+          "action",
+          "点击阅读区域"
+        ],
+        [
+          "page",
+          "fanqie:0.1.0.5.0.1.0.5.0.4.0.0.0.2.0"
+        ],
+        [
+          "action",
+          "章节进度条"
+        ],
+        [
+          "page",
+          "fanqie:0.1.0.5.0.1.0.5.0.4.0.0.0.2.0.4.0"
+        ]
+      ],
+      "witnesses": [
+        {
+          "node_ids": [
+            "fanqie:0",
+            "fanqie:0.1",
+            "fanqie:0.1.0",
+            "fanqie:0.1.0.5",
+            "fanqie:0.1.0.5.0",
+            "fanqie:0.1.0.5.0.1",
+            "fanqie:0.1.0.5.0.1.0",
+            "fanqie:0.1.0.5.0.1.0.5",
+            "fanqie:0.1.0.5.0.1.0.5.0",
+            "fanqie:0.1.0.5.0.1.0.5.0.4",
+            "fanqie:0.1.0.5.0.1.0.5.0.4.0",
+            "fanqie:0.1.0.5.0.1.0.5.0.4.0.0",
+            "fanqie:0.1.0.5.0.1.0.5.0.4.0.0.0",
+            "fanqie:0.1.0.5.0.1.0.5.0.4.0.0.0.2",
+            "fanqie:0.1.0.5.0.1.0.5.0.4.0.0.0.2.0",
+            "fanqie:0.1.0.5.0.1.0.5.0.4.0.0.0.2.0.4",
+            "fanqie:0.1.0.5.0.1.0.5.0.4.0.0.0.2.0.4.0"
+          ],
+          "labels": [
+            "番茄小说核心交互链路图",
+            "启动App",
+            "书城首页",
+            "榜单书籍条目",
+            "书籍详情页",
+            "更多书评",
+            "书评列表页",
+            "上滑书评列表",
+            "书评列表下滑后状态",
+            "立即阅读",
+            "正文阅读页",
+            "左滑下一页",
+            "正文下一页状态",
+            "点击阅读区域",
+            "阅读器控制层",
+            "章节进度条",
+            "章节进度调整态"
+          ],
+          "meets_explicit_entry": true
+        }
+      ],
+      "nonredundant": true
+    }
+  ],
+  "execution_constraints": [
+    "更多书评",
+    "章节进度条"
+  ],
+  "action_token_budget": 15
+}

@@ -1,0 +1,1 @@
+上一次响应未通过校验：{VALIDATION_ERROR}。请重新核对视频和候选语义定义。先匹配任务子图，找不到用unmatched；不要返回节点ID。行为只使用on_path、stagnation、deviation、recovery、neutral。

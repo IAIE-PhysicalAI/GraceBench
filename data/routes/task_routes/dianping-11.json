@@ -1,0 +1,135 @@
+{
+  "run_id": "dianping-11",
+  "scenario": "dianping",
+  "task_number": 11,
+  "instruction": "我想搜索{labamba拉芭玛}，进入{搜索结果中第1家支持外卖的商户}的外卖，从商家信息打开{商家信息中第1篇网友探店内容}",
+  "raw_witness_count": 1,
+  "goal_route_count": 1,
+  "instruction_route_count": 1,
+  "goal_nonredundant_route_count": 1,
+  "instruction_nonredundant_route_count": 1,
+  "goal_routes": [
+    {
+      "route_signature": [
+        [
+          "action",
+          "搜索入口"
+        ],
+        [
+          "page",
+          "dianping:0.1.0"
+        ],
+        [
+          "action",
+          "输入商户关键词"
+        ],
+        [
+          "page",
+          "dianping:0.1.0.0.0"
+        ],
+        [
+          "action",
+          "提交搜索"
+        ],
+        [
+          "page",
+          "dianping:0.1.0.0.0.0.0"
+        ],
+        [
+          "action",
+          "商户结果卡"
+        ],
+        [
+          "page",
+          "dianping:0.1.0.0.0.0.0.4.0"
+        ],
+        [
+          "action",
+          "外卖入口"
+        ],
+        [
+          "page",
+          "dianping:0.1.0.0.0.0.0.4.0.9.0"
+        ],
+        [
+          "action",
+          "评价Tab"
+        ],
+        [
+          "page",
+          "dianping:0.1.0.0.0.0.0.4.0.9.0.3.0"
+        ],
+        [
+          "action",
+          "商家Tab"
+        ],
+        [
+          "page",
+          "dianping:0.1.0.0.0.0.0.4.0.9.0.3.0.5.0"
+        ],
+        [
+          "action",
+          "网友探店卡"
+        ],
+        [
+          "page",
+          "dianping:0.1.0.0.0.0.0.4.0.9.0.3.0.5.0.2.0.0.0"
+        ]
+      ],
+      "witnesses": [
+        {
+          "node_ids": [
+            "dianping:0",
+            "dianping:0.1",
+            "dianping:0.1.0",
+            "dianping:0.1.0.0",
+            "dianping:0.1.0.0.0",
+            "dianping:0.1.0.0.0.0",
+            "dianping:0.1.0.0.0.0.0",
+            "dianping:0.1.0.0.0.0.0.4",
+            "dianping:0.1.0.0.0.0.0.4.0",
+            "dianping:0.1.0.0.0.0.0.4.0.9",
+            "dianping:0.1.0.0.0.0.0.4.0.9.0",
+            "dianping:0.1.0.0.0.0.0.4.0.9.0.3",
+            "dianping:0.1.0.0.0.0.0.4.0.9.0.3.0",
+            "dianping:0.1.0.0.0.0.0.4.0.9.0.3.0.5",
+            "dianping:0.1.0.0.0.0.0.4.0.9.0.3.0.5.0",
+            "dianping:0.1.0.0.0.0.0.4.0.9.0.3.0.5.0.2",
+            "dianping:0.1.0.0.0.0.0.4.0.9.0.3.0.5.0.2.0",
+            "dianping:0.1.0.0.0.0.0.4.0.9.0.3.0.5.0.2.0.0",
+            "dianping:0.1.0.0.0.0.0.4.0.9.0.3.0.5.0.2.0.0.0"
+          ],
+          "labels": [
+            "大众点评核心交互链路图",
+            "搜索入口",
+            "商户搜索输入页",
+            "输入商户关键词",
+            "商户搜索输入态",
+            "提交搜索",
+            "商户搜索结果页",
+            "商户结果卡",
+            "商户详情页",
+            "外卖入口",
+            "外卖菜单页",
+            "评价Tab",
+            "外卖评价页",
+            "商家Tab",
+            "外卖商家信息页",
+            "上滑商家信息",
+            "外卖商家信息下滑后状态",
+            "网友探店卡",
+            "外卖商家探店内容详情页"
+          ],
+          "meets_explicit_entry": true
+        }
+      ],
+      "nonredundant": true
+    }
+  ],
+  "execution_constraints": [
+    "输入商户关键词",
+    "商户结果卡",
+    "网友探店卡"
+  ],
+  "action_token_budget": 14
+}

@@ -1,0 +1,93 @@
+{
+  "run_id": "toutiao-06",
+  "scenario": "toutiao",
+  "task_number": 6,
+  "instruction": "我想进入热榜频道的 AI 快讯，打开热榜摘要并展开速览，再查看{AI快讯中第1条焦点内容}",
+  "raw_witness_count": 1,
+  "goal_route_count": 1,
+  "instruction_route_count": 1,
+  "goal_nonredundant_route_count": 1,
+  "instruction_nonredundant_route_count": 1,
+  "goal_routes": [
+    {
+      "route_signature": [
+        [
+          "action",
+          "热榜频道"
+        ],
+        [
+          "page",
+          "toutiao:0.5.0"
+        ],
+        [
+          "action",
+          "热榜AI快讯卡"
+        ],
+        [
+          "page",
+          "toutiao:0.5.0.5.0"
+        ],
+        [
+          "action",
+          "热榜摘要卡"
+        ],
+        [
+          "page",
+          "toutiao:0.5.0.5.0.2.0"
+        ],
+        [
+          "action",
+          "展开AI速览"
+        ],
+        [
+          "page",
+          "toutiao:0.5.0.5.0.2.0.0.0"
+        ],
+        [
+          "action",
+          "焦点内容卡"
+        ],
+        [
+          "page",
+          "toutiao:0.5.0.5.0.2.0.0.0.1.0"
+        ]
+      ],
+      "witnesses": [
+        {
+          "node_ids": [
+            "toutiao:0",
+            "toutiao:0.5",
+            "toutiao:0.5.0",
+            "toutiao:0.5.0.5",
+            "toutiao:0.5.0.5.0",
+            "toutiao:0.5.0.5.0.2",
+            "toutiao:0.5.0.5.0.2.0",
+            "toutiao:0.5.0.5.0.2.0.0",
+            "toutiao:0.5.0.5.0.2.0.0.0",
+            "toutiao:0.5.0.5.0.2.0.0.0.1",
+            "toutiao:0.5.0.5.0.2.0.0.0.1.0"
+          ],
+          "labels": [
+            "首页推荐流",
+            "热榜频道",
+            "热榜频道页",
+            "热榜AI快讯卡",
+            "热榜AI快讯聚合页",
+            "热榜摘要卡",
+            "热榜AI摘要内容页",
+            "展开AI速览",
+            "热榜AI速览展开态",
+            "焦点内容卡",
+            "热榜摘要内容详情页"
+          ],
+          "meets_explicit_entry": true
+        }
+      ],
+      "nonredundant": true
+    }
+  ],
+  "execution_constraints": [
+    "焦点内容卡"
+  ],
+  "action_token_budget": 14
+}

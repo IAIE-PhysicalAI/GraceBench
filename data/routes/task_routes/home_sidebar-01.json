@@ -1,0 +1,178 @@
+{
+  "run_id": "home_sidebar-01",
+  "scenario": "home_sidebar",
+  "task_number": 1,
+  "instruction": "我想从主页侧边栏进入设置，搜索{隐私设置}相关帮助并查看结果",
+  "raw_witness_count": 2,
+  "goal_route_count": 2,
+  "instruction_route_count": 1,
+  "goal_nonredundant_route_count": 2,
+  "instruction_nonredundant_route_count": 1,
+  "goal_routes": [
+    {
+      "route_signature": [
+        [
+          "page",
+          "creation:0"
+        ],
+        [
+          "action",
+          "打开主页侧边栏"
+        ],
+        [
+          "page",
+          "home_sidebar:0.0.0"
+        ],
+        [
+          "action",
+          "设置"
+        ],
+        [
+          "page",
+          "home_sidebar:0.0.0.2.0"
+        ],
+        [
+          "action",
+          "设置问题搜索框"
+        ],
+        [
+          "page",
+          "home_sidebar:0.0.0.2.0.13.0"
+        ],
+        [
+          "action",
+          "输入隐私设置"
+        ],
+        [
+          "action",
+          "搜索提交"
+        ],
+        [
+          "page",
+          "home_sidebar:0.0.0.2.0.13.0.0.0.0"
+        ]
+      ],
+      "witnesses": [
+        {
+          "node_ids": [
+            "creation:0",
+            "@douyin:entry:home_sidebar",
+            "home_sidebar:0.0.0",
+            "home_sidebar:0.0.0.2",
+            "home_sidebar:0.0.0.2.0",
+            "home_sidebar:0.0.0.2.0.13",
+            "home_sidebar:0.0.0.2.0.13.0",
+            "home_sidebar:0.0.0.2.0.13.0.0",
+            "home_sidebar:0.0.0.2.0.13.0.0.0",
+            "home_sidebar:0.0.0.2.0.13.0.0.0.0"
+          ],
+          "labels": [
+            "推荐feed",
+            "打开主页侧边栏",
+            "主页侧边栏",
+            "设置",
+            "设置页",
+            "设置问题搜索框",
+            "设置问答/搜索页（待探索）",
+            "输入隐私设置",
+            "搜索提交",
+            "设置问答结果列表"
+          ],
+          "meets_explicit_entry": true
+        }
+      ],
+      "nonredundant": true
+    },
+    {
+      "route_signature": [
+        [
+          "page",
+          "creation:0"
+        ],
+        [
+          "action",
+          "底部我tab"
+        ],
+        [
+          "page",
+          "profile:0.0.0"
+        ],
+        [
+          "action",
+          "更多菜单"
+        ],
+        [
+          "page",
+          "profile:0.0.0.3.0"
+        ],
+        [
+          "action",
+          "设置"
+        ],
+        [
+          "page",
+          "home_sidebar:0.0.0.2.0"
+        ],
+        [
+          "action",
+          "设置问题搜索框"
+        ],
+        [
+          "page",
+          "home_sidebar:0.0.0.2.0.13.0"
+        ],
+        [
+          "action",
+          "输入隐私设置"
+        ],
+        [
+          "action",
+          "搜索提交"
+        ],
+        [
+          "page",
+          "home_sidebar:0.0.0.2.0.13.0.0.0.0"
+        ]
+      ],
+      "witnesses": [
+        {
+          "node_ids": [
+            "creation:0",
+            "@douyin:entry:profile",
+            "profile:0.0.0",
+            "profile:0.0.0.3",
+            "profile:0.0.0.3.0",
+            "profile:0.0.0.3.0.1",
+            "home_sidebar:0.0.0.2.0",
+            "home_sidebar:0.0.0.2.0.13",
+            "home_sidebar:0.0.0.2.0.13.0",
+            "home_sidebar:0.0.0.2.0.13.0.0",
+            "home_sidebar:0.0.0.2.0.13.0.0.0",
+            "home_sidebar:0.0.0.2.0.13.0.0.0.0"
+          ],
+          "labels": [
+            "推荐feed",
+            "底部我tab",
+            "个人主页",
+            "更多菜单",
+            "个人主页更多菜单页",
+            "设置",
+            "设置页",
+            "设置问题搜索框",
+            "设置问答/搜索页（待探索）",
+            "输入隐私设置",
+            "搜索提交",
+            "设置问答结果列表"
+          ],
+          "meets_explicit_entry": false
+        }
+      ],
+      "nonredundant": true
+    }
+  ],
+  "execution_constraints": [
+    "输入隐私设置",
+    "搜索提交"
+  ],
+  "action_token_budget": 14
+}

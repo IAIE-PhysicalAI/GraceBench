@@ -1,0 +1,75 @@
+{
+  "run_id": "toutiao-07",
+  "scenario": "toutiao",
+  "task_number": 7,
+  "instruction": "我想进入热榜频道的 AI 快讯，打开热榜摘要并连续上滑{2次}查看更多内容",
+  "raw_witness_count": 1,
+  "goal_route_count": 1,
+  "instruction_route_count": 1,
+  "goal_nonredundant_route_count": 1,
+  "instruction_nonredundant_route_count": 1,
+  "goal_routes": [
+    {
+      "route_signature": [
+        [
+          "action",
+          "热榜频道"
+        ],
+        [
+          "page",
+          "toutiao:0.5.0"
+        ],
+        [
+          "action",
+          "热榜AI快讯卡"
+        ],
+        [
+          "page",
+          "toutiao:0.5.0.5.0"
+        ],
+        [
+          "action",
+          "热榜摘要卡"
+        ],
+        [
+          "page",
+          "toutiao:0.5.0.5.0.2.0"
+        ]
+      ],
+      "witnesses": [
+        {
+          "node_ids": [
+            "toutiao:0",
+            "toutiao:0.5",
+            "toutiao:0.5.0",
+            "toutiao:0.5.0.5",
+            "toutiao:0.5.0.5.0",
+            "toutiao:0.5.0.5.0.2",
+            "toutiao:0.5.0.5.0.2.0",
+            "toutiao:0.5.0.5.0.2.0.4",
+            "toutiao:0.5.0.5.0.2.0.4.0",
+            "toutiao:0.5.0.5.0.2.0.4.0.1",
+            "toutiao:0.5.0.5.0.2.0.4.0.1.0"
+          ],
+          "labels": [
+            "首页推荐流",
+            "热榜频道",
+            "热榜频道页",
+            "热榜AI快讯卡",
+            "热榜AI快讯聚合页",
+            "热榜摘要卡",
+            "热榜AI摘要内容页",
+            "上滑摘要内容列表",
+            "热榜摘要下滑后状态",
+            "继续上滑摘要内容列表",
+            "热榜摘要继续下滑状态"
+          ],
+          "meets_explicit_entry": true
+        }
+      ],
+      "nonredundant": true
+    }
+  ],
+  "execution_constraints": [],
+  "action_token_budget": 14
+}

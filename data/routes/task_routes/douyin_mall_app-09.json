@@ -1,0 +1,109 @@
+{
+  "run_id": "douyin_mall_app-09",
+  "scenario": "douyin_mall_app",
+  "task_number": 9,
+  "instruction": "我想打开{商城首页第1个评价入口可见商品}，浏览详情后再打开{推荐列表中第1个可见商品}",
+  "raw_witness_count": 1,
+  "goal_route_count": 1,
+  "instruction_route_count": 1,
+  "goal_nonredundant_route_count": 1,
+  "instruction_nonredundant_route_count": 1,
+  "goal_routes": [
+    {
+      "route_signature": [
+        [
+          "action",
+          "启动App"
+        ],
+        [
+          "page",
+          "douyin_mall_app:0.1.0"
+        ],
+        [
+          "action",
+          "商品卡"
+        ],
+        [
+          "page",
+          "douyin_mall_app:0.1.0.7.0"
+        ],
+        [
+          "action",
+          "评价tab"
+        ],
+        [
+          "page",
+          "douyin_mall_app:0.1.0.7.0.7.0.3.0"
+        ],
+        [
+          "action",
+          "推荐tab"
+        ],
+        [
+          "page",
+          "douyin_mall_app:0.1.0.7.0.7.0.3.0.6.0.3.0.1.0.4.0"
+        ],
+        [
+          "action",
+          "推荐商品卡"
+        ],
+        [
+          "page",
+          "douyin_mall_app:0.1.0.7.0.7.0.3.0.6.0.3.0.1.0.4.0.0.0"
+        ]
+      ],
+      "witnesses": [
+        {
+          "node_ids": [
+            "douyin_mall_app:0",
+            "douyin_mall_app:0.1",
+            "douyin_mall_app:0.1.0",
+            "douyin_mall_app:0.1.0.7",
+            "douyin_mall_app:0.1.0.7.0",
+            "douyin_mall_app:0.1.0.7.0.7",
+            "douyin_mall_app:0.1.0.7.0.7.0",
+            "douyin_mall_app:0.1.0.7.0.7.0.3",
+            "douyin_mall_app:0.1.0.7.0.7.0.3.0",
+            "douyin_mall_app:0.1.0.7.0.7.0.3.0.6",
+            "douyin_mall_app:0.1.0.7.0.7.0.3.0.6.0",
+            "douyin_mall_app:0.1.0.7.0.7.0.3.0.6.0.3",
+            "douyin_mall_app:0.1.0.7.0.7.0.3.0.6.0.3.0",
+            "douyin_mall_app:0.1.0.7.0.7.0.3.0.6.0.3.0.1",
+            "douyin_mall_app:0.1.0.7.0.7.0.3.0.6.0.3.0.1.0",
+            "douyin_mall_app:0.1.0.7.0.7.0.3.0.6.0.3.0.1.0.4",
+            "douyin_mall_app:0.1.0.7.0.7.0.3.0.6.0.3.0.1.0.4.0",
+            "douyin_mall_app:0.1.0.7.0.7.0.3.0.6.0.3.0.1.0.4.0.0",
+            "douyin_mall_app:0.1.0.7.0.7.0.3.0.6.0.3.0.1.0.4.0.0.0"
+          ],
+          "labels": [
+            "抖音商城App核心交互链路图",
+            "启动App",
+            "商城首页",
+            "商品卡",
+            "商品详情页",
+            "上滑商品详情页",
+            "商品详情下滑后状态",
+            "评价tab",
+            "商品评价列表",
+            "上滑评价列表",
+            "评价列表下滑后状态",
+            "继续上滑详情图文",
+            "商品详情图文继续下滑状态",
+            "继续上滑详情图文",
+            "商品详情图文深层状态",
+            "推荐tab",
+            "推荐商品列表",
+            "推荐商品卡",
+            "推荐商品详情页"
+          ],
+          "meets_explicit_entry": true
+        }
+      ],
+      "nonredundant": true
+    }
+  ],
+  "execution_constraints": [
+    "推荐商品卡"
+  ],
+  "action_token_budget": 15
+}

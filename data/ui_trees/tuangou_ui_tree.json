@@ -1,0 +1,2908 @@
+{
+  "name": "ROOT",
+  "type": "root",
+  "children": [
+    {
+      "name": "团购场景半自动探索图",
+      "type": "main",
+      "children": [
+        {
+          "name": "开始采集",
+          "type": "action",
+          "children": [
+            {
+              "name": "团购首页",
+              "type": "state",
+              "children": [
+                {
+                  "name": "搜索框",
+                  "type": "action",
+                  "children": [
+                    {
+                      "name": "搜索页",
+                      "type": "state",
+                      "children": [
+                        {
+                          "name": "返回",
+                          "type": "action",
+                          "children": [
+                            {
+                              "name": "上一页/关闭后返回态",
+                              "type": "state",
+                              "children": [],
+                              "pending": false
+                            }
+                          ],
+                          "generated_by": "observe_only",
+                          "last_observed_at": "2026-08-19T11:32:07+08:00"
+                        },
+                        {
+                          "name": "搜索输入框",
+                          "type": "action",
+                          "children": [
+                            {
+                              "name": "搜索页",
+                              "type": "state",
+                              "children": [],
+                              "pending": false
+                            }
+                          ],
+                          "generated_by": "observe_only",
+                          "last_observed_at": "2026-08-19T11:32:07+08:00"
+                        },
+                        {
+                          "name": "搜索提交",
+                          "type": "action",
+                          "children": [
+                            {
+                              "name": "搜索结果页",
+                              "type": "state",
+                              "children": [
+                                {
+                                  "name": "返回",
+                                  "type": "action",
+                                  "children": [
+                                    {
+                                      "name": "搜索页",
+                                      "type": "state",
+                                      "children": [],
+                                      "pending": false
+                                    }
+                                  ],
+                                  "generated_by": "observe_only",
+                                  "last_observed_at": "2026-08-19T11:43:37+08:00"
+                                },
+                                {
+                                  "name": "搜索框",
+                                  "type": "action",
+                                  "children": [
+                                    {
+                                      "name": "搜索页",
+                                      "type": "state",
+                                      "children": [],
+                                      "pending": false
+                                    }
+                                  ],
+                                  "generated_by": "observe_only",
+                                  "last_observed_at": "2026-08-19T11:43:37+08:00"
+                                },
+                                {
+                                  "name": "结果tab（团购/直播/视频）",
+                                  "type": "action",
+                                  "children": [
+                                    {
+                                      "name": "直播结果列表",
+                                      "type": "state",
+                                      "children": [
+                                        {
+                                          "name": "相关直播卡",
+                                          "type": "action",
+                                          "children": [
+                                            {
+                                              "name": "店铺直播间",
+                                              "type": "state",
+                                              "children": [],
+                                              "pending": true,
+                                              "needs_verification": true,
+                                              "generated_by": "terminal_task_expansion",
+                                              "source_task_numbers": [
+                                                2
+                                              ],
+                                              "last_observed_at": "2026-08-28T00:00:00+08:00"
+                                            }
+                                          ],
+                                          "pending": true,
+                                          "needs_verification": true,
+                                          "generated_by": "terminal_task_expansion",
+                                          "source_task_numbers": [
+                                            2
+                                          ],
+                                          "last_observed_at": "2026-08-28T00:00:00+08:00"
+                                        }
+                                      ],
+                                      "pending": true,
+                                      "needs_verification": true,
+                                      "generated_by": "terminal_task_expansion",
+                                      "last_observed_at": "2026-08-28T00:00:00+08:00",
+                                      "source_task_numbers": [
+                                        2
+                                      ]
+                                    }
+                                  ],
+                                  "generated_by": "observe_only",
+                                  "last_observed_at": "2026-08-19T11:43:37+08:00"
+                                },
+                                {
+                                  "name": "筛选按钮",
+                                  "type": "action",
+                                  "children": [
+                                    {
+                                      "name": "筛选面板",
+                                      "type": "state",
+                                      "children": [
+                                        {
+                                          "name": "选择人均50-100",
+                                          "type": "action",
+                                          "children": [
+                                            {
+                                              "name": "应用筛选",
+                                              "type": "state",
+                                              "children": [
+                                                {
+                                                  "name": "筛选后结果列表",
+                                                  "type": "state",
+                                                  "children": [
+                                                    {
+                                                      "name": "店铺商品横滑卡",
+                                                      "type": "state",
+                                                      "children": [
+                                                        {
+                                                          "name": "团购商品详情页",
+                                                          "type": "state",
+                                                          "children": [],
+                                                          "pending": true,
+                                                          "needs_verification": true,
+                                                          "generated_by": "terminal_task_expansion",
+                                                          "source_task_numbers": [
+                                                            1
+                                                          ],
+                                                          "last_observed_at": "2026-08-28T00:00:00+08:00"
+                                                        }
+                                                      ],
+                                                      "pending": true,
+                                                      "needs_verification": true,
+                                                      "generated_by": "terminal_task_expansion",
+                                                      "source_task_numbers": [
+                                                        1
+                                                      ],
+                                                      "last_observed_at": "2026-08-28T00:00:00+08:00"
+                                                    }
+                                                  ],
+                                                  "pending": true,
+                                                  "needs_verification": true,
+                                                  "generated_by": "terminal_task_expansion",
+                                                  "source_task_numbers": [
+                                                    1
+                                                  ],
+                                                  "last_observed_at": "2026-08-28T00:00:00+08:00"
+                                                }
+                                              ],
+                                              "pending": true,
+                                              "needs_verification": true,
+                                              "generated_by": "terminal_task_expansion",
+                                              "source_task_numbers": [
+                                                1
+                                              ],
+                                              "last_observed_at": "2026-08-28T00:00:00+08:00"
+                                            }
+                                          ],
+                                          "pending": true,
+                                          "needs_verification": true,
+                                          "generated_by": "terminal_task_expansion",
+                                          "source_task_numbers": [
+                                            1
+                                          ],
+                                          "last_observed_at": "2026-08-28T00:00:00+08:00"
+                                        }
+                                      ],
+                                      "pending": true,
+                                      "needs_verification": true,
+                                      "generated_by": "terminal_task_expansion",
+                                      "last_observed_at": "2026-08-28T00:00:00+08:00",
+                                      "source_task_numbers": [
+                                        1
+                                      ]
+                                    }
+                                  ],
+                                  "generated_by": "observe_only",
+                                  "last_observed_at": "2026-08-19T11:43:37+08:00"
+                                },
+                                {
+                                  "name": "筛选条件chips",
+                                  "type": "action",
+                                  "children": [
+                                    {
+                                      "name": "筛选条件结果态（待探索）",
+                                      "type": "state",
+                                      "children": [],
+                                      "pending": true
+                                    }
+                                  ],
+                                  "generated_by": "observe_only",
+                                  "last_observed_at": "2026-08-19T11:43:37+08:00"
+                                },
+                                {
+                                  "name": "相关直播卡",
+                                  "type": "action",
+                                  "children": [
+                                    {
+                                      "name": "相关直播结果态（待探索）",
+                                      "type": "state",
+                                      "children": [],
+                                      "pending": true
+                                    }
+                                  ],
+                                  "generated_by": "observe_only",
+                                  "last_observed_at": "2026-08-19T11:43:37+08:00"
+                                },
+                                {
+                                  "name": "店铺结果卡",
+                                  "type": "action",
+                                  "children": [
+                                    {
+                                      "name": "店铺页",
+                                      "type": "state",
+                                      "children": [
+                                        {
+                                          "name": "店铺套餐/商品行",
+                                          "type": "action",
+                                          "children": [
+                                            {
+                                              "name": "团购商品详情页",
+                                              "type": "state",
+                                              "children": [],
+                                              "pending": true,
+                                              "needs_verification": true,
+                                              "generated_by": "terminal_task_expansion",
+                                              "source_task_numbers": [
+                                                3
+                                              ],
+                                              "last_observed_at": "2026-08-28T00:00:00+08:00"
+                                            }
+                                          ],
+                                          "pending": true,
+                                          "needs_verification": true,
+                                          "generated_by": "terminal_task_expansion",
+                                          "source_task_numbers": [
+                                            3
+                                          ],
+                                          "last_observed_at": "2026-08-28T00:00:00+08:00"
+                                        }
+                                      ],
+                                      "pending": true,
+                                      "needs_verification": true,
+                                      "generated_by": "terminal_task_expansion",
+                                      "last_observed_at": "2026-08-28T00:00:00+08:00",
+                                      "source_task_numbers": [
+                                        3
+                                      ]
+                                    }
+                                  ],
+                                  "generated_by": "observe_only",
+                                  "last_observed_at": "2026-08-19T11:43:37+08:00"
+                                },
+                                {
+                                  "name": "店铺商品横滑卡",
+                                  "type": "action",
+                                  "children": [
+                                    {
+                                      "name": "团购商品详情页",
+                                      "type": "state",
+                                      "children": [],
+                                      "pending": true,
+                                      "needs_verification": true,
+                                      "generated_by": "terminal_task_expansion",
+                                      "last_observed_at": "2026-08-28T00:00:00+08:00"
+                                    }
+                                  ],
+                                  "generated_by": "observe_only",
+                                  "last_observed_at": "2026-08-19T11:43:37+08:00"
+                                },
+                                {
+                                  "name": "AI浮窗",
+                                  "type": "action",
+                                  "children": [
+                                    {
+                                      "name": "AI助手浮窗（待探索）",
+                                      "type": "state",
+                                      "children": [],
+                                      "pending": true
+                                    }
+                                  ],
+                                  "generated_by": "observe_only",
+                                  "last_observed_at": "2026-08-19T11:43:37+08:00"
+                                },
+                                {
+                                  "name": "抢购/购买按钮",
+                                  "type": "action",
+                                  "children": [
+                                    {
+                                      "name": "下单确认页/购买前置页（待探索）",
+                                      "type": "state",
+                                      "children": [],
+                                      "pending": true
+                                    }
+                                  ],
+                                  "generated_by": "observe_only",
+                                  "last_observed_at": "2026-08-19T11:43:37+08:00"
+                                }
+                              ],
+                              "last_observed_at": "2026-08-19T11:43:37+08:00",
+                              "last_screenshot": "artifacts/tuangou_utg_session/screenshots/step_0001.png",
+                              "observed_signature": "bd3d4b633ff531db",
+                              "observed_texts": [
+                                "返回",
+                                "瑞幸咖啡",
+                                "搜索"
+                              ]
+                            }
+                          ],
+                          "generated_by": "observe_only",
+                          "last_observed_at": "2026-08-19T11:32:07+08:00"
+                        },
+                        {
+                          "name": "删除历史记录",
+                          "type": "action",
+                          "children": [
+                            {
+                              "name": "历史记录清空确认/结果态",
+                              "type": "state",
+                              "children": [],
+                              "pending": false
+                            }
+                          ],
+                          "generated_by": "observe_only",
+                          "last_observed_at": "2026-08-19T11:32:07+08:00"
+                        },
+                        {
+                          "name": "历史记录词条",
+                          "type": "action",
+                          "children": [
+                            {
+                              "name": "搜索结果页（待探索）",
+                              "type": "state",
+                              "children": [],
+                              "pending": true
+                            }
+                          ],
+                          "generated_by": "observe_only",
+                          "last_observed_at": "2026-08-19T11:32:07+08:00"
+                        },
+                        {
+                          "name": "猜你想搜换一换",
+                          "type": "action",
+                          "children": [
+                            {
+                              "name": "猜你想搜刷新态（待探索）",
+                              "type": "state",
+                              "children": [],
+                              "pending": true
+                            }
+                          ],
+                          "generated_by": "observe_only",
+                          "last_observed_at": "2026-08-19T11:32:07+08:00"
+                        },
+                        {
+                          "name": "猜你想搜词条",
+                          "type": "action",
+                          "children": [
+                            {
+                              "name": "搜索结果页（待探索）",
+                              "type": "state",
+                              "children": [],
+                              "pending": true
+                            }
+                          ],
+                          "generated_by": "observe_only",
+                          "last_observed_at": "2026-08-19T11:32:07+08:00"
+                        },
+                        {
+                          "name": "热搜好价商品卡",
+                          "type": "action",
+                          "children": [
+                            {
+                              "name": "团购商品详情页",
+                              "type": "state",
+                              "children": [],
+                              "pending": true,
+                              "needs_verification": true,
+                              "generated_by": "terminal_task_expansion",
+                              "last_observed_at": "2026-08-28T00:00:00+08:00"
+                            }
+                          ],
+                          "generated_by": "observe_only",
+                          "last_observed_at": "2026-08-19T11:32:07+08:00"
+                        },
+                        {
+                          "name": "热搜好价抢购按钮",
+                          "type": "action",
+                          "children": [
+                            {
+                              "name": "下单确认页/购买前置页（待探索）",
+                              "type": "state",
+                              "children": [],
+                              "pending": true
+                            }
+                          ],
+                          "generated_by": "observe_only",
+                          "last_observed_at": "2026-08-19T11:32:07+08:00"
+                        }
+                      ],
+                      "pending": true,
+                      "last_observed_at": "2026-08-19T11:32:07+08:00",
+                      "last_screenshot": "artifacts/tuangou_utg_session/screenshots/step_0001.png",
+                      "observed_signature": "bd3d4b633ff531db",
+                      "observed_texts": [
+                        "返回",
+                        "瑞幸咖啡",
+                        "搜索"
+                      ]
+                    }
+                  ],
+                  "generated_by": "observe_only",
+                  "last_observed_at": "2026-08-19T11:11:55+08:00"
+                },
+                {
+                  "name": "订单",
+                  "type": "action",
+                  "children": [
+                    {
+                      "name": "订单页",
+                      "type": "state",
+                      "children": [
+                        {
+                          "name": "返回",
+                          "type": "action",
+                          "children": [
+                            {
+                              "name": "团购首页",
+                              "type": "state",
+                              "children": [],
+                              "pending": false
+                            }
+                          ],
+                          "generated_by": "observe_only",
+                          "last_observed_at": "2026-08-19T12:02:43+08:00"
+                        },
+                        {
+                          "name": "订单搜索框（团购/外卖订单）",
+                          "type": "action",
+                          "children": [
+                            {
+                              "name": "订单搜索页",
+                              "type": "state",
+                              "children": [
+                                {
+                                  "name": "搜索输入框",
+                                  "type": "action",
+                                  "children": [
+                                    {
+                                      "name": "搜索提交",
+                                      "type": "state",
+                                      "children": [
+                                        {
+                                          "name": "订单搜索结果列表",
+                                          "type": "state",
+                                          "children": [
+                                            {
+                                              "name": "订单卡片（商家/商品/金额/状态）",
+                                              "type": "state",
+                                              "children": [
+                                                {
+                                                  "name": "订单详情页",
+                                                  "type": "state",
+                                                  "children": [],
+                                                  "pending": true,
+                                                  "needs_verification": true,
+                                                  "generated_by": "terminal_task_expansion",
+                                                  "source_task_numbers": [
+                                                    4
+                                                  ],
+                                                  "last_observed_at": "2026-08-28T00:00:00+08:00"
+                                                }
+                                              ],
+                                              "pending": true,
+                                              "needs_verification": true,
+                                              "generated_by": "terminal_task_expansion",
+                                              "source_task_numbers": [
+                                                4
+                                              ],
+                                              "last_observed_at": "2026-08-28T00:00:00+08:00"
+                                            }
+                                          ],
+                                          "pending": true,
+                                          "needs_verification": true,
+                                          "generated_by": "terminal_task_expansion",
+                                          "source_task_numbers": [
+                                            4
+                                          ],
+                                          "last_observed_at": "2026-08-28T00:00:00+08:00"
+                                        }
+                                      ],
+                                      "pending": true,
+                                      "needs_verification": true,
+                                      "generated_by": "terminal_task_expansion",
+                                      "source_task_numbers": [
+                                        4
+                                      ],
+                                      "last_observed_at": "2026-08-28T00:00:00+08:00"
+                                    }
+                                  ],
+                                  "pending": true,
+                                  "needs_verification": true,
+                                  "generated_by": "terminal_task_expansion",
+                                  "source_task_numbers": [
+                                    4
+                                  ],
+                                  "last_observed_at": "2026-08-28T00:00:00+08:00"
+                                }
+                              ],
+                              "pending": true,
+                              "needs_verification": true,
+                              "generated_by": "terminal_task_expansion",
+                              "last_observed_at": "2026-08-28T00:00:00+08:00",
+                              "source_task_numbers": [
+                                4
+                              ]
+                            }
+                          ],
+                          "generated_by": "observe_only",
+                          "last_observed_at": "2026-08-19T12:02:43+08:00"
+                        },
+                        {
+                          "name": "客服入口",
+                          "type": "action",
+                          "children": [
+                            {
+                              "name": "客服会话页（待探索）",
+                              "type": "state",
+                              "children": [],
+                              "pending": true
+                            }
+                          ],
+                          "generated_by": "observe_only",
+                          "last_observed_at": "2026-08-19T12:02:43+08:00"
+                        },
+                        {
+                          "name": "更多菜单",
+                          "type": "action",
+                          "children": [
+                            {
+                              "name": "订单更多菜单（待探索）",
+                              "type": "state",
+                              "children": [],
+                              "pending": true
+                            }
+                          ],
+                          "generated_by": "observe_only",
+                          "last_observed_at": "2026-08-19T12:02:43+08:00"
+                        },
+                        {
+                          "name": "订单状态tab（全部/待支付/待收货/使用/待评价/退款等）",
+                          "type": "action",
+                          "children": [
+                            {
+                              "name": "待使用订单列表",
+                              "type": "state",
+                              "children": [
+                                {
+                                  "name": "订单卡片（商家/商品/金额/状态）",
+                                  "type": "action",
+                                  "children": [
+                                    {
+                                      "name": "券码/使用详情页",
+                                      "type": "state",
+                                      "children": [],
+                                      "pending": true,
+                                      "needs_verification": true,
+                                      "generated_by": "terminal_task_expansion",
+                                      "source_task_numbers": [
+                                        5
+                                      ],
+                                      "last_observed_at": "2026-08-28T00:00:00+08:00"
+                                    }
+                                  ],
+                                  "pending": true,
+                                  "needs_verification": true,
+                                  "generated_by": "terminal_task_expansion",
+                                  "source_task_numbers": [
+                                    5
+                                  ],
+                                  "last_observed_at": "2026-08-28T00:00:00+08:00"
+                                }
+                              ],
+                              "pending": true,
+                              "needs_verification": true,
+                              "generated_by": "terminal_task_expansion",
+                              "last_observed_at": "2026-08-28T00:00:00+08:00",
+                              "source_task_numbers": [
+                                5
+                              ]
+                            }
+                          ],
+                          "generated_by": "observe_only",
+                          "last_observed_at": "2026-08-19T12:02:43+08:00"
+                        },
+                        {
+                          "name": "定位提示条（去开启/关闭）",
+                          "type": "action",
+                          "children": [
+                            {
+                              "name": "定位权限/附近商家展示态（待探索）",
+                              "type": "state",
+                              "children": [],
+                              "pending": true
+                            }
+                          ],
+                          "generated_by": "observe_only",
+                          "last_observed_at": "2026-08-19T12:02:43+08:00"
+                        },
+                        {
+                          "name": "订单卡片（商家/商品/金额/状态）",
+                          "type": "action",
+                          "children": [
+                            {
+                              "name": "订单详情页（待探索）",
+                              "type": "state",
+                              "children": [],
+                              "pending": true
+                            }
+                          ],
+                          "generated_by": "observe_only",
+                          "last_observed_at": "2026-08-19T12:02:43+08:00"
+                        },
+                        {
+                          "name": "删除订单",
+                          "type": "action",
+                          "children": [
+                            {
+                              "name": "删除订单确认/结果态（待探索）",
+                              "type": "state",
+                              "children": [],
+                              "pending": true
+                            }
+                          ],
+                          "generated_by": "observe_only",
+                          "last_observed_at": "2026-08-19T12:02:43+08:00"
+                        },
+                        {
+                          "name": "再来一单",
+                          "type": "action",
+                          "children": [
+                            {
+                              "name": "再次下单页",
+                              "type": "state",
+                              "children": [
+                                {
+                                  "name": "商品规格/套餐确认",
+                                  "type": "action",
+                                  "children": [
+                                    {
+                                      "name": "下单确认页/购买前置页",
+                                      "type": "state",
+                                      "children": [],
+                                      "pending": true,
+                                      "needs_verification": true,
+                                      "generated_by": "terminal_task_expansion",
+                                      "source_task_numbers": [
+                                        6
+                                      ],
+                                      "last_observed_at": "2026-08-28T00:00:00+08:00"
+                                    }
+                                  ],
+                                  "pending": true,
+                                  "needs_verification": true,
+                                  "generated_by": "terminal_task_expansion",
+                                  "source_task_numbers": [
+                                    6
+                                  ],
+                                  "last_observed_at": "2026-08-28T00:00:00+08:00"
+                                }
+                              ],
+                              "pending": true,
+                              "needs_verification": true,
+                              "generated_by": "terminal_task_expansion",
+                              "last_observed_at": "2026-08-28T00:00:00+08:00",
+                              "source_task_numbers": [
+                                6
+                              ]
+                            }
+                          ],
+                          "generated_by": "observe_only",
+                          "last_observed_at": "2026-08-19T12:02:43+08:00"
+                        }
+                      ],
+                      "last_observed_at": "2026-08-19T12:02:43+08:00",
+                      "last_screenshot": "artifacts/tuangou_utg_session/screenshots/step_0001.png",
+                      "observed_signature": "4d77decb0bb68894",
+                      "observed_texts": [
+                        "搜索团购/外卖订单"
+                      ]
+                    }
+                  ],
+                  "generated_by": "observe_only",
+                  "last_observed_at": "2026-08-19T11:11:55+08:00"
+                },
+                {
+                  "name": "扫码",
+                  "type": "action",
+                  "children": [
+                    {
+                      "name": "扫码展示态（待探索）",
+                      "type": "state",
+                      "children": [],
+                      "pending": true
+                    }
+                  ],
+                  "generated_by": "observe_only",
+                  "last_observed_at": "2026-08-19T11:11:55+08:00"
+                },
+                {
+                  "name": "附近美食",
+                  "type": "action",
+                  "children": [
+                    {
+                      "name": "美食团购列表页",
+                      "type": "state",
+                      "children": [
+                        {
+                          "name": "返回",
+                          "type": "action",
+                          "children": [
+                            {
+                              "name": "团购首页",
+                              "type": "state",
+                              "children": [],
+                              "pending": false
+                            }
+                          ],
+                          "generated_by": "observe_only",
+                          "last_observed_at": "2026-08-19T12:45:57+08:00"
+                        },
+                        {
+                          "name": "美食搜索框",
+                          "type": "action",
+                          "children": [
+                            {
+                              "name": "搜索页",
+                              "type": "state",
+                              "children": [],
+                              "pending": false
+                            }
+                          ],
+                          "generated_by": "observe_only",
+                          "last_observed_at": "2026-08-19T12:45:57+08:00"
+                        },
+                        {
+                          "name": "快捷入口",
+                          "type": "action",
+                          "children": [
+                            {
+                              "name": "美食快捷入口切换态（待探索）",
+                              "type": "state",
+                              "children": [],
+                              "pending": true
+                            }
+                          ],
+                          "generated_by": "observe_only",
+                          "last_observed_at": "2026-08-19T12:45:57+08:00"
+                        },
+                        {
+                          "name": "美食类目tab",
+                          "type": "action",
+                          "children": [
+                            {
+                              "name": "美食类目切换态",
+                              "type": "state",
+                              "children": [
+                                {
+                                  "name": "筛选条件chips",
+                                  "type": "action",
+                                  "children": [
+                                    {
+                                      "name": "选择人均50-100",
+                                      "type": "state",
+                                      "children": [
+                                        {
+                                          "name": "应用筛选",
+                                          "type": "action",
+                                          "children": [
+                                            {
+                                              "name": "筛选后商家列表",
+                                              "type": "state",
+                                              "children": [
+                                                {
+                                                  "name": "商家列表卡",
+                                                  "type": "action",
+                                                  "children": [
+                                                    {
+                                                      "name": "店铺页",
+                                                      "type": "state",
+                                                      "children": [],
+                                                      "pending": true,
+                                                      "needs_verification": true,
+                                                      "generated_by": "terminal_task_expansion",
+                                                      "source_task_numbers": [
+                                                        7
+                                                      ],
+                                                      "last_observed_at": "2026-08-28T00:00:00+08:00"
+                                                    }
+                                                  ],
+                                                  "pending": true,
+                                                  "needs_verification": true,
+                                                  "generated_by": "terminal_task_expansion",
+                                                  "source_task_numbers": [
+                                                    7
+                                                  ],
+                                                  "last_observed_at": "2026-08-28T00:00:00+08:00"
+                                                }
+                                              ],
+                                              "pending": true,
+                                              "needs_verification": true,
+                                              "generated_by": "terminal_task_expansion",
+                                              "source_task_numbers": [
+                                                7
+                                              ],
+                                              "last_observed_at": "2026-08-28T00:00:00+08:00"
+                                            }
+                                          ],
+                                          "pending": true,
+                                          "needs_verification": true,
+                                          "generated_by": "terminal_task_expansion",
+                                          "source_task_numbers": [
+                                            7
+                                          ],
+                                          "last_observed_at": "2026-08-28T00:00:00+08:00"
+                                        }
+                                      ],
+                                      "pending": true,
+                                      "needs_verification": true,
+                                      "generated_by": "terminal_task_expansion",
+                                      "source_task_numbers": [
+                                        7
+                                      ],
+                                      "last_observed_at": "2026-08-28T00:00:00+08:00"
+                                    }
+                                  ],
+                                  "pending": true,
+                                  "needs_verification": true,
+                                  "generated_by": "terminal_task_expansion",
+                                  "source_task_numbers": [
+                                    7
+                                  ],
+                                  "last_observed_at": "2026-08-28T00:00:00+08:00"
+                                }
+                              ],
+                              "pending": true,
+                              "needs_verification": true,
+                              "generated_by": "terminal_task_expansion",
+                              "last_observed_at": "2026-08-28T00:00:00+08:00",
+                              "source_task_numbers": [
+                                7
+                              ]
+                            }
+                          ],
+                          "generated_by": "observe_only",
+                          "last_observed_at": "2026-08-19T12:45:57+08:00"
+                        },
+                        {
+                          "name": "筛选条件chips",
+                          "type": "action",
+                          "children": [
+                            {
+                              "name": "筛选条件结果态（待探索）",
+                              "type": "state",
+                              "children": [],
+                              "pending": true
+                            }
+                          ],
+                          "generated_by": "observe_only",
+                          "last_observed_at": "2026-08-19T12:45:57+08:00"
+                        },
+                        {
+                          "name": "商家列表卡",
+                          "type": "action",
+                          "children": [
+                            {
+                              "name": "店铺页",
+                              "type": "state",
+                              "children": [],
+                              "pending": true,
+                              "needs_verification": true,
+                              "generated_by": "terminal_task_expansion",
+                              "last_observed_at": "2026-08-28T00:00:00+08:00"
+                            }
+                          ],
+                          "generated_by": "observe_only",
+                          "last_observed_at": "2026-08-19T12:45:57+08:00"
+                        },
+                        {
+                          "name": "店铺套餐/商品行",
+                          "type": "action",
+                          "children": [
+                            {
+                              "name": "团购商品详情页",
+                              "type": "state",
+                              "children": [
+                                {
+                                  "name": "查看购买须知",
+                                  "type": "action",
+                                  "children": [
+                                    {
+                                      "name": "须知详情展开态",
+                                      "type": "state",
+                                      "children": [],
+                                      "pending": true,
+                                      "needs_verification": true,
+                                      "generated_by": "terminal_task_expansion",
+                                      "source_task_numbers": [
+                                        8
+                                      ],
+                                      "last_observed_at": "2026-08-28T00:00:00+08:00"
+                                    }
+                                  ],
+                                  "pending": true,
+                                  "needs_verification": true,
+                                  "generated_by": "terminal_task_expansion",
+                                  "source_task_numbers": [
+                                    8
+                                  ],
+                                  "last_observed_at": "2026-08-28T00:00:00+08:00"
+                                }
+                              ],
+                              "pending": true,
+                              "needs_verification": true,
+                              "generated_by": "terminal_task_expansion",
+                              "last_observed_at": "2026-08-28T00:00:00+08:00",
+                              "source_task_numbers": [
+                                8
+                              ]
+                            }
+                          ],
+                          "generated_by": "observe_only",
+                          "last_observed_at": "2026-08-19T12:45:57+08:00"
+                        },
+                        {
+                          "name": "进直播入口",
+                          "type": "action",
+                          "children": [
+                            {
+                              "name": "店铺直播间",
+                              "type": "state",
+                              "children": [
+                                {
+                                  "name": "团购挂载列表",
+                                  "type": "state",
+                                  "children": [
+                                    {
+                                      "name": "团购商品详情页",
+                                      "type": "state",
+                                      "children": [],
+                                      "pending": true,
+                                      "needs_verification": true,
+                                      "generated_by": "terminal_task_expansion",
+                                      "source_task_numbers": [
+                                        9
+                                      ],
+                                      "last_observed_at": "2026-08-28T00:00:00+08:00"
+                                    }
+                                  ],
+                                  "pending": true,
+                                  "needs_verification": true,
+                                  "generated_by": "terminal_task_expansion",
+                                  "source_task_numbers": [
+                                    9
+                                  ],
+                                  "last_observed_at": "2026-08-28T00:00:00+08:00"
+                                }
+                              ],
+                              "pending": true,
+                              "needs_verification": true,
+                              "generated_by": "terminal_task_expansion",
+                              "last_observed_at": "2026-08-28T00:00:00+08:00",
+                              "source_task_numbers": [
+                                9
+                              ]
+                            }
+                          ],
+                          "generated_by": "observe_only",
+                          "last_observed_at": "2026-08-19T12:45:57+08:00"
+                        }
+                      ],
+                      "last_observed_at": "2026-08-19T12:45:57+08:00",
+                      "last_screenshot": "artifacts/tuangou_utg_session/screenshots/step_0001.png",
+                      "observed_signature": "be2676f819ea18da",
+                      "observed_texts": [
+                        "返回按钮",
+                        "搜索，五角场海底捞",
+                        "直播热卖，原价¥220，现价¥99.9/10次，【七夕畅享】爆款",
+                        "¥",
+                        "9",
+                        ".81",
+                        "11",
+                        ".79",
+                        "888",
+                        "379",
+                        "139",
+                        "12",
+                        ".88",
+                        "32",
+                        ".9"
+                      ]
+                    }
+                  ],
+                  "generated_by": "observe_only",
+                  "last_observed_at": "2026-08-19T11:11:55+08:00"
+                },
+                {
+                  "name": "酒店民宿",
+                  "type": "action",
+                  "children": [
+                    {
+                      "name": "酒店民宿列表页",
+                      "type": "state",
+                      "children": [
+                        {
+                          "name": "返回",
+                          "type": "action",
+                          "children": [
+                            {
+                              "name": "团购首页",
+                              "type": "state",
+                              "children": [],
+                              "pending": false
+                            }
+                          ],
+                          "generated_by": "observe_only",
+                          "last_observed_at": "2026-08-19T13:18:43+08:00"
+                        },
+                        {
+                          "name": "城市选择",
+                          "type": "action",
+                          "children": [
+                            {
+                              "name": "城市选择页",
+                              "type": "state",
+                              "children": [
+                                {
+                                  "name": "选择当前/热门城市",
+                                  "type": "action",
+                                  "children": [
+                                    {
+                                      "name": "酒店民宿列表页",
+                                      "type": "state",
+                                      "children": [
+                                        {
+                                          "name": "入住/离店日期选择",
+                                          "type": "action",
+                                          "children": [
+                                            {
+                                              "name": "日期选择面板",
+                                              "type": "state",
+                                              "children": [
+                                                {
+                                                  "name": "选择明日入住后日离店",
+                                                  "type": "action",
+                                                  "children": [
+                                                    {
+                                                      "name": "日期已选列表页",
+                                                      "type": "state",
+                                                      "children": [
+                                                        {
+                                                          "name": "酒店查询按钮",
+                                                          "type": "action",
+                                                          "children": [
+                                                            {
+                                                              "name": "酒店搜索结果列表页",
+                                                              "type": "state",
+                                                              "children": [
+                                                                {
+                                                                  "name": "酒店列表卡",
+                                                                  "type": "action",
+                                                                  "children": [
+                                                                    {
+                                                                      "name": "酒店详情页",
+                                                                      "type": "state",
+                                                                      "children": [],
+                                                                      "pending": true,
+                                                                      "needs_verification": true,
+                                                                      "generated_by": "terminal_task_expansion",
+                                                                      "source_task_numbers": [
+                                                                        10
+                                                                      ],
+                                                                      "last_observed_at": "2026-08-28T00:00:00+08:00"
+                                                                    }
+                                                                  ],
+                                                                  "pending": true,
+                                                                  "needs_verification": true,
+                                                                  "generated_by": "terminal_task_expansion",
+                                                                  "source_task_numbers": [
+                                                                    10
+                                                                  ],
+                                                                  "last_observed_at": "2026-08-28T00:00:00+08:00"
+                                                                }
+                                                              ],
+                                                              "pending": true,
+                                                              "needs_verification": true,
+                                                              "generated_by": "terminal_task_expansion",
+                                                              "source_task_numbers": [
+                                                                10
+                                                              ],
+                                                              "last_observed_at": "2026-08-28T00:00:00+08:00"
+                                                            }
+                                                          ],
+                                                          "pending": true,
+                                                          "needs_verification": true,
+                                                          "generated_by": "terminal_task_expansion",
+                                                          "source_task_numbers": [
+                                                            10
+                                                          ],
+                                                          "last_observed_at": "2026-08-28T00:00:00+08:00"
+                                                        }
+                                                      ],
+                                                      "pending": true,
+                                                      "needs_verification": true,
+                                                      "generated_by": "terminal_task_expansion",
+                                                      "source_task_numbers": [
+                                                        10
+                                                      ],
+                                                      "last_observed_at": "2026-08-28T00:00:00+08:00"
+                                                    }
+                                                  ],
+                                                  "pending": true,
+                                                  "needs_verification": true,
+                                                  "generated_by": "terminal_task_expansion",
+                                                  "source_task_numbers": [
+                                                    10
+                                                  ],
+                                                  "last_observed_at": "2026-08-28T00:00:00+08:00"
+                                                }
+                                              ],
+                                              "pending": true,
+                                              "needs_verification": true,
+                                              "generated_by": "terminal_task_expansion",
+                                              "source_task_numbers": [
+                                                10
+                                              ],
+                                              "last_observed_at": "2026-08-28T00:00:00+08:00"
+                                            }
+                                          ],
+                                          "pending": true,
+                                          "needs_verification": true,
+                                          "generated_by": "terminal_task_expansion",
+                                          "source_task_numbers": [
+                                            10
+                                          ],
+                                          "last_observed_at": "2026-08-28T00:00:00+08:00"
+                                        }
+                                      ],
+                                      "pending": true,
+                                      "needs_verification": true,
+                                      "generated_by": "terminal_task_expansion",
+                                      "source_task_numbers": [
+                                        10
+                                      ],
+                                      "last_observed_at": "2026-08-28T00:00:00+08:00"
+                                    }
+                                  ],
+                                  "pending": true,
+                                  "needs_verification": true,
+                                  "generated_by": "terminal_task_expansion",
+                                  "source_task_numbers": [
+                                    10
+                                  ],
+                                  "last_observed_at": "2026-08-28T00:00:00+08:00"
+                                }
+                              ],
+                              "pending": true,
+                              "needs_verification": true,
+                              "generated_by": "terminal_task_expansion",
+                              "last_observed_at": "2026-08-28T00:00:00+08:00",
+                              "source_task_numbers": [
+                                10
+                              ]
+                            }
+                          ],
+                          "generated_by": "observe_only",
+                          "last_observed_at": "2026-08-19T13:18:43+08:00"
+                        },
+                        {
+                          "name": "酒店搜索框",
+                          "type": "action",
+                          "children": [
+                            {
+                              "name": "酒店搜索页",
+                              "type": "state",
+                              "children": [
+                                {
+                                  "name": "输入住宿关键词",
+                                  "type": "action",
+                                  "children": [
+                                    {
+                                      "name": "搜索提交",
+                                      "type": "state",
+                                      "children": [
+                                        {
+                                          "name": "酒店搜索结果列表页",
+                                          "type": "state",
+                                          "children": [
+                                            {
+                                              "name": "酒店列表卡",
+                                              "type": "state",
+                                              "children": [
+                                                {
+                                                  "name": "酒店详情页",
+                                                  "type": "state",
+                                                  "children": [],
+                                                  "pending": true,
+                                                  "needs_verification": true,
+                                                  "generated_by": "terminal_task_expansion",
+                                                  "source_task_numbers": [
+                                                    11
+                                                  ],
+                                                  "last_observed_at": "2026-08-28T00:00:00+08:00"
+                                                }
+                                              ],
+                                              "pending": true,
+                                              "needs_verification": true,
+                                              "generated_by": "terminal_task_expansion",
+                                              "source_task_numbers": [
+                                                11
+                                              ],
+                                              "last_observed_at": "2026-08-28T00:00:00+08:00"
+                                            }
+                                          ],
+                                          "pending": true,
+                                          "needs_verification": true,
+                                          "generated_by": "terminal_task_expansion",
+                                          "source_task_numbers": [
+                                            11
+                                          ],
+                                          "last_observed_at": "2026-08-28T00:00:00+08:00"
+                                        }
+                                      ],
+                                      "pending": true,
+                                      "needs_verification": true,
+                                      "generated_by": "terminal_task_expansion",
+                                      "source_task_numbers": [
+                                        11
+                                      ],
+                                      "last_observed_at": "2026-08-28T00:00:00+08:00"
+                                    }
+                                  ],
+                                  "pending": true,
+                                  "needs_verification": true,
+                                  "generated_by": "terminal_task_expansion",
+                                  "source_task_numbers": [
+                                    11
+                                  ],
+                                  "last_observed_at": "2026-08-28T00:00:00+08:00"
+                                }
+                              ],
+                              "pending": true,
+                              "needs_verification": true,
+                              "generated_by": "terminal_task_expansion",
+                              "last_observed_at": "2026-08-28T00:00:00+08:00",
+                              "source_task_numbers": [
+                                11
+                              ]
+                            }
+                          ],
+                          "generated_by": "observe_only",
+                          "last_observed_at": "2026-08-19T13:18:43+08:00"
+                        },
+                        {
+                          "name": "入住/离店日期选择",
+                          "type": "action",
+                          "children": [
+                            {
+                              "name": "日期选择面板",
+                              "type": "state",
+                              "children": [],
+                              "pending": true,
+                              "needs_verification": true,
+                              "generated_by": "terminal_task_expansion",
+                              "last_observed_at": "2026-08-28T00:00:00+08:00"
+                            }
+                          ],
+                          "generated_by": "observe_only",
+                          "last_observed_at": "2026-08-19T13:18:43+08:00"
+                        },
+                        {
+                          "name": "住宿晚数",
+                          "type": "action",
+                          "children": [
+                            {
+                              "name": "日期选择面板",
+                              "type": "state",
+                              "children": [],
+                              "pending": true,
+                              "needs_verification": true,
+                              "generated_by": "terminal_task_expansion",
+                              "last_observed_at": "2026-08-28T00:00:00+08:00"
+                            }
+                          ],
+                          "generated_by": "observe_only",
+                          "last_observed_at": "2026-08-19T13:18:43+08:00"
+                        },
+                        {
+                          "name": "酒店查询按钮",
+                          "type": "action",
+                          "children": [
+                            {
+                              "name": "酒店搜索结果列表页",
+                              "type": "state",
+                              "children": [],
+                              "pending": true,
+                              "needs_verification": true,
+                              "generated_by": "terminal_task_expansion",
+                              "last_observed_at": "2026-08-28T00:00:00+08:00"
+                            }
+                          ],
+                          "generated_by": "observe_only",
+                          "last_observed_at": "2026-08-19T13:18:43+08:00"
+                        },
+                        {
+                          "name": "酒店榜单入口",
+                          "type": "action",
+                          "children": [
+                            {
+                              "name": "酒店榜单页",
+                              "type": "state",
+                              "children": [
+                                {
+                                  "name": "榜单酒店卡",
+                                  "type": "action",
+                                  "children": [
+                                    {
+                                      "name": "酒店详情页",
+                                      "type": "state",
+                                      "children": [],
+                                      "pending": true,
+                                      "needs_verification": true,
+                                      "generated_by": "terminal_task_expansion",
+                                      "source_task_numbers": [
+                                        12
+                                      ],
+                                      "last_observed_at": "2026-08-28T00:00:00+08:00"
+                                    }
+                                  ],
+                                  "pending": true,
+                                  "needs_verification": true,
+                                  "generated_by": "terminal_task_expansion",
+                                  "source_task_numbers": [
+                                    12
+                                  ],
+                                  "last_observed_at": "2026-08-28T00:00:00+08:00"
+                                }
+                              ],
+                              "pending": true,
+                              "needs_verification": true,
+                              "generated_by": "terminal_task_expansion",
+                              "last_observed_at": "2026-08-28T00:00:00+08:00",
+                              "source_task_numbers": [
+                                12
+                              ]
+                            }
+                          ],
+                          "generated_by": "observe_only",
+                          "last_observed_at": "2026-08-19T13:18:43+08:00"
+                        },
+                        {
+                          "name": "酒店营销卡（特惠酒店/品牌专区）",
+                          "type": "action",
+                          "children": [
+                            {
+                              "name": "酒店营销专区页（待探索）",
+                              "type": "state",
+                              "children": [],
+                              "pending": true
+                            }
+                          ],
+                          "generated_by": "observe_only",
+                          "last_observed_at": "2026-08-19T13:18:43+08:00"
+                        },
+                        {
+                          "name": "酒店频道入口chips",
+                          "type": "action",
+                          "children": [
+                            {
+                              "name": "酒店频道入口切换态（待探索）",
+                              "type": "state",
+                              "children": [],
+                              "pending": true
+                            }
+                          ],
+                          "generated_by": "observe_only",
+                          "last_observed_at": "2026-08-19T13:18:43+08:00"
+                        },
+                        {
+                          "name": "酒店筛选条件chips",
+                          "type": "action",
+                          "children": [
+                            {
+                              "name": "筛选条件结果态（待探索）",
+                              "type": "state",
+                              "children": [],
+                              "pending": true
+                            }
+                          ],
+                          "generated_by": "observe_only",
+                          "last_observed_at": "2026-08-19T13:18:43+08:00"
+                        },
+                        {
+                          "name": "酒店列表卡",
+                          "type": "action",
+                          "children": [
+                            {
+                              "name": "酒店详情页",
+                              "type": "state",
+                              "children": [],
+                              "pending": true,
+                              "needs_verification": true,
+                              "generated_by": "terminal_task_expansion",
+                              "last_observed_at": "2026-08-28T00:00:00+08:00"
+                            }
+                          ],
+                          "generated_by": "observe_only",
+                          "last_observed_at": "2026-08-19T13:18:43+08:00"
+                        }
+                      ],
+                      "last_observed_at": "2026-08-19T13:18:43+08:00",
+                      "last_screenshot": "artifacts/tuangou_utg_session/screenshots/step_0001.png",
+                      "observed_signature": "9997cdfa644fd4a0",
+                      "observed_texts": [
+                        "53",
+                        ".9",
+                        "抢",
+                        "138",
+                        ".6",
+                        "159",
+                        "返回按钮",
+                        "榜单",
+                        "¥",
+                        "54",
+                        "699"
+                      ]
+                    }
+                  ],
+                  "generated_by": "observe_only",
+                  "last_observed_at": "2026-08-19T11:11:55+08:00"
+                },
+                {
+                  "name": "休闲娱乐",
+                  "type": "action",
+                  "children": [
+                    {
+                      "name": "休闲娱乐列表页",
+                      "type": "state",
+                      "children": [
+                        {
+                          "name": "返回",
+                          "type": "action",
+                          "children": [
+                            {
+                              "name": "上一页/团购首页",
+                              "type": "state",
+                              "children": []
+                            }
+                          ],
+                          "generated_by": "manual_review_after_adb",
+                          "last_observed_at": "2026-08-25T19:19:47+08:00"
+                        },
+                        {
+                          "name": "休闲娱乐搜索框",
+                          "type": "action",
+                          "children": [
+                            {
+                              "name": "搜索页",
+                              "type": "state",
+                              "children": []
+                            }
+                          ],
+                          "generated_by": "manual_review_after_adb",
+                          "last_observed_at": "2026-08-25T19:19:47+08:00"
+                        },
+                        {
+                          "name": "榜单入口",
+                          "type": "action",
+                          "children": [
+                            {
+                              "name": "休闲娱乐榜单页（待探索）",
+                              "type": "state",
+                              "children": [],
+                              "pending": true
+                            }
+                          ],
+                          "generated_by": "manual_review_after_adb",
+                          "last_observed_at": "2026-08-25T19:19:47+08:00"
+                        },
+                        {
+                          "name": "休闲娱乐类目入口",
+                          "type": "action",
+                          "children": [
+                            {
+                              "name": "休闲娱乐类目切换态",
+                              "type": "state",
+                              "children": [
+                                {
+                                  "name": "排序筛选",
+                                  "type": "action",
+                                  "children": [
+                                    {
+                                      "name": "排序筛选面板",
+                                      "type": "state",
+                                      "children": [
+                                        {
+                                          "name": "选择距离最近",
+                                          "type": "action",
+                                          "children": [
+                                            {
+                                              "name": "排序后商家列表",
+                                              "type": "state",
+                                              "children": [
+                                                {
+                                                  "name": "商家列表卡",
+                                                  "type": "action",
+                                                  "children": [
+                                                    {
+                                                      "name": "店铺页",
+                                                      "type": "state",
+                                                      "children": [],
+                                                      "pending": true,
+                                                      "needs_verification": true,
+                                                      "generated_by": "terminal_task_expansion",
+                                                      "source_task_numbers": [
+                                                        13
+                                                      ],
+                                                      "last_observed_at": "2026-08-28T00:00:00+08:00"
+                                                    }
+                                                  ],
+                                                  "pending": true,
+                                                  "needs_verification": true,
+                                                  "generated_by": "terminal_task_expansion",
+                                                  "source_task_numbers": [
+                                                    13
+                                                  ],
+                                                  "last_observed_at": "2026-08-28T00:00:00+08:00"
+                                                }
+                                              ],
+                                              "pending": true,
+                                              "needs_verification": true,
+                                              "generated_by": "terminal_task_expansion",
+                                              "source_task_numbers": [
+                                                13
+                                              ],
+                                              "last_observed_at": "2026-08-28T00:00:00+08:00"
+                                            }
+                                          ],
+                                          "pending": true,
+                                          "needs_verification": true,
+                                          "generated_by": "terminal_task_expansion",
+                                          "source_task_numbers": [
+                                            13
+                                          ],
+                                          "last_observed_at": "2026-08-28T00:00:00+08:00"
+                                        }
+                                      ],
+                                      "pending": true,
+                                      "needs_verification": true,
+                                      "generated_by": "terminal_task_expansion",
+                                      "source_task_numbers": [
+                                        13
+                                      ],
+                                      "last_observed_at": "2026-08-28T00:00:00+08:00"
+                                    }
+                                  ],
+                                  "pending": true,
+                                  "needs_verification": true,
+                                  "generated_by": "terminal_task_expansion",
+                                  "source_task_numbers": [
+                                    13
+                                  ],
+                                  "last_observed_at": "2026-08-28T00:00:00+08:00"
+                                }
+                              ],
+                              "pending": true,
+                              "needs_verification": true,
+                              "generated_by": "terminal_task_expansion",
+                              "last_observed_at": "2026-08-28T00:00:00+08:00",
+                              "source_task_numbers": [
+                                13
+                              ]
+                            }
+                          ],
+                          "generated_by": "manual_review_after_adb",
+                          "last_observed_at": "2026-08-25T19:19:47+08:00"
+                        },
+                        {
+                          "name": "定位/区域筛选",
+                          "type": "action",
+                          "children": [
+                            {
+                              "name": "区域筛选面板（待探索）",
+                              "type": "state",
+                              "children": [],
+                              "pending": true
+                            }
+                          ],
+                          "generated_by": "manual_review_after_adb",
+                          "last_observed_at": "2026-08-25T19:19:47+08:00"
+                        },
+                        {
+                          "name": "分类筛选",
+                          "type": "action",
+                          "children": [
+                            {
+                              "name": "分类筛选面板（待探索）",
+                              "type": "state",
+                              "children": [],
+                              "pending": true
+                            }
+                          ],
+                          "generated_by": "manual_review_after_adb",
+                          "last_observed_at": "2026-08-25T19:19:47+08:00"
+                        },
+                        {
+                          "name": "排序筛选",
+                          "type": "action",
+                          "children": [
+                            {
+                              "name": "排序筛选面板",
+                              "type": "state",
+                              "children": [],
+                              "pending": true,
+                              "needs_verification": true,
+                              "generated_by": "terminal_task_expansion",
+                              "last_observed_at": "2026-08-28T00:00:00+08:00"
+                            }
+                          ],
+                          "generated_by": "manual_review_after_adb",
+                          "last_observed_at": "2026-08-25T19:19:47+08:00"
+                        },
+                        {
+                          "name": "更多筛选",
+                          "type": "action",
+                          "children": [
+                            {
+                              "name": "更多筛选面板",
+                              "type": "state",
+                              "children": [
+                                {
+                                  "name": "选择人均0-100",
+                                  "type": "action",
+                                  "children": [
+                                    {
+                                      "name": "应用筛选",
+                                      "type": "state",
+                                      "children": [
+                                        {
+                                          "name": "筛选后商家列表",
+                                          "type": "state",
+                                          "children": [
+                                            {
+                                              "name": "店铺套餐/商品行",
+                                              "type": "state",
+                                              "children": [
+                                                {
+                                                  "name": "团购商品详情页",
+                                                  "type": "state",
+                                                  "children": [],
+                                                  "pending": true,
+                                                  "needs_verification": true,
+                                                  "generated_by": "terminal_task_expansion",
+                                                  "source_task_numbers": [
+                                                    14
+                                                  ],
+                                                  "last_observed_at": "2026-08-28T00:00:00+08:00"
+                                                }
+                                              ],
+                                              "pending": true,
+                                              "needs_verification": true,
+                                              "generated_by": "terminal_task_expansion",
+                                              "source_task_numbers": [
+                                                14
+                                              ],
+                                              "last_observed_at": "2026-08-28T00:00:00+08:00"
+                                            }
+                                          ],
+                                          "pending": true,
+                                          "needs_verification": true,
+                                          "generated_by": "terminal_task_expansion",
+                                          "source_task_numbers": [
+                                            14
+                                          ],
+                                          "last_observed_at": "2026-08-28T00:00:00+08:00"
+                                        }
+                                      ],
+                                      "pending": true,
+                                      "needs_verification": true,
+                                      "generated_by": "terminal_task_expansion",
+                                      "source_task_numbers": [
+                                        14
+                                      ],
+                                      "last_observed_at": "2026-08-28T00:00:00+08:00"
+                                    }
+                                  ],
+                                  "pending": true,
+                                  "needs_verification": true,
+                                  "generated_by": "terminal_task_expansion",
+                                  "source_task_numbers": [
+                                    14
+                                  ],
+                                  "last_observed_at": "2026-08-28T00:00:00+08:00"
+                                }
+                              ],
+                              "pending": true,
+                              "needs_verification": true,
+                              "generated_by": "terminal_task_expansion",
+                              "last_observed_at": "2026-08-28T00:00:00+08:00",
+                              "source_task_numbers": [
+                                14
+                              ]
+                            }
+                          ],
+                          "generated_by": "manual_review_after_adb",
+                          "last_observed_at": "2026-08-25T19:19:47+08:00"
+                        },
+                        {
+                          "name": "商家列表卡",
+                          "type": "action",
+                          "children": [
+                            {
+                              "name": "店铺页",
+                              "type": "state",
+                              "children": [],
+                              "pending": true,
+                              "needs_verification": true,
+                              "generated_by": "terminal_task_expansion",
+                              "last_observed_at": "2026-08-28T00:00:00+08:00"
+                            }
+                          ],
+                          "generated_by": "manual_review_after_adb",
+                          "last_observed_at": "2026-08-25T19:19:47+08:00"
+                        },
+                        {
+                          "name": "店铺套餐/商品行",
+                          "type": "action",
+                          "children": [
+                            {
+                              "name": "团购商品详情页",
+                              "type": "state",
+                              "children": [],
+                              "pending": true,
+                              "needs_verification": true,
+                              "generated_by": "terminal_task_expansion",
+                              "last_observed_at": "2026-08-28T00:00:00+08:00"
+                            }
+                          ],
+                          "generated_by": "manual_review_after_adb",
+                          "last_observed_at": "2026-08-25T19:19:47+08:00"
+                        },
+                        {
+                          "name": "定位权限说明弹窗",
+                          "type": "action",
+                          "children": [
+                            {
+                              "name": "定位权限说明弹窗（展示态）",
+                              "type": "state",
+                              "children": [
+                                {
+                                  "name": "关闭",
+                                  "type": "action",
+                                  "children": [
+                                    {
+                                      "name": "休闲娱乐列表页",
+                                      "type": "state",
+                                      "children": []
+                                    }
+                                  ],
+                                  "generated_by": "manual_review_after_adb",
+                                  "last_observed_at": "2026-08-25T19:19:47+08:00"
+                                },
+                                {
+                                  "name": "取消",
+                                  "type": "action",
+                                  "children": [
+                                    {
+                                      "name": "休闲娱乐列表页",
+                                      "type": "state",
+                                      "children": []
+                                    }
+                                  ],
+                                  "generated_by": "manual_review_after_adb",
+                                  "last_observed_at": "2026-08-25T19:19:47+08:00"
+                                },
+                                {
+                                  "name": "立即开启定位",
+                                  "type": "action",
+                                  "children": [
+                                    {
+                                      "name": "系统定位授权流程（待探索）",
+                                      "type": "state",
+                                      "children": [],
+                                      "pending": true
+                                    }
+                                  ],
+                                  "generated_by": "manual_review_after_adb",
+                                  "last_observed_at": "2026-08-25T19:19:47+08:00"
+                                }
+                              ],
+                              "last_observed_at": "2026-08-25T19:19:47+08:00",
+                              "last_screenshot": "artifacts/tuangou_utg_session/screenshots/relax_page_retry2.png",
+                              "observed_texts": [
+                                "访问地理位置信息权限说明",
+                                "用于展示周边商家或服务与你的准确距离及相关推荐，并提供所需的配送、导航服务。",
+                                "取消",
+                                "立即开启"
+                              ]
+                            }
+                          ],
+                          "generated_by": "manual_review_after_adb",
+                          "last_observed_at": "2026-08-25T19:19:47+08:00"
+                        }
+                      ],
+                      "last_observed_at": "2026-08-25T19:19:47+08:00",
+                      "last_screenshot": "artifacts/tuangou_utg_session/screenshots/relax_page_after_cancel_location2.png",
+                      "permission_prompt_screenshot": "artifacts/tuangou_utg_session/screenshots/relax_page_retry2.png",
+                      "observed_texts": [
+                        "返回按钮",
+                        "搜索，农家乐",
+                        "榜单",
+                        "¥",
+                        "212",
+                        "248",
+                        "318",
+                        "139",
+                        "179",
+                        "119",
+                        "136",
+                        "229"
+                      ],
+                      "observed_signature": "relax_page_retry2_manual"
+                    }
+                  ],
+                  "generated_by": "manual_review_after_adb",
+                  "last_observed_at": "2026-08-25T19:19:47+08:00"
+                },
+                {
+                  "name": "景点/周边游",
+                  "type": "action",
+                  "children": [
+                    {
+                      "name": "景点/周边游列表页",
+                      "type": "state",
+                      "children": [
+                        {
+                          "name": "返回",
+                          "type": "action",
+                          "children": [
+                            {
+                              "name": "团购首页",
+                              "type": "state",
+                              "children": []
+                            }
+                          ],
+                          "generated_by": "manual_review_after_adb",
+                          "last_observed_at": "2026-08-25T19:25:34+08:00"
+                        },
+                        {
+                          "name": "景点/周边游搜索框",
+                          "type": "action",
+                          "children": [
+                            {
+                              "name": "搜索页",
+                              "type": "state",
+                              "children": []
+                            }
+                          ],
+                          "generated_by": "manual_review_after_adb",
+                          "last_observed_at": "2026-08-25T19:25:34+08:00"
+                        },
+                        {
+                          "name": "榜单入口",
+                          "type": "action",
+                          "children": [
+                            {
+                              "name": "景点/周边游榜单页（待探索）",
+                              "type": "state",
+                              "children": [],
+                              "pending": true
+                            }
+                          ],
+                          "generated_by": "manual_review_after_adb",
+                          "last_observed_at": "2026-08-25T19:25:34+08:00"
+                        },
+                        {
+                          "name": "景点频道入口",
+                          "type": "action",
+                          "children": [
+                            {
+                              "name": "景点频道切换态（待探索）",
+                              "type": "state",
+                              "children": [],
+                              "pending": true
+                            }
+                          ],
+                          "generated_by": "manual_review_after_adb",
+                          "last_observed_at": "2026-08-25T19:25:34+08:00"
+                        },
+                        {
+                          "name": "直播精选卡",
+                          "type": "action",
+                          "children": [
+                            {
+                              "name": "景点/周边游直播详情页",
+                              "type": "state",
+                              "children": [
+                                {
+                                  "name": "团购挂载列表",
+                                  "type": "state",
+                                  "children": [
+                                    {
+                                      "name": "门票/线路商品详情页",
+                                      "type": "state",
+                                      "children": [],
+                                      "pending": true,
+                                      "needs_verification": true,
+                                      "generated_by": "terminal_task_expansion",
+                                      "source_task_numbers": [
+                                        15
+                                      ],
+                                      "last_observed_at": "2026-08-28T00:00:00+08:00"
+                                    }
+                                  ],
+                                  "pending": true,
+                                  "needs_verification": true,
+                                  "generated_by": "terminal_task_expansion",
+                                  "source_task_numbers": [
+                                    15
+                                  ],
+                                  "last_observed_at": "2026-08-28T00:00:00+08:00"
+                                }
+                              ],
+                              "pending": true,
+                              "needs_verification": true,
+                              "generated_by": "terminal_task_expansion",
+                              "last_observed_at": "2026-08-28T00:00:00+08:00",
+                              "source_task_numbers": [
+                                15
+                              ]
+                            }
+                          ],
+                          "generated_by": "manual_review_after_adb",
+                          "last_observed_at": "2026-08-25T19:25:34+08:00"
+                        },
+                        {
+                          "name": "直播精选查看更多",
+                          "type": "action",
+                          "children": [
+                            {
+                              "name": "景点/周边游直播精选列表页（待探索）",
+                              "type": "state",
+                              "children": [],
+                              "pending": true
+                            }
+                          ],
+                          "generated_by": "manual_review_after_adb",
+                          "last_observed_at": "2026-08-25T19:25:34+08:00"
+                        },
+                        {
+                          "name": "内容tab（全部景点/大家怎么玩/亲子遛娃）",
+                          "type": "action",
+                          "children": [
+                            {
+                              "name": "景点内容tab切换态",
+                              "type": "state",
+                              "children": [
+                                {
+                                  "name": "发现内容视频卡",
+                                  "type": "action",
+                                  "children": [
+                                    {
+                                      "name": "团购内容详情页",
+                                      "type": "state",
+                                      "children": [
+                                        {
+                                          "name": "内容作者入口",
+                                          "type": "action",
+                                          "children": [
+                                            {
+                                              "name": "作者主页/店铺关联页",
+                                              "type": "state",
+                                              "children": [],
+                                              "pending": true,
+                                              "needs_verification": true,
+                                              "generated_by": "terminal_task_expansion",
+                                              "source_task_numbers": [
+                                                16
+                                              ],
+                                              "last_observed_at": "2026-08-28T00:00:00+08:00"
+                                            }
+                                          ],
+                                          "pending": true,
+                                          "needs_verification": true,
+                                          "generated_by": "terminal_task_expansion",
+                                          "source_task_numbers": [
+                                            16
+                                          ],
+                                          "last_observed_at": "2026-08-28T00:00:00+08:00"
+                                        }
+                                      ],
+                                      "pending": true,
+                                      "needs_verification": true,
+                                      "generated_by": "terminal_task_expansion",
+                                      "source_task_numbers": [
+                                        16
+                                      ],
+                                      "last_observed_at": "2026-08-28T00:00:00+08:00"
+                                    }
+                                  ],
+                                  "pending": true,
+                                  "needs_verification": true,
+                                  "generated_by": "terminal_task_expansion",
+                                  "source_task_numbers": [
+                                    16
+                                  ],
+                                  "last_observed_at": "2026-08-28T00:00:00+08:00"
+                                }
+                              ],
+                              "pending": true,
+                              "needs_verification": true,
+                              "generated_by": "terminal_task_expansion",
+                              "last_observed_at": "2026-08-28T00:00:00+08:00",
+                              "source_task_numbers": [
+                                16
+                              ]
+                            }
+                          ],
+                          "generated_by": "manual_review_after_adb",
+                          "last_observed_at": "2026-08-25T19:25:34+08:00"
+                        },
+                        {
+                          "name": "全部分类筛选",
+                          "type": "action",
+                          "children": [
+                            {
+                              "name": "景点分类筛选面板",
+                              "type": "state",
+                              "children": [
+                                {
+                                  "name": "选择亲子/展馆类目",
+                                  "type": "action",
+                                  "children": [
+                                    {
+                                      "name": "应用筛选",
+                                      "type": "state",
+                                      "children": [
+                                        {
+                                          "name": "筛选后景点列表",
+                                          "type": "state",
+                                          "children": [
+                                            {
+                                              "name": "景点列表卡",
+                                              "type": "state",
+                                              "children": [
+                                                {
+                                                  "name": "景点详情页",
+                                                  "type": "state",
+                                                  "children": [],
+                                                  "pending": true,
+                                                  "needs_verification": true,
+                                                  "generated_by": "terminal_task_expansion",
+                                                  "source_task_numbers": [
+                                                    17
+                                                  ],
+                                                  "last_observed_at": "2026-08-28T00:00:00+08:00"
+                                                }
+                                              ],
+                                              "pending": true,
+                                              "needs_verification": true,
+                                              "generated_by": "terminal_task_expansion",
+                                              "source_task_numbers": [
+                                                17
+                                              ],
+                                              "last_observed_at": "2026-08-28T00:00:00+08:00"
+                                            }
+                                          ],
+                                          "pending": true,
+                                          "needs_verification": true,
+                                          "generated_by": "terminal_task_expansion",
+                                          "source_task_numbers": [
+                                            17
+                                          ],
+                                          "last_observed_at": "2026-08-28T00:00:00+08:00"
+                                        }
+                                      ],
+                                      "pending": true,
+                                      "needs_verification": true,
+                                      "generated_by": "terminal_task_expansion",
+                                      "source_task_numbers": [
+                                        17
+                                      ],
+                                      "last_observed_at": "2026-08-28T00:00:00+08:00"
+                                    }
+                                  ],
+                                  "pending": true,
+                                  "needs_verification": true,
+                                  "generated_by": "terminal_task_expansion",
+                                  "source_task_numbers": [
+                                    17
+                                  ],
+                                  "last_observed_at": "2026-08-28T00:00:00+08:00"
+                                }
+                              ],
+                              "pending": true,
+                              "needs_verification": true,
+                              "generated_by": "terminal_task_expansion",
+                              "last_observed_at": "2026-08-28T00:00:00+08:00",
+                              "source_task_numbers": [
+                                17
+                              ]
+                            }
+                          ],
+                          "generated_by": "manual_review_after_adb",
+                          "last_observed_at": "2026-08-25T19:25:34+08:00"
+                        },
+                        {
+                          "name": "附近/区域筛选",
+                          "type": "action",
+                          "children": [
+                            {
+                              "name": "景点区域筛选面板（待探索）",
+                              "type": "state",
+                              "children": [],
+                              "pending": true
+                            }
+                          ],
+                          "generated_by": "manual_review_after_adb",
+                          "last_observed_at": "2026-08-25T19:25:34+08:00"
+                        },
+                        {
+                          "name": "智能排序筛选",
+                          "type": "action",
+                          "children": [
+                            {
+                              "name": "景点排序筛选面板（待探索）",
+                              "type": "state",
+                              "children": [],
+                              "pending": true
+                            }
+                          ],
+                          "generated_by": "manual_review_after_adb",
+                          "last_observed_at": "2026-08-25T19:25:34+08:00"
+                        },
+                        {
+                          "name": "场景筛选chips",
+                          "type": "action",
+                          "children": [
+                            {
+                              "name": "景点场景筛选结果态（待探索）",
+                              "type": "state",
+                              "children": [],
+                              "pending": true
+                            }
+                          ],
+                          "generated_by": "manual_review_after_adb",
+                          "last_observed_at": "2026-08-25T19:25:34+08:00"
+                        },
+                        {
+                          "name": "景点列表卡",
+                          "type": "action",
+                          "children": [
+                            {
+                              "name": "景点详情页",
+                              "type": "state",
+                              "children": [],
+                              "pending": true,
+                              "needs_verification": true,
+                              "generated_by": "terminal_task_expansion",
+                              "last_observed_at": "2026-08-28T00:00:00+08:00"
+                            }
+                          ],
+                          "generated_by": "manual_review_after_adb",
+                          "last_observed_at": "2026-08-25T19:25:34+08:00"
+                        },
+                        {
+                          "name": "门票/线路商品行",
+                          "type": "action",
+                          "children": [
+                            {
+                              "name": "团购商品详情页",
+                              "type": "state",
+                              "children": [],
+                              "pending": true,
+                              "needs_verification": true,
+                              "generated_by": "terminal_task_expansion",
+                              "last_observed_at": "2026-08-28T00:00:00+08:00"
+                            }
+                          ],
+                          "generated_by": "manual_review_after_adb",
+                          "last_observed_at": "2026-08-25T19:25:34+08:00"
+                        }
+                      ],
+                      "last_observed_at": "2026-08-25T19:25:34+08:00",
+                      "last_screenshot": "artifacts/tuangou_utg_session/screenshots/scenic_start_current.png",
+                      "observed_signature": "scenic_page_manual_20260825",
+                      "observed_texts": [
+                        "景点/周边游",
+                        "搜索，东方绿...",
+                        "榜单",
+                        "景点",
+                        "主题乐园",
+                        "动植物园",
+                        "一日游",
+                        "自然风光",
+                        "直播精选",
+                        "查看更多",
+                        "全部景点",
+                        "大家怎么玩",
+                        "亲子遛娃",
+                        "全部分类",
+                        "附近",
+                        "智能排序",
+                        "滑雪场",
+                        "景点列表卡"
+                      ]
+                    }
+                  ],
+                  "generated_by": "manual_review_after_adb",
+                  "last_observed_at": "2026-08-25T19:25:34+08:00"
+                },
+                {
+                  "name": "丽人/美发",
+                  "type": "action",
+                  "children": [
+                    {
+                      "name": "丽人/美发列表页",
+                      "type": "state",
+                      "children": [
+                        {
+                          "name": "返回",
+                          "type": "action",
+                          "children": [
+                            {
+                              "name": "团购首页",
+                              "type": "state",
+                              "children": []
+                            }
+                          ],
+                          "generated_by": "manual_review_after_adb",
+                          "last_observed_at": "2026-08-25T19:35:13+08:00"
+                        },
+                        {
+                          "name": "丽人/美发搜索框",
+                          "type": "action",
+                          "children": [
+                            {
+                              "name": "搜索页",
+                              "type": "state",
+                              "children": []
+                            }
+                          ],
+                          "generated_by": "manual_review_after_adb",
+                          "last_observed_at": "2026-08-25T19:35:13+08:00"
+                        },
+                        {
+                          "name": "男士版入口",
+                          "type": "action",
+                          "children": [
+                            {
+                              "name": "男士丽人/美发列表页",
+                              "type": "state",
+                              "children": [
+                                {
+                                  "name": "丽人类目入口",
+                                  "type": "action",
+                                  "children": [
+                                    {
+                                      "name": "男士理发类目结果",
+                                      "type": "state",
+                                      "children": [
+                                        {
+                                          "name": "店铺套餐/服务行",
+                                          "type": "action",
+                                          "children": [
+                                            {
+                                              "name": "丽人团购商品详情页",
+                                              "type": "state",
+                                              "children": [],
+                                              "pending": true,
+                                              "needs_verification": true,
+                                              "generated_by": "terminal_task_expansion",
+                                              "source_task_numbers": [
+                                                18
+                                              ],
+                                              "last_observed_at": "2026-08-28T00:00:00+08:00"
+                                            }
+                                          ],
+                                          "pending": true,
+                                          "needs_verification": true,
+                                          "generated_by": "terminal_task_expansion",
+                                          "source_task_numbers": [
+                                            18
+                                          ],
+                                          "last_observed_at": "2026-08-28T00:00:00+08:00"
+                                        }
+                                      ],
+                                      "pending": true,
+                                      "needs_verification": true,
+                                      "generated_by": "terminal_task_expansion",
+                                      "source_task_numbers": [
+                                        18
+                                      ],
+                                      "last_observed_at": "2026-08-28T00:00:00+08:00"
+                                    }
+                                  ],
+                                  "pending": true,
+                                  "needs_verification": true,
+                                  "generated_by": "terminal_task_expansion",
+                                  "source_task_numbers": [
+                                    18
+                                  ],
+                                  "last_observed_at": "2026-08-28T00:00:00+08:00"
+                                }
+                              ],
+                              "pending": true,
+                              "needs_verification": true,
+                              "generated_by": "terminal_task_expansion",
+                              "last_observed_at": "2026-08-28T00:00:00+08:00",
+                              "source_task_numbers": [
+                                18
+                              ]
+                            }
+                          ],
+                          "generated_by": "manual_review_after_adb",
+                          "last_observed_at": "2026-08-25T19:35:13+08:00"
+                        },
+                        {
+                          "name": "丽人类目入口",
+                          "type": "action",
+                          "children": [
+                            {
+                              "name": "丽人类目切换态（待探索）",
+                              "type": "state",
+                              "children": [],
+                              "pending": true
+                            }
+                          ],
+                          "generated_by": "manual_review_after_adb",
+                          "last_observed_at": "2026-08-25T19:35:13+08:00"
+                        },
+                        {
+                          "name": "附近/区域筛选",
+                          "type": "action",
+                          "children": [
+                            {
+                              "name": "丽人区域筛选面板（待探索）",
+                              "type": "state",
+                              "children": [],
+                              "pending": true
+                            }
+                          ],
+                          "generated_by": "manual_review_after_adb",
+                          "last_observed_at": "2026-08-25T19:35:13+08:00"
+                        },
+                        {
+                          "name": "排序筛选",
+                          "type": "action",
+                          "children": [
+                            {
+                              "name": "丽人排序筛选面板（待探索）",
+                              "type": "state",
+                              "children": [],
+                              "pending": true
+                            }
+                          ],
+                          "generated_by": "manual_review_after_adb",
+                          "last_observed_at": "2026-08-25T19:35:13+08:00"
+                        },
+                        {
+                          "name": "分类筛选",
+                          "type": "action",
+                          "children": [
+                            {
+                              "name": "丽人分类筛选面板（待探索）",
+                              "type": "state",
+                              "children": [],
+                              "pending": true
+                            }
+                          ],
+                          "generated_by": "manual_review_after_adb",
+                          "last_observed_at": "2026-08-25T19:35:13+08:00"
+                        },
+                        {
+                          "name": "距离筛选chip选择500m",
+                          "type": "action",
+                          "children": [
+                            {
+                              "name": "丽人距离筛选结果态",
+                              "type": "state",
+                              "children": [
+                                {
+                                  "name": "商家列表卡",
+                                  "type": "action",
+                                  "children": [
+                                    {
+                                      "name": "丽人店铺页",
+                                      "type": "state",
+                                      "children": [
+                                        {
+                                          "name": "店铺套餐/服务行",
+                                          "type": "action",
+                                          "children": [
+                                            {
+                                              "name": "丽人团购商品详情页",
+                                              "type": "state",
+                                              "children": [],
+                                              "pending": true,
+                                              "needs_verification": true,
+                                              "generated_by": "terminal_task_expansion",
+                                              "source_task_numbers": [
+                                                19
+                                              ],
+                                              "last_observed_at": "2026-08-28T00:00:00+08:00"
+                                            }
+                                          ],
+                                          "pending": true,
+                                          "needs_verification": true,
+                                          "generated_by": "terminal_task_expansion",
+                                          "source_task_numbers": [
+                                            19
+                                          ],
+                                          "last_observed_at": "2026-08-28T00:00:00+08:00"
+                                        }
+                                      ],
+                                      "pending": true,
+                                      "needs_verification": true,
+                                      "generated_by": "terminal_task_expansion",
+                                      "source_task_numbers": [
+                                        19
+                                      ],
+                                      "last_observed_at": "2026-08-28T00:00:00+08:00"
+                                    }
+                                  ],
+                                  "pending": true,
+                                  "needs_verification": true,
+                                  "generated_by": "terminal_task_expansion",
+                                  "source_task_numbers": [
+                                    19
+                                  ],
+                                  "last_observed_at": "2026-08-28T00:00:00+08:00"
+                                }
+                              ],
+                              "pending": true,
+                              "needs_verification": true,
+                              "generated_by": "terminal_task_expansion",
+                              "last_observed_at": "2026-08-28T00:00:00+08:00",
+                              "source_task_numbers": [
+                                19
+                              ]
+                            }
+                          ],
+                          "generated_by": "manual_review_after_adb",
+                          "last_observed_at": "2026-08-25T19:35:13+08:00",
+                          "pending": true,
+                          "needs_verification": true
+                        },
+                        {
+                          "name": "更多筛选",
+                          "type": "action",
+                          "children": [
+                            {
+                              "name": "丽人更多筛选面板（待探索）",
+                              "type": "state",
+                              "children": [],
+                              "pending": true
+                            }
+                          ],
+                          "generated_by": "manual_review_after_adb",
+                          "last_observed_at": "2026-08-25T19:35:13+08:00"
+                        },
+                        {
+                          "name": "商家列表卡",
+                          "type": "action",
+                          "children": [
+                            {
+                              "name": "丽人店铺页",
+                              "type": "state",
+                              "children": [],
+                              "pending": true,
+                              "needs_verification": true,
+                              "generated_by": "terminal_task_expansion",
+                              "last_observed_at": "2026-08-28T00:00:00+08:00"
+                            }
+                          ],
+                          "generated_by": "manual_review_after_adb",
+                          "last_observed_at": "2026-08-25T19:35:13+08:00"
+                        },
+                        {
+                          "name": "店铺套餐/服务行",
+                          "type": "action",
+                          "children": [
+                            {
+                              "name": "丽人团购商品详情页",
+                              "type": "state",
+                              "children": [],
+                              "pending": true,
+                              "needs_verification": true,
+                              "generated_by": "terminal_task_expansion",
+                              "last_observed_at": "2026-08-28T00:00:00+08:00"
+                            }
+                          ],
+                          "generated_by": "manual_review_after_adb",
+                          "last_observed_at": "2026-08-25T19:35:13+08:00"
+                        }
+                      ],
+                      "last_observed_at": "2026-08-25T19:35:13+08:00",
+                      "last_screenshot": "artifacts/tuangou_utg_session/screenshots/beauty_page.png",
+                      "observed_signature": "beauty_page_manual_20260825",
+                      "observed_texts": [
+                        "丽人/美发",
+                        "搜索，西尔维亚美容团购",
+                        "逛男士版",
+                        "美发",
+                        "美甲美睫",
+                        "皮肤管理",
+                        "SPA美体",
+                        "养发",
+                        "瘦身塑形",
+                        "纹眉纹绣",
+                        "医疗美容",
+                        "脱毛",
+                        "舞蹈瑜伽",
+                        "附近",
+                        "排序",
+                        "分类",
+                        "附近1km",
+                        "筛选",
+                        "丽人/美发商家列表"
+                      ]
+                    }
+                  ],
+                  "generated_by": "manual_review_after_adb",
+                  "last_observed_at": "2026-08-25T19:35:13+08:00"
+                },
+                {
+                  "name": "饮品",
+                  "type": "action",
+                  "children": [
+                    {
+                      "name": "饮品展示态（待探索）",
+                      "type": "state",
+                      "children": [],
+                      "pending": true
+                    }
+                  ],
+                  "generated_by": "observe_only",
+                  "last_observed_at": "2026-08-19T11:11:55+08:00"
+                },
+                {
+                  "name": "更多优惠店铺（附近团购浮窗）",
+                  "type": "action",
+                  "children": [
+                    {
+                      "name": "店铺页",
+                      "type": "state",
+                      "children": [],
+                      "pending": true,
+                      "needs_verification": true,
+                      "generated_by": "terminal_task_expansion",
+                      "last_observed_at": "2026-08-28T00:00:00+08:00"
+                    }
+                  ],
+                  "generated_by": "observe_only",
+                  "last_observed_at": "2026-08-19T11:11:55+08:00"
+                },
+                {
+                  "name": "推荐tab",
+                  "type": "action",
+                  "children": [
+                    {
+                      "name": "推荐tab展示态（待探索）",
+                      "type": "state",
+                      "children": [],
+                      "pending": true
+                    }
+                  ],
+                  "generated_by": "observe_only",
+                  "last_observed_at": "2026-08-19T11:11:55+08:00"
+                },
+                {
+                  "name": "附近tab",
+                  "type": "action",
+                  "children": [
+                    {
+                      "name": "附近tab展示态（待探索）",
+                      "type": "state",
+                      "children": [],
+                      "pending": true
+                    }
+                  ],
+                  "generated_by": "observe_only",
+                  "last_observed_at": "2026-08-19T11:11:55+08:00"
+                },
+                {
+                  "name": "发现tab",
+                  "type": "action",
+                  "children": [
+                    {
+                      "name": "发现tab展示页",
+                      "type": "state",
+                      "children": [
+                        {
+                          "name": "搜索框",
+                          "type": "action",
+                          "children": [
+                            {
+                              "name": "搜索页",
+                              "type": "state",
+                              "children": []
+                            }
+                          ],
+                          "generated_by": "manual_review_after_adb",
+                          "last_observed_at": "2026-08-25T20:11:27+08:00"
+                        },
+                        {
+                          "name": "搜索提交",
+                          "type": "action",
+                          "children": [
+                            {
+                              "name": "搜索结果页（待探索）",
+                              "type": "state",
+                              "children": [],
+                              "pending": true
+                            }
+                          ],
+                          "generated_by": "manual_review_after_adb",
+                          "last_observed_at": "2026-08-25T20:11:27+08:00"
+                        },
+                        {
+                          "name": "订单入口",
+                          "type": "action",
+                          "children": [
+                            {
+                              "name": "订单页",
+                              "type": "state",
+                              "children": []
+                            }
+                          ],
+                          "generated_by": "manual_review_after_adb",
+                          "last_observed_at": "2026-08-25T20:11:27+08:00"
+                        },
+                        {
+                          "name": "扫码入口",
+                          "type": "action",
+                          "children": [
+                            {
+                              "name": "扫码展示态（待探索）",
+                              "type": "state",
+                              "children": [],
+                              "pending": true
+                            }
+                          ],
+                          "generated_by": "manual_review_after_adb",
+                          "last_observed_at": "2026-08-25T20:11:27+08:00"
+                        },
+                        {
+                          "name": "为你推荐tab",
+                          "type": "action",
+                          "children": [
+                            {
+                              "name": "推荐tab展示态（待探索）",
+                              "type": "state",
+                              "children": [],
+                              "pending": true
+                            }
+                          ],
+                          "generated_by": "manual_review_after_adb",
+                          "last_observed_at": "2026-08-25T20:11:27+08:00"
+                        },
+                        {
+                          "name": "附近团购tab",
+                          "type": "action",
+                          "children": [
+                            {
+                              "name": "附近tab展示态（待探索）",
+                              "type": "state",
+                              "children": [],
+                              "pending": true
+                            }
+                          ],
+                          "generated_by": "manual_review_after_adb",
+                          "last_observed_at": "2026-08-25T20:11:27+08:00"
+                        },
+                        {
+                          "name": "发现内容视频卡",
+                          "type": "action",
+                          "children": [
+                            {
+                              "name": "团购内容详情页",
+                              "type": "state",
+                              "children": [],
+                              "pending": true,
+                              "needs_verification": true,
+                              "generated_by": "terminal_task_expansion",
+                              "last_observed_at": "2026-08-28T00:00:00+08:00",
+                              "source_task_numbers": [
+                                20
+                              ]
+                            }
+                          ],
+                          "generated_by": "manual_review_after_adb",
+                          "last_observed_at": "2026-08-25T20:11:27+08:00"
+                        },
+                        {
+                          "name": "内容作者入口",
+                          "type": "action",
+                          "children": [
+                            {
+                              "name": "作者主页/店铺关联页",
+                              "type": "state",
+                              "children": [],
+                              "pending": true,
+                              "needs_verification": true,
+                              "generated_by": "terminal_task_expansion",
+                              "last_observed_at": "2026-08-28T00:00:00+08:00"
+                            }
+                          ],
+                          "generated_by": "manual_review_after_adb",
+                          "last_observed_at": "2026-08-25T20:11:27+08:00"
+                        },
+                        {
+                          "name": "底部优惠券条（优惠浮窗）",
+                          "type": "action",
+                          "children": [
+                            {
+                              "name": "优惠券/权益面板（待探索）",
+                              "type": "state",
+                              "children": [],
+                              "pending": true
+                            }
+                          ],
+                          "generated_by": "manual_review_after_adb",
+                          "last_observed_at": "2026-08-25T20:11:27+08:00"
+                        },
+                        {
+                          "name": "关闭底部优惠券条",
+                          "type": "action",
+                          "children": [
+                            {
+                              "name": "发现tab展示页",
+                              "type": "state",
+                              "children": [],
+                              "pending": true,
+                              "needs_verification": true,
+                              "generated_by": "terminal_task_expansion",
+                              "last_observed_at": "2026-08-28T00:00:00+08:00"
+                            }
+                          ],
+                          "generated_by": "manual_review_after_adb",
+                          "last_observed_at": "2026-08-25T20:11:27+08:00"
+                        }
+                      ],
+                      "last_observed_at": "2026-08-25T20:11:27+08:00",
+                      "last_screenshot": "artifacts/tuangou_utg_session/screenshots/discover_tab_current.png",
+                      "observed_signature": "discover_tab_manual_20260825",
+                      "observed_texts": [
+                        "团购",
+                        "上海",
+                        "奥乐齐",
+                        "搜索",
+                        "订单",
+                        "扫码",
+                        "为你推荐",
+                        "附近团购",
+                        "发现好去处",
+                        "发现内容双列流",
+                        "视频内容卡",
+                        "作者信息",
+                        "距离标签",
+                        "喜欢数",
+                        "0.01元得15元无门槛券，一单回本"
+                      ],
+                      "pending": true,
+                      "needs_verification": true,
+                      "generated_by": "terminal_task_expansion"
+                    }
+                  ],
+                  "generated_by": "manual_review_after_adb",
+                  "last_observed_at": "2026-08-25T20:11:27+08:00"
+                },
+                {
+                  "name": "特殊活动（浪漫七夕）tab",
+                  "type": "action",
+                  "children": [
+                    {
+                      "name": "活动tab展示态（待探索）",
+                      "type": "state",
+                      "children": [],
+                      "pending": true
+                    }
+                  ],
+                  "generated_by": "observe_only",
+                  "last_observed_at": "2026-08-19T11:11:55+08:00"
+                },
+                {
+                  "name": "直播团购卡",
+                  "type": "action",
+                  "children": [
+                    {
+                      "name": "详情页（待探索）",
+                      "type": "state",
+                      "children": [],
+                      "pending": true
+                    }
+                  ],
+                  "generated_by": "observe_only",
+                  "last_observed_at": "2026-08-19T11:11:55+08:00"
+                },
+                {
+                  "name": "商品团购卡",
+                  "type": "action",
+                  "children": [
+                    {
+                      "name": "详情页（待探索）",
+                      "type": "state",
+                      "children": [],
+                      "pending": true
+                    }
+                  ],
+                  "generated_by": "observe_only",
+                  "last_observed_at": "2026-08-19T11:11:55+08:00"
+                },
+                {
+                  "name": "底部优惠券条（优惠浮窗）",
+                  "type": "action",
+                  "children": [
+                    {
+                      "name": "优惠券/权益面板（待探索）",
+                      "type": "state",
+                      "children": [],
+                      "pending": true
+                    }
+                  ],
+                  "generated_by": "observe_only",
+                  "last_observed_at": "2026-08-19T11:11:55+08:00"
+                }
+              ],
+              "state_id": "S001",
+              "visits": 2,
+              "last_observed_at": "2026-08-19T11:11:55+08:00",
+              "last_screenshot": "artifacts/tuangou_utg_session/screenshots/step_0001.png",
+              "observed_signature": "5fc2115ef56bf739",
+              "observed_texts": []
+            }
+          ]
+        },
+        {
+          "name": "红线规则",
+          "type": "state",
+          "children": [
+            {
+              "name": "支付/提交订单/授权/充值等到展示态即停手",
+              "type": "action",
+              "children": [
+                {
+                  "name": "红线-不点击",
+                  "type": "state",
+                  "children": []
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

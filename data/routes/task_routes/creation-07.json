@@ -1,0 +1,226 @@
+{
+  "run_id": "creation-07",
+  "scenario": "creation",
+  "task_number": 7,
+  "instruction": "我想进入拍摄页的美颜设置，选择{磨皮}并将强度调到约{30%}，完成拍摄后进入编辑页",
+  "raw_witness_count": 2,
+  "goal_route_count": 2,
+  "instruction_route_count": 2,
+  "goal_nonredundant_route_count": 2,
+  "instruction_nonredundant_route_count": 2,
+  "goal_routes": [
+    {
+      "route_signature": [
+        [
+          "page",
+          "creation:0"
+        ],
+        [
+          "action",
+          "加号"
+        ],
+        [
+          "page",
+          "creation:0.0.0"
+        ],
+        [
+          "action",
+          "美颜"
+        ],
+        [
+          "page",
+          "creation:0.0.0.14.0"
+        ],
+        [
+          "action",
+          "美颜分类横滑项"
+        ],
+        [
+          "page",
+          "creation:0.0.0.14.0.2.0"
+        ],
+        [
+          "action",
+          "美颜强度调节"
+        ],
+        [
+          "page",
+          "creation:0.0.0.14.0.2.0.0.0"
+        ],
+        [
+          "page",
+          "creation:0.0.0.14.0.2.0.0.0.0"
+        ],
+        [
+          "page",
+          "creation:0.0.0.14.0.2.0.0.0.0.0"
+        ],
+        [
+          "action",
+          "拍摄按钮"
+        ],
+        [
+          "page",
+          "creation:0.0.0.14.0.2.0.0.0.0.0.0.0"
+        ],
+        [
+          "page",
+          "creation:0.0.0.14.0.2.0.0.0.0.0.0.0.0"
+        ]
+      ],
+      "witnesses": [
+        {
+          "node_ids": [
+            "creation:0",
+            "creation:0.0",
+            "creation:0.0.0",
+            "creation:0.0.0.14",
+            "creation:0.0.0.14.0",
+            "creation:0.0.0.14.0.2",
+            "creation:0.0.0.14.0.2.0",
+            "creation:0.0.0.14.0.2.0.0",
+            "creation:0.0.0.14.0.2.0.0.0",
+            "creation:0.0.0.14.0.2.0.0.0.0",
+            "creation:0.0.0.14.0.2.0.0.0.0.0",
+            "creation:0.0.0.14.0.2.0.0.0.0.0.0",
+            "creation:0.0.0.14.0.2.0.0.0.0.0.0.0",
+            "creation:0.0.0.14.0.2.0.0.0.0.0.0.0.0"
+          ],
+          "labels": [
+            "推荐feed",
+            "加号",
+            "拍摄",
+            "美颜",
+            "美颜设置面板",
+            "美颜分类横滑项",
+            "美颜分类横滑项状态",
+            "美颜强度调节",
+            "美颜强度调节状态",
+            "退出美颜面板",
+            "拍摄",
+            "拍摄按钮",
+            "拍摄完成态",
+            "编辑页"
+          ],
+          "meets_explicit_entry": true
+        }
+      ],
+      "nonredundant": true
+    },
+    {
+      "route_signature": [
+        [
+          "page",
+          "creation:0"
+        ],
+        [
+          "action",
+          "加号"
+        ],
+        [
+          "page",
+          "creation:0.0.0"
+        ],
+        [
+          "action",
+          "更多工具"
+        ],
+        [
+          "page",
+          "creation:0.0.0.15.0"
+        ],
+        [
+          "action",
+          "美颜"
+        ],
+        [
+          "page",
+          "creation:0.0.0.14.0"
+        ],
+        [
+          "action",
+          "美颜分类横滑项"
+        ],
+        [
+          "page",
+          "creation:0.0.0.14.0.2.0"
+        ],
+        [
+          "action",
+          "美颜强度调节"
+        ],
+        [
+          "page",
+          "creation:0.0.0.14.0.2.0.0.0"
+        ],
+        [
+          "page",
+          "creation:0.0.0.14.0.2.0.0.0.0"
+        ],
+        [
+          "page",
+          "creation:0.0.0.14.0.2.0.0.0.0.0"
+        ],
+        [
+          "action",
+          "拍摄按钮"
+        ],
+        [
+          "page",
+          "creation:0.0.0.14.0.2.0.0.0.0.0.0.0"
+        ],
+        [
+          "page",
+          "creation:0.0.0.14.0.2.0.0.0.0.0.0.0.0"
+        ]
+      ],
+      "witnesses": [
+        {
+          "node_ids": [
+            "creation:0",
+            "creation:0.0",
+            "creation:0.0.0",
+            "creation:0.0.0.15",
+            "creation:0.0.0.15.0",
+            "creation:0.0.0.15.0.1",
+            "creation:0.0.0.14.0",
+            "creation:0.0.0.14.0.2",
+            "creation:0.0.0.14.0.2.0",
+            "creation:0.0.0.14.0.2.0.0",
+            "creation:0.0.0.14.0.2.0.0.0",
+            "creation:0.0.0.14.0.2.0.0.0.0",
+            "creation:0.0.0.14.0.2.0.0.0.0.0",
+            "creation:0.0.0.14.0.2.0.0.0.0.0.0",
+            "creation:0.0.0.14.0.2.0.0.0.0.0.0.0",
+            "creation:0.0.0.14.0.2.0.0.0.0.0.0.0.0"
+          ],
+          "labels": [
+            "推荐feed",
+            "加号",
+            "拍摄",
+            "更多工具",
+            "右侧更多工具展开态",
+            "美颜",
+            "美颜设置面板",
+            "美颜分类横滑项",
+            "美颜分类横滑项状态",
+            "美颜强度调节",
+            "美颜强度调节状态",
+            "退出美颜面板",
+            "拍摄",
+            "拍摄按钮",
+            "拍摄完成态",
+            "编辑页"
+          ],
+          "meets_explicit_entry": true
+        }
+      ],
+      "nonredundant": true
+    }
+  ],
+  "execution_constraints": [
+    "美颜分类横滑项",
+    "美颜强度调节"
+  ],
+  "action_token_budget": 13
+}

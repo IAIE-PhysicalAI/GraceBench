@@ -1,0 +1,79 @@
+{
+  "run_id": "profile-07",
+  "scenario": "profile",
+  "task_number": 7,
+  "instruction": "我想从个人主页进入收藏，切换到{音乐}列表",
+  "raw_witness_count": 1,
+  "goal_route_count": 1,
+  "instruction_route_count": 1,
+  "goal_nonredundant_route_count": 1,
+  "instruction_nonredundant_route_count": 1,
+  "goal_routes": [
+    {
+      "route_signature": [
+        [
+          "page",
+          "creation:0"
+        ],
+        [
+          "action",
+          "底部我tab"
+        ],
+        [
+          "page",
+          "profile:0.0.0"
+        ],
+        [
+          "action",
+          "收藏tab"
+        ],
+        [
+          "page",
+          "profile:0.0.0.22.0"
+        ],
+        [
+          "action",
+          "收藏分类tab"
+        ],
+        [
+          "action",
+          "选择音乐"
+        ],
+        [
+          "page",
+          "profile:0.0.0.22.0.1.1.0"
+        ]
+      ],
+      "witnesses": [
+        {
+          "node_ids": [
+            "creation:0",
+            "@douyin:entry:profile",
+            "profile:0.0.0",
+            "profile:0.0.0.22",
+            "profile:0.0.0.22.0",
+            "profile:0.0.0.22.0.1",
+            "profile:0.0.0.22.0.1.1",
+            "profile:0.0.0.22.0.1.1.0"
+          ],
+          "labels": [
+            "推荐feed",
+            "底部我tab",
+            "个人主页",
+            "收藏tab",
+            "收藏列表态",
+            "收藏分类tab",
+            "选择音乐",
+            "收藏音乐列表态"
+          ],
+          "meets_explicit_entry": true
+        }
+      ],
+      "nonredundant": true
+    }
+  ],
+  "execution_constraints": [
+    "选择音乐"
+  ],
+  "action_token_budget": 14
+}

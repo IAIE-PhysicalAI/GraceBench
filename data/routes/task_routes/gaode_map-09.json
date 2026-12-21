@@ -1,0 +1,113 @@
+{
+  "run_id": "gaode_map-09",
+  "scenario": "gaode_map",
+  "task_number": 9,
+  "instruction": "我想在顶部搜索框搜索{上海迪士尼度假区}，打开{名称完全匹配的上海迪士尼度假区联想结果}并切换到车型分类{经济型}",
+  "raw_witness_count": 1,
+  "goal_route_count": 1,
+  "instruction_route_count": 1,
+  "goal_nonredundant_route_count": 1,
+  "instruction_nonredundant_route_count": 1,
+  "goal_routes": [
+    {
+      "route_signature": [
+        [
+          "page",
+          "gaode_map:0.1"
+        ],
+        [
+          "action",
+          "搜索框"
+        ],
+        [
+          "page",
+          "gaode_map:0.1.0.0"
+        ],
+        [
+          "action",
+          "输入地点关键词"
+        ],
+        [
+          "page",
+          "gaode_map:0.1.0.0.0.0"
+        ],
+        [
+          "action",
+          "联想结果条目"
+        ],
+        [
+          "page",
+          "gaode_map:0.1.0.0.0.0.1.0"
+        ],
+        [
+          "action",
+          "打车"
+        ],
+        [
+          "page",
+          "gaode_map:0.1.0.0.0.0.1.0.0.0"
+        ],
+        [
+          "action",
+          "确认上车点"
+        ],
+        [
+          "page",
+          "gaode_map:0.1.0.0.0.0.1.0.0.0.0.0"
+        ],
+        [
+          "action",
+          "车型分类tab"
+        ],
+        [
+          "page",
+          "gaode_map:0.1.0.0.0.0.1.0.0.0.0.0.1.0"
+        ]
+      ],
+      "witnesses": [
+        {
+          "node_ids": [
+            "gaode_map:0",
+            "gaode_map:0.1",
+            "gaode_map:0.1.0",
+            "gaode_map:0.1.0.0",
+            "gaode_map:0.1.0.0.0",
+            "gaode_map:0.1.0.0.0.0",
+            "gaode_map:0.1.0.0.0.0.1",
+            "gaode_map:0.1.0.0.0.0.1.0",
+            "gaode_map:0.1.0.0.0.0.1.0.0",
+            "gaode_map:0.1.0.0.0.0.1.0.0.0",
+            "gaode_map:0.1.0.0.0.0.1.0.0.0.0",
+            "gaode_map:0.1.0.0.0.0.1.0.0.0.0.0",
+            "gaode_map:0.1.0.0.0.0.1.0.0.0.0.0.1",
+            "gaode_map:0.1.0.0.0.0.1.0.0.0.0.0.1.0"
+          ],
+          "labels": [
+            "高德地图核心交互链路图",
+            "地图首页",
+            "搜索框",
+            "搜索输入页",
+            "输入地点关键词",
+            "搜索输入态",
+            "联想结果条目",
+            "地点详情页",
+            "打车",
+            "打车上车点确认页",
+            "确认上车点",
+            "打车路线预估页",
+            "车型分类tab",
+            "车型分类切换态"
+          ],
+          "meets_explicit_entry": true
+        }
+      ],
+      "nonredundant": true
+    }
+  ],
+  "execution_constraints": [
+    "输入地点关键词",
+    "联想结果条目",
+    "车型分类tab"
+  ],
+  "action_token_budget": 14
+}

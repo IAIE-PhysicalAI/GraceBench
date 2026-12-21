@@ -1,0 +1,53 @@
+{
+  "run_id": "qishui_music-14",
+  "scenario": "qishui_music",
+  "task_number": 14,
+  "instruction": "我想打开侧边菜单并滚动到场景模式入口",
+  "raw_witness_count": 1,
+  "goal_route_count": 1,
+  "instruction_route_count": 1,
+  "goal_nonredundant_route_count": 1,
+  "instruction_nonredundant_route_count": 1,
+  "goal_routes": [
+    {
+      "route_signature": [
+        [
+          "page",
+          "qishui_music:0.1"
+        ],
+        [
+          "action",
+          "顶部菜单"
+        ],
+        [
+          "page",
+          "qishui_music:0.1.0.0"
+        ]
+      ],
+      "witnesses": [
+        {
+          "node_ids": [
+            "qishui_music:0",
+            "qishui_music:0.1",
+            "qishui_music:0.1.0",
+            "qishui_music:0.1.0.0",
+            "qishui_music:0.1.0.0.6",
+            "qishui_music:0.1.0.0.6.0"
+          ],
+          "labels": [
+            "汽水音乐核心交互链路图",
+            "发现播放首页",
+            "顶部菜单",
+            "侧边菜单",
+            "上滑侧边菜单",
+            "侧边菜单下滑后状态"
+          ],
+          "meets_explicit_entry": true
+        }
+      ],
+      "nonredundant": true
+    }
+  ],
+  "execution_constraints": [],
+  "action_token_budget": 14
+}

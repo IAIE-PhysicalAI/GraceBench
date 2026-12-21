@@ -1,0 +1,98 @@
+{
+  "run_id": "douyin_mall_app-03",
+  "scenario": "douyin_mall_app",
+  "task_number": 3,
+  "instruction": "我想搜索{纸巾}并打开筛选面板查看{发货地}选项",
+  "raw_witness_count": 1,
+  "goal_route_count": 1,
+  "instruction_route_count": 1,
+  "goal_nonredundant_route_count": 1,
+  "instruction_nonredundant_route_count": 1,
+  "goal_routes": [
+    {
+      "route_signature": [
+        [
+          "action",
+          "启动App"
+        ],
+        [
+          "page",
+          "douyin_mall_app:0.1.0"
+        ],
+        [
+          "action",
+          "搜索框"
+        ],
+        [
+          "page",
+          "douyin_mall_app:0.1.0.0.0"
+        ],
+        [
+          "action",
+          "搜索提交"
+        ],
+        [
+          "page",
+          "douyin_mall_app:0.1.0.0.0.1.0"
+        ],
+        [
+          "action",
+          "筛选入口"
+        ],
+        [
+          "page",
+          "douyin_mall_app:0.1.0.0.0.1.0.12.0.4.0"
+        ],
+        [
+          "action",
+          "发货地展开"
+        ],
+        [
+          "page",
+          "douyin_mall_app:0.1.0.0.0.1.0.12.0.4.0.4.0"
+        ]
+      ],
+      "witnesses": [
+        {
+          "node_ids": [
+            "douyin_mall_app:0",
+            "douyin_mall_app:0.1",
+            "douyin_mall_app:0.1.0",
+            "douyin_mall_app:0.1.0.0",
+            "douyin_mall_app:0.1.0.0.0",
+            "douyin_mall_app:0.1.0.0.0.1",
+            "douyin_mall_app:0.1.0.0.0.1.0",
+            "douyin_mall_app:0.1.0.0.0.1.0.12",
+            "douyin_mall_app:0.1.0.0.0.1.0.12.0",
+            "douyin_mall_app:0.1.0.0.0.1.0.12.0.4",
+            "douyin_mall_app:0.1.0.0.0.1.0.12.0.4.0",
+            "douyin_mall_app:0.1.0.0.0.1.0.12.0.4.0.4",
+            "douyin_mall_app:0.1.0.0.0.1.0.12.0.4.0.4.0"
+          ],
+          "labels": [
+            "抖音商城App核心交互链路图",
+            "启动App",
+            "商城首页",
+            "搜索框",
+            "搜索输入态",
+            "搜索提交",
+            "商城搜索结果页",
+            "上滑商品结果列表",
+            "商品结果列表下滑后状态",
+            "筛选入口",
+            "筛选面板",
+            "发货地展开",
+            "发货地筛选列表"
+          ],
+          "meets_explicit_entry": true
+        }
+      ],
+      "nonredundant": true
+    }
+  ],
+  "execution_constraints": [
+    "搜索提交",
+    "发货地展开"
+  ],
+  "action_token_budget": 15
+}

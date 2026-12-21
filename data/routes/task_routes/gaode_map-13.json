@@ -1,0 +1,93 @@
+{
+  "run_id": "gaode_map-13",
+  "scenario": "gaode_map",
+  "task_number": 13,
+  "instruction": "我想从地图首页进入公交地铁的实时公交，打开{实时公交列表第1条可见线路}，切换方向后上滑{2次}查看更多站点",
+  "raw_witness_count": 1,
+  "goal_route_count": 1,
+  "instruction_route_count": 1,
+  "goal_nonredundant_route_count": 1,
+  "instruction_nonredundant_route_count": 1,
+  "goal_routes": [
+    {
+      "route_signature": [
+        [
+          "page",
+          "gaode_map:0.1"
+        ],
+        [
+          "action",
+          "公交地铁"
+        ],
+        [
+          "page",
+          "gaode_map:0.1.3.0"
+        ],
+        [
+          "action",
+          "实时公交"
+        ],
+        [
+          "page",
+          "gaode_map:0.1.3.0.2.0"
+        ],
+        [
+          "action",
+          "推荐线路卡"
+        ],
+        [
+          "page",
+          "gaode_map:0.1.3.0.2.0.1.0"
+        ],
+        [
+          "action",
+          "换向"
+        ],
+        [
+          "page",
+          "gaode_map:0.1.3.0.2.0.1.0.0.0"
+        ]
+      ],
+      "witnesses": [
+        {
+          "node_ids": [
+            "gaode_map:0",
+            "gaode_map:0.1",
+            "gaode_map:0.1.3",
+            "gaode_map:0.1.3.0",
+            "gaode_map:0.1.3.0.2",
+            "gaode_map:0.1.3.0.2.0",
+            "gaode_map:0.1.3.0.2.0.1",
+            "gaode_map:0.1.3.0.2.0.1.0",
+            "gaode_map:0.1.3.0.2.0.1.0.0",
+            "gaode_map:0.1.3.0.2.0.1.0.0.0",
+            "gaode_map:0.1.3.0.2.0.1.0.0.0.2",
+            "gaode_map:0.1.3.0.2.0.1.0.0.0.2.0"
+          ],
+          "labels": [
+            "高德地图核心交互链路图",
+            "地图首页",
+            "公交地铁",
+            "公交地铁路线入口态",
+            "实时公交",
+            "实时公交页",
+            "推荐线路卡",
+            "实时公交线路详情页",
+            "换向",
+            "反向线路详情页",
+            "上滑站点列表",
+            "反向线路站点列表下滑后状态"
+          ],
+          "meets_explicit_entry": true
+        }
+      ],
+      "nonredundant": true
+    }
+  ],
+  "execution_constraints": [
+    "实时公交",
+    "推荐线路卡",
+    "换向"
+  ],
+  "action_token_budget": 14
+}

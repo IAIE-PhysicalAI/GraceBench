@@ -1,0 +1,57 @@
+{
+  "run_id": "toutiao-08",
+  "scenario": "toutiao",
+  "task_number": 8,
+  "instruction": "我想从热榜频道打开{热榜第1条可打开内容}查看详情",
+  "raw_witness_count": 1,
+  "goal_route_count": 1,
+  "instruction_route_count": 1,
+  "goal_nonredundant_route_count": 1,
+  "instruction_nonredundant_route_count": 1,
+  "goal_routes": [
+    {
+      "route_signature": [
+        [
+          "action",
+          "热榜频道"
+        ],
+        [
+          "page",
+          "toutiao:0.5.0"
+        ],
+        [
+          "action",
+          "热榜条目"
+        ],
+        [
+          "page",
+          "toutiao:0.5.0.0.0"
+        ]
+      ],
+      "witnesses": [
+        {
+          "node_ids": [
+            "toutiao:0",
+            "toutiao:0.5",
+            "toutiao:0.5.0",
+            "toutiao:0.5.0.0",
+            "toutiao:0.5.0.0.0"
+          ],
+          "labels": [
+            "首页推荐流",
+            "热榜频道",
+            "热榜频道页",
+            "热榜条目",
+            "热榜内容详情页"
+          ],
+          "meets_explicit_entry": true
+        }
+      ],
+      "nonredundant": true
+    }
+  ],
+  "execution_constraints": [
+    "热榜条目"
+  ],
+  "action_token_budget": 14
+}

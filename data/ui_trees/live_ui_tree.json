@@ -1,0 +1,922 @@
+{
+  "name": "ROOT",
+  "type": "root",
+  "children": [
+    {
+      "name": "直播场景状态转换图",
+      "type": "main",
+      "children": [
+        {
+          "name": "冷启动",
+          "type": "action",
+          "children": [
+            {
+              "name": "推荐feed",
+              "type": "state",
+              "children": [
+                {
+                  "name": "搜索",
+                  "type": "action",
+                  "children": [
+                    {
+                      "name": "搜索页",
+                      "type": "state",
+                      "children": [
+                        {
+                          "name": "输入搜索内容",
+                          "type": "action",
+                          "children": [
+                            {
+                              "name": "搜索结果页",
+                              "type": "state",
+                              "children": [
+                                {
+                                  "name": "店铺tab",
+                                  "type": "action",
+                                  "children": [
+                                    {
+                                      "name": "店铺搜索结果页",
+                                      "type": "state",
+                                      "children": [
+                                        {
+                                          "name": "进入店铺",
+                                          "type": "action",
+                                          "children": [
+                                            {
+                                              "name": "店铺页",
+                                              "type": "state",
+                                              "children": [
+                                                {
+                                                  "name": "二层楼预览流进入直播间",
+                                                  "type": "action",
+                                                  "children": [
+                                                    {
+                                                      "name": "店铺直播间内流",
+                                                      "type": "state",
+                                                      "children": [
+                                                        {
+                                                          "name": "上滑进入推荐直播间",
+                                                          "type": "action",
+                                                          "children": [
+                                                            {
+                                                              "name": "小黄车展示态",
+                                                              "type": "state",
+                                                              "children": [
+                                                                {
+                                                                  "name": "右上X关闭",
+                                                                  "type": "action",
+                                                                  "children": [
+                                                                    {
+                                                                      "name": "店铺页返回态",
+                                                                      "type": "state",
+                                                                      "children": []
+                                                                    }
+                                                                  ]
+                                                                }
+                                                              ]
+                                                            }
+                                                          ]
+                                                        }
+                                                      ]
+                                                    }
+                                                  ]
+                                                }
+                                              ]
+                                            }
+                                          ]
+                                        }
+                                      ]
+                                    }
+                                  ]
+                                }
+                              ]
+                            }
+                          ]
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "name": "商城tab",
+                  "type": "action",
+                  "children": [
+                    {
+                      "name": "商城页",
+                      "type": "state",
+                      "children": [
+                        {
+                          "name": "商城搜索栏",
+                          "type": "action",
+                          "children": [
+                            {
+                              "name": "商城搜索页",
+                              "type": "state",
+                              "children": [
+                                {
+                                  "name": "输入搜索内容",
+                                  "type": "action",
+                                  "children": [
+                                    {
+                                      "name": "商城搜索结果页",
+                                      "type": "state",
+                                      "children": [
+                                        {
+                                          "name": "进入店铺",
+                                          "type": "action",
+                                          "children": [
+                                            {
+                                              "name": "店铺页",
+                                              "type": "state",
+                                              "children": [
+                                                {
+                                                  "name": "点击直播浮窗",
+                                                  "type": "action",
+                                                  "children": [
+                                                    {
+                                                      "name": "店铺直播间内流",
+                                                      "type": "state",
+                                                      "children": [
+                                                        {
+                                                          "name": "上滑进入推荐直播间",
+                                                          "type": "action",
+                                                          "children": [
+                                                            {
+                                                              "name": "小黄车展示态",
+                                                              "type": "state",
+                                                              "children": [
+                                                                {
+                                                                  "name": "右上X关闭",
+                                                                  "type": "action",
+                                                                  "children": [
+                                                                    {
+                                                                      "name": "店铺页返回态",
+                                                                      "type": "state",
+                                                                      "children": []
+                                                                    }
+                                                                  ]
+                                                                }
+                                                              ]
+                                                            }
+                                                          ]
+                                                        }
+                                                      ]
+                                                    }
+                                                  ]
+                                                }
+                                              ]
+                                            }
+                                          ]
+                                        }
+                                      ]
+                                    }
+                                  ]
+                                }
+                              ]
+                            }
+                          ]
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "name": "顶部直播tab",
+                  "type": "action",
+                  "children": [
+                    {
+                      "name": "直播Tab页",
+                      "type": "state",
+                      "children": [
+                        {
+                          "name": "直播卡片待进入",
+                          "type": "state",
+                          "children": [
+                            {
+                              "name": "点击进入直播间",
+                              "type": "action",
+                              "children": [
+                                {
+                                  "name": "直播间",
+                                  "type": "state",
+                                  "children": [
+                                    {
+                                      "name": "等待免责声明消失",
+                                      "type": "action",
+                                      "children": [
+                                        {
+                                          "name": "直播间就绪",
+                                          "type": "state",
+                                          "children": []
+                                        }
+                                      ]
+                                    },
+                                    {
+                                      "name": "底部礼物",
+                                      "type": "action",
+                                      "children": [
+                                        {
+                                          "name": "礼物面板",
+                                          "type": "state",
+                                          "children": [
+                                            {
+                                              "name": "查看推荐tab",
+                                              "type": "action",
+                                              "children": [
+                                                {
+                                                  "name": "推荐礼物网格",
+                                                  "type": "state",
+                                                  "children": []
+                                                }
+                                              ]
+                                            },
+                                            {
+                                              "name": "查看发现tab",
+                                              "type": "action",
+                                              "children": [
+                                                {
+                                                  "name": "发现礼物网格",
+                                                  "type": "state",
+                                                  "children": []
+                                                }
+                                              ]
+                                            },
+                                            {
+                                              "name": "查看荣誉tab",
+                                              "type": "action",
+                                              "children": [
+                                                {
+                                                  "name": "荣誉等级",
+                                                  "type": "state",
+                                                  "children": []
+                                                }
+                                              ]
+                                            },
+                                            {
+                                              "name": "切tab/横滑",
+                                              "type": "action",
+                                              "children": [
+                                                {
+                                                  "name": "礼物浏览态",
+                                                  "type": "state",
+                                                  "children": []
+                                                }
+                                              ]
+                                            },
+                                            {
+                                              "name": "点击红包礼物项",
+                                              "type": "action",
+                                              "children": [
+                                                {
+                                                  "name": "红包面板",
+                                                  "type": "state",
+                                                  "children": [
+                                                    {
+                                                      "name": "切红包类型tab",
+                                                      "type": "action",
+                                                      "children": [
+                                                        {
+                                                          "name": "红包浏览态",
+                                                          "type": "state",
+                                                          "children": []
+                                                        }
+                                                      ]
+                                                    },
+                                                    {
+                                                      "name": "点面板外关闭",
+                                                      "type": "action",
+                                                      "children": [
+                                                        {
+                                                          "name": "礼物面板-返回态",
+                                                          "type": "state",
+                                                          "children": []
+                                                        }
+                                                      ]
+                                                    },
+                                                    {
+                                                      "name": "发红包",
+                                                      "type": "action",
+                                                      "children": [
+                                                        {
+                                                          "name": "红线-不点击",
+                                                          "type": "state",
+                                                          "children": []
+                                                        }
+                                                      ]
+                                                    }
+                                                  ]
+                                                }
+                                              ]
+                                            },
+                                            {
+                                              "name": "点击充值tab",
+                                              "type": "action",
+                                              "children": [
+                                                {
+                                                  "name": "充值面板",
+                                                  "type": "state",
+                                                  "children": [
+                                                    {
+                                                      "name": "到此停手",
+                                                      "type": "action",
+                                                      "children": [
+                                                        {
+                                                          "name": "充值停手态",
+                                                          "type": "state",
+                                                          "children": []
+                                                        }
+                                                      ]
+                                                    },
+                                                    {
+                                                      "name": "点面板外关闭",
+                                                      "type": "action",
+                                                      "children": [
+                                                        {
+                                                          "name": "礼物面板-返回态",
+                                                          "type": "state",
+                                                          "children": []
+                                                        }
+                                                      ]
+                                                    },
+                                                    {
+                                                      "name": "确认支付/立即使用",
+                                                      "type": "action",
+                                                      "children": [
+                                                        {
+                                                          "name": "红线-不点击",
+                                                          "type": "state",
+                                                          "children": []
+                                                        }
+                                                      ]
+                                                    }
+                                                  ]
+                                                }
+                                              ]
+                                            },
+                                            {
+                                              "name": "点面板外关闭",
+                                              "type": "action",
+                                              "children": [
+                                                {
+                                                  "name": "直播间-返回态",
+                                                  "type": "state",
+                                                  "children": []
+                                                }
+                                              ]
+                                            },
+                                            {
+                                              "name": "赠送/双击赠送",
+                                              "type": "action",
+                                              "children": [
+                                                {
+                                                  "name": "红线-不点击",
+                                                  "type": "state",
+                                                  "children": []
+                                                }
+                                              ]
+                                            }
+                                          ]
+                                        }
+                                      ]
+                                    },
+                                    {
+                                      "name": "左上榜单浮标",
+                                      "type": "action",
+                                      "children": [
+                                        {
+                                          "name": "榜单面板",
+                                          "type": "state",
+                                          "children": [
+                                            {
+                                              "name": "切小时榜/人气榜",
+                                              "type": "action",
+                                              "children": [
+                                                {
+                                                  "name": "榜单浏览态",
+                                                  "type": "state",
+                                                  "children": []
+                                                }
+                                              ]
+                                            },
+                                            {
+                                              "name": "点面板外关闭",
+                                              "type": "action",
+                                              "children": [
+                                                {
+                                                  "name": "直播间-返回态",
+                                                  "type": "state",
+                                                  "children": []
+                                                }
+                                              ]
+                                            },
+                                            {
+                                              "name": "助力打榜",
+                                              "type": "action",
+                                              "children": [
+                                                {
+                                                  "name": "红线-不点击",
+                                                  "type": "state",
+                                                  "children": []
+                                                }
+                                              ]
+                                            }
+                                          ]
+                                        }
+                                      ]
+                                    },
+                                    {
+                                      "name": "右上在线观众组",
+                                      "type": "action",
+                                      "children": [
+                                        {
+                                          "name": "观众榜",
+                                          "type": "state",
+                                          "children": [
+                                            {
+                                              "name": "查看贡献榜",
+                                              "type": "action",
+                                              "children": [
+                                                {
+                                                  "name": "观众列表浏览态",
+                                                  "type": "state",
+                                                  "children": [
+                                                    {
+                                                      "name": "切换高等级tab",
+                                                      "type": "action",
+                                                      "children": [
+                                                        {
+                                                          "name": "高等级观众列表浏览态",
+                                                          "type": "state",
+                                                          "children": []
+                                                        }
+                                                      ]
+                                                    },
+                                                    {
+                                                      "name": "点击贡献榜第一名",
+                                                      "type": "action",
+                                                      "children": [
+                                                        {
+                                                          "name": "观众资料卡",
+                                                          "type": "state",
+                                                          "children": []
+                                                        }
+                                                      ]
+                                                    }
+                                                  ]
+                                                }
+                                              ]
+                                            },
+                                            {
+                                              "name": "点面板外关闭",
+                                              "type": "action",
+                                              "children": [
+                                                {
+                                                  "name": "直播间-返回态",
+                                                  "type": "state",
+                                                  "children": []
+                                                }
+                                              ]
+                                            },
+                                            {
+                                              "name": "点其他观众行",
+                                              "type": "action",
+                                              "children": [
+                                                {
+                                                  "name": "红线-不穿越",
+                                                  "type": "state",
+                                                  "children": []
+                                                }
+                                              ]
+                                            }
+                                          ]
+                                        }
+                                      ]
+                                    },
+                                    {
+                                      "name": "左上主播头像",
+                                      "type": "action",
+                                      "children": [
+                                        {
+                                          "name": "主播资料卡",
+                                          "type": "state",
+                                          "children": [
+                                            {
+                                              "name": "查看主播资料",
+                                              "type": "action",
+                                              "children": [
+                                                {
+                                                  "name": "资料浏览态",
+                                                  "type": "state",
+                                                  "children": []
+                                                }
+                                              ]
+                                            },
+                                            {
+                                              "name": "点击粉丝团区",
+                                              "type": "action",
+                                              "children": [
+                                                {
+                                                  "name": "粉丝团主页",
+                                                  "type": "state",
+                                                  "children": [
+                                                    {
+                                                      "name": "查看团信息权益",
+                                                      "type": "action",
+                                                      "children": [
+                                                        {
+                                                          "name": "粉丝团浏览态",
+                                                          "type": "state",
+                                                          "children": [
+                                                            {
+                                                              "name": "返回",
+                                                              "type": "action",
+                                                              "children": [
+                                                                {
+                                                                  "name": "主播资料卡-返回态",
+                                                                  "type": "state",
+                                                                  "children": [
+                                                                    {
+                                                                      "name": "点卡外关闭",
+                                                                      "type": "action",
+                                                                      "children": [
+                                                                        {
+                                                                          "name": "直播间-返回态",
+                                                                          "type": "state",
+                                                                          "children": []
+                                                                        }
+                                                                      ]
+                                                                    }
+                                                                  ]
+                                                                }
+                                                              ]
+                                                            }
+                                                          ]
+                                                        }
+                                                      ]
+                                                    },
+                                                    {
+                                                      "name": "切粉丝团/星守护",
+                                                      "type": "action",
+                                                      "children": [
+                                                        {
+                                                          "name": "粉丝团tab浏览态",
+                                                          "type": "state",
+                                                          "children": []
+                                                        }
+                                                      ]
+                                                    },
+                                                    {
+                                                      "name": "返回",
+                                                      "type": "action",
+                                                      "children": [
+                                                        {
+                                                          "name": "主播资料卡-返回态",
+                                                          "type": "state",
+                                                          "children": []
+                                                        }
+                                                      ]
+                                                    },
+                                                    {
+                                                      "name": "加入粉丝团",
+                                                      "type": "action",
+                                                      "children": [
+                                                        {
+                                                          "name": "红线-不点击",
+                                                          "type": "state",
+                                                          "children": []
+                                                        }
+                                                      ]
+                                                    }
+                                                  ]
+                                                }
+                                              ]
+                                            },
+                                            {
+                                              "name": "顶部风险控件区",
+                                              "type": "state",
+                                              "children": [
+                                                {
+                                                  "name": "点击关注",
+                                                  "type": "action",
+                                                  "children": [
+                                                    {
+                                                      "name": "关注确认/结果态",
+                                                      "type": "state",
+                                                      "children": []
+                                                    }
+                                                  ]
+                                                },
+                                                {
+                                                  "name": "点击举报",
+                                                  "type": "action",
+                                                  "children": [
+                                                    {
+                                                      "name": "举报浮窗",
+                                                      "type": "state",
+                                                      "children": []
+                                                    }
+                                                  ]
+                                                },
+                                                {
+                                                  "name": "点击加群",
+                                                  "type": "action",
+                                                  "children": [
+                                                    {
+                                                      "name": "红线-不穿越",
+                                                      "type": "state",
+                                                      "children": []
+                                                    }
+                                                  ]
+                                                }
+                                              ]
+                                            },
+                                            {
+                                              "name": "家园成就区",
+                                              "type": "state",
+                                              "children": [
+                                                {
+                                                  "name": "点击进入家园",
+                                                  "type": "action",
+                                                  "children": [
+                                                    {
+                                                      "name": "主播家园首屏",
+                                                      "type": "state",
+                                                      "children": []
+                                                    }
+                                                  ]
+                                                }
+                                              ]
+                                            },
+                                            {
+                                              "name": "点卡外关闭",
+                                              "type": "action",
+                                              "children": [
+                                                {
+                                                  "name": "直播间-返回态",
+                                                  "type": "state",
+                                                  "children": []
+                                                }
+                                              ]
+                                            }
+                                          ]
+                                        }
+                                      ]
+                                    },
+                                    {
+                                      "name": "等/滑出心愿单卡",
+                                      "type": "action",
+                                      "children": [
+                                        {
+                                          "name": "心愿单卡可见",
+                                          "type": "state",
+                                          "children": [
+                                            {
+                                              "name": "点击心愿单卡",
+                                              "type": "action",
+                                              "children": [
+                                                {
+                                                  "name": "心愿单面板",
+                                                  "type": "state",
+                                                  "children": [
+                                                    {
+                                                      "name": "查看心愿进度",
+                                                      "type": "action",
+                                                      "children": [
+                                                        {
+                                                          "name": "心愿浏览态",
+                                                          "type": "state",
+                                                          "children": []
+                                                        }
+                                                      ]
+                                                    },
+                                                    {
+                                                      "name": "点面板外关闭",
+                                                      "type": "action",
+                                                      "children": [
+                                                        {
+                                                          "name": "直播间-返回态",
+                                                          "type": "state",
+                                                          "children": []
+                                                        }
+                                                      ]
+                                                    },
+                                                    {
+                                                      "name": "赠送/助力",
+                                                      "type": "action",
+                                                      "children": [
+                                                        {
+                                                          "name": "红线-不点击",
+                                                          "type": "state",
+                                                          "children": []
+                                                        }
+                                                      ]
+                                                    }
+                                                  ]
+                                                }
+                                              ]
+                                            }
+                                          ]
+                                        }
+                                      ]
+                                    },
+                                    {
+                                      "name": "评论留言区",
+                                      "type": "action",
+                                      "children": [
+                                        {
+                                          "name": "评论输入面板",
+                                          "type": "state",
+                                          "children": [
+                                            {
+                                              "name": "点击表情",
+                                              "type": "action",
+                                              "children": [
+                                                {
+                                                  "name": "表情面板",
+                                                  "type": "state",
+                                                  "children": [
+                                                    {
+                                                      "name": "发送",
+                                                      "type": "action",
+                                                      "children": [
+                                                        {
+                                                          "name": "红线-不点击",
+                                                          "type": "state",
+                                                          "children": []
+                                                        }
+                                                      ]
+                                                    }
+                                                  ]
+                                                }
+                                              ]
+                                            },
+                                            {
+                                              "name": "发送文字",
+                                              "type": "action",
+                                              "children": [
+                                                {
+                                                  "name": "红线-不点击",
+                                                  "type": "state",
+                                                  "children": []
+                                                }
+                                              ]
+                                            }
+                                          ]
+                                        }
+                                      ]
+                                    },
+                                    {
+                                      "name": "底部分享",
+                                      "type": "action",
+                                      "children": [
+                                        {
+                                          "name": "分享面板",
+                                          "type": "state",
+                                          "children": [
+                                            {
+                                              "name": "点击上热门",
+                                              "type": "action",
+                                              "children": [
+                                                {
+                                                  "name": "上热门支付面板",
+                                                  "type": "state",
+                                                  "children": [
+                                                    {
+                                                      "name": "支付",
+                                                      "type": "action",
+                                                      "children": [
+                                                        {
+                                                          "name": "红线-不点击",
+                                                          "type": "state",
+                                                          "children": []
+                                                        }
+                                                      ]
+                                                    }
+                                                  ]
+                                                }
+                                              ]
+                                            },
+                                            {
+                                              "name": "保存图片",
+                                              "type": "action",
+                                              "children": [
+                                                {
+                                                  "name": "图片浮窗",
+                                                  "type": "state",
+                                                  "children": [
+                                                    {
+                                                      "name": "退出浮窗",
+                                                      "type": "action",
+                                                      "children": [
+                                                        {
+                                                          "name": "分享面板-返回态",
+                                                          "type": "state",
+                                                          "children": []
+                                                        }
+                                                      ]
+                                                    }
+                                                  ]
+                                                }
+                                              ]
+                                            },
+                                            {
+                                              "name": "点面板外关闭",
+                                              "type": "action",
+                                              "children": [
+                                                {
+                                                  "name": "直播间-返回态",
+                                                  "type": "state",
+                                                  "children": []
+                                                }
+                                              ]
+                                            }
+                                          ]
+                                        }
+                                      ]
+                                    },
+                                    {
+                                      "name": "点击直播广场",
+                                      "type": "action",
+                                      "children": [
+                                        {
+                                          "name": "直播广场页",
+                                          "type": "state",
+                                          "children": [
+                                            {
+                                              "name": "退回直播卡片",
+                                              "type": "action",
+                                              "children": [
+                                                {
+                                                  "name": "直播卡片待进入",
+                                                  "type": "state",
+                                                  "children": []
+                                                }
+                                              ]
+                                            }
+                                          ]
+                                        }
+                                      ]
+                                    },
+                                    {
+                                      "name": "右上X关闭",
+                                      "type": "action",
+                                      "children": [
+                                        {
+                                          "name": "推荐feed-返回态",
+                                          "type": "state",
+                                          "children": []
+                                        }
+                                      ]
+                                    },
+                                    {
+                                      "name": "关注/点赞",
+                                      "type": "action",
+                                      "children": [
+                                        {
+                                          "name": "红线-不点击",
+                                          "type": "state",
+                                          "children": []
+                                        }
+                                      ]
+                                    }
+                                  ]
+                                }
+                              ]
+                            }
+                          ]
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "name": "全局偶发弹窗",
+          "type": "state",
+          "children": [
+            {
+              "name": "系统定位权限",
+              "type": "state",
+              "children": [
+                {
+                  "name": "点击拒绝",
+                  "type": "action",
+                  "children": [
+                    {
+                      "name": "回到当前链路",
+                      "type": "state",
+                      "children": []
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

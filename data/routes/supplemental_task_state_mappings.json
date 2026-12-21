@@ -1,0 +1,255 @@
+{
+  "schema_version": "task-state-support-supplement.v1",
+  "scope": "The 18 tasks without legacy root-to-leaf route artifacts.",
+  "method": "Canonical page IDs are matched from the curated expert path to existing source-UTG states. This supplement is used only for task-level state-support statistics and does not alter path-multiplicity counts, source evidence status, or the canonical UTG.",
+  "tasks": {
+    "creation-06": {
+      "source_trees": [
+        "data/ui_tree.json"
+      ],
+      "mapping_note": "The source branch uses the concrete action label 9:16; the task parameter is 3:4. Both lead to the existing ratio-set state, so only the action parameter differs.",
+      "canonical_page_ids": [
+        "creation:0",
+        "creation:0.0.0",
+        "creation:0.0.0.10.0",
+        "creation:0.0.0.10.0.1.0",
+        "creation:0.0.0.10.0.1.0.0.0",
+        "creation:0.0.0.10.0.1.0.0.0.0",
+        "creation:0.0.0.10.0.1.0.0.0.0.0",
+        "creation:0.0.0.10.0.1.0.0.0.0.0.0.0",
+        "creation:0.0.0.10.0.1.0.0.0.0.0.0.0.0"
+      ]
+    },
+    "home_sidebar-07": {
+      "source_trees": [
+        "data/home_sidebar_ui_tree.json"
+      ],
+      "mapping_note": "The source chain ends with action nodes for entering the historical live room and following; no synthetic post-action page is added.",
+      "canonical_page_ids": [
+        "creation:0",
+        "home_sidebar:0.0.0",
+        "home_sidebar:0.0.0.11.0",
+        "home_sidebar:0.0.0.11.0.0.0"
+      ]
+    },
+    "home_sidebar-08": {
+      "source_trees": [
+        "data/home_sidebar_ui_tree.json"
+      ],
+      "mapping_note": "The source chain ends with action nodes for selecting the FAQ category and question; no synthetic answer page is added.",
+      "canonical_page_ids": [
+        "creation:0",
+        "home_sidebar:0.0.0",
+        "home_sidebar:0.0.0.20.0",
+        "home_sidebar:0.0.0.20.0.6.0"
+      ]
+    },
+    "live-05": {
+      "source_trees": [
+        "data/live_ui_tree.json",
+        "data/live_distribution_additions_tree.json"
+      ],
+      "mapping_note": "The source UTG contains the store-to-recommended-commerce-live chain and the stable e-commerce live state. It does not contain a distinct post-click cart page, so none is synthesized.",
+      "canonical_page_ids": [
+        "creation:0",
+        "live_distribution_additions:0.0.0.0",
+        "live_distribution_additions:0.0.0.0.0.0",
+        "live_distribution_additions:0.0.0.0.0.0.0.0",
+        "live_distribution_additions:0.0.0.0.0.0.0.0.0.0",
+        "live_distribution_additions:0.0.0.0.0.0.0.0.0.0.0.0"
+      ]
+    },
+    "hongguo-01": {
+      "source_trees": [
+        "data/hongguo_ui_tree.json"
+      ],
+      "canonical_page_ids": [
+        "hongguo:0.0.0.0.0",
+        "hongguo:0.0.0.0.0.2.0",
+        "hongguo:0.0.0.0.0.2.0.2.0",
+        "hongguo:0.0.0.0.0.2.0.2.0.0.0",
+        "hongguo:0.0.0.0.0.2.0.2.0.0.0.2.0",
+        "hongguo:0.0.0.0.0.2.0.2.0.0.0.3.0",
+        "hongguo:0.0.0.0.0.2.0.2.0.0.0.4.0",
+        "hongguo:0.0.0.0.0.2.0.2.0.0.0.4.0.1.0",
+        "hongguo:0.0.0.0.0.2.0.2.0.0.0.4.0.1.0.1.0"
+      ]
+    },
+    "hongguo-02": {
+      "source_trees": [
+        "data/hongguo_ui_tree.json"
+      ],
+      "canonical_page_ids": [
+        "hongguo:0.0.0.0.0",
+        "hongguo:0.0.0.0.0.2.0",
+        "hongguo:0.0.0.0.0.2.0.2.0",
+        "hongguo:0.0.0.0.0.2.0.2.0.0.0",
+        "hongguo:0.0.0.0.0.2.0.2.0.0.0.3.0",
+        "hongguo:0.0.0.0.0.2.0.2.0.0.0.2.0",
+        "hongguo:0.0.0.0.0.2.0.2.0.0.0.5.0"
+      ]
+    },
+    "hongguo-03": {
+      "source_trees": [
+        "data/hongguo_ui_tree.json"
+      ],
+      "canonical_page_ids": [
+        "hongguo:0.0.0.0.0",
+        "hongguo:0.0.0.0.0.2.0",
+        "hongguo:0.0.0.0.0.2.0.9.0",
+        "hongguo:0.0.0.0.0.2.0.4.0",
+        "hongguo:0.0.0.0.0.2.0.5.0",
+        "hongguo:0.0.0.0.0.2.0.6.0"
+      ]
+    },
+    "hongguo-04": {
+      "source_trees": [
+        "data/hongguo_ui_tree.json"
+      ],
+      "canonical_page_ids": [
+        "hongguo:0.0.0.0.0",
+        "hongguo:0.0.0.0.0.4.0",
+        "hongguo:0.0.0.0.0.4.0.9.0",
+        "hongguo:0.0.0.0.0.4.0.9.0.5.0",
+        "hongguo:0.0.0.0.0.4.0.9.0.2.0",
+        "hongguo:0.0.0.0.0.4.0.9.0.2.0.1.0",
+        "hongguo:0.0.0.0.0.4.0.9.0.2.0.0.0"
+      ]
+    },
+    "hongguo-05": {
+      "source_trees": [
+        "data/hongguo_ui_tree.json"
+      ],
+      "canonical_page_ids": [
+        "hongguo:0.0.0.0.0",
+        "hongguo:0.0.0.0.0.4.0",
+        "hongguo:0.0.0.0.0.4.0.5.0",
+        "hongguo:0.0.0.0.0.4.0.5.0.3.0",
+        "hongguo:0.0.0.0.0.4.0.5.0.1.0",
+        "hongguo:0.0.0.0.0.4.0.5.0.2.0"
+      ]
+    },
+    "hongguo-06": {
+      "source_trees": [
+        "data/hongguo_ui_tree.json"
+      ],
+      "canonical_page_ids": [
+        "hongguo:0.0.0.0.0",
+        "hongguo:0.0.0.0.0.4.0",
+        "hongguo:0.0.0.0.0.4.0.7.0",
+        "hongguo:0.0.0.0.0.4.0.7.0.2.0",
+        "hongguo:0.0.0.0.0.4.0.2.0",
+        "hongguo:0.0.0.0.0.4.0.1.0"
+      ]
+    },
+    "hongguo-07": {
+      "source_trees": [
+        "data/hongguo_ui_tree.json"
+      ],
+      "canonical_page_ids": [
+        "hongguo:0.0.0.0.0",
+        "hongguo:0.0.0.0.0.4.0",
+        "hongguo:0.0.0.0.0.4.0.9.0",
+        "hongguo:0.0.0.0.0.4.0.9.0.6.0",
+        "hongguo:0.0.0.0.0.4.0.9.0.4.0",
+        "hongguo:0.0.0.0.0.4.0.9.0.1.0"
+      ]
+    },
+    "hongguo-08": {
+      "source_trees": [
+        "data/hongguo_ui_tree.json"
+      ],
+      "mapping_note": "The two repeated filter-update states are retained as distinct canonical pages because they arise from different witnessed filter actions.",
+      "canonical_page_ids": [
+        "hongguo:0.0.0.0.0",
+        "hongguo:0.0.0.0.0.11.0",
+        "hongguo:0.0.0.0.0.11.0.3.0",
+        "hongguo:0.0.0.0.0.11.0.3.0.1.0",
+        "hongguo:0.0.0.0.0.11.0.3.0.2.0",
+        "hongguo:0.0.0.0.0.11.0.3.0.8.0",
+        "hongguo:0.0.0.0.0.4.0.10.0"
+      ]
+    },
+    "hongguo-09": {
+      "source_trees": [
+        "data/hongguo_ui_tree.json"
+      ],
+      "canonical_page_ids": [
+        "hongguo:0.0.0.0.0",
+        "hongguo:0.0.0.0.0.11.0",
+        "hongguo:0.0.0.0.0.11.0.4.0",
+        "hongguo:0.0.0.0.0.11.0.4.0.1.0",
+        "hongguo:0.0.0.0.0.11.0.4.0.2.0",
+        "hongguo:0.0.0.0.0.11.0.4.0.4.0",
+        "hongguo:0.0.0.0.0.11.0.4.0.4.0.0.0",
+        "hongguo:0.0.0.0.0.4.0.9.0.6.0"
+      ]
+    },
+    "hongguo-10": {
+      "source_trees": [
+        "data/hongguo_ui_tree.json"
+      ],
+      "canonical_page_ids": [
+        "hongguo:0.0.0.0.0",
+        "hongguo:0.0.0.0.0.11.0",
+        "hongguo:0.0.0.0.0.11.0.2.0",
+        "hongguo:0.0.0.0.0.11.0.5.0",
+        "hongguo:0.0.0.0.0.11.0.6.0",
+        "hongguo:0.0.0.0.0.11.0.1.0"
+      ]
+    },
+    "hongguo-11": {
+      "source_trees": [
+        "data/hongguo_ui_tree.json"
+      ],
+      "canonical_page_ids": [
+        "hongguo:0.0.0.0.0",
+        "hongguo:0.0.0.0.0.14.0",
+        "hongguo:0.0.0.0.0.14.0.8.0",
+        "hongguo:0.0.0.0.0.14.0.9.0",
+        "hongguo:0.0.0.0.0.14.0.12.0",
+        "hongguo:0.0.0.0.0.4.0.9.0",
+        "hongguo:0.0.0.0.0.4.0.9.0.4.0"
+      ]
+    },
+    "hongguo-12": {
+      "source_trees": [
+        "data/hongguo_ui_tree.json"
+      ],
+      "canonical_page_ids": [
+        "hongguo:0.0.0.0.0",
+        "hongguo:0.0.0.0.0.14.0",
+        "hongguo:0.0.0.0.0.14.0.2.0",
+        "hongguo:0.0.0.0.0.14.0.3.0",
+        "hongguo:0.0.0.0.0.14.0.10.0",
+        "hongguo:0.0.0.0.0.14.0.6.0"
+      ]
+    },
+    "hongguo-13": {
+      "source_trees": [
+        "data/hongguo_ui_tree.json"
+      ],
+      "canonical_page_ids": [
+        "hongguo:0.0.0.0.0",
+        "hongguo:0.0.0.0.0.0.0",
+        "hongguo:0.0.0.0.0.0.0.6.0",
+        "hongguo:0.0.0.0.0.0.0.5.0",
+        "hongguo:0.0.0.0.0.0.0.2.0",
+        "hongguo:0.0.0.0.0.4.0.8.0"
+      ]
+    },
+    "hongguo-14": {
+      "source_trees": [
+        "data/hongguo_ui_tree.json"
+      ],
+      "canonical_page_ids": [
+        "hongguo:0.0.0.0.0",
+        "hongguo:0.0.0.0.0.13.0",
+        "hongguo:0.0.0.0.0.13.0.0.0",
+        "hongguo:0.0.0.0.0.13.0.4.0",
+        "hongguo:0.0.0.0.0.13.0.6.0",
+        "hongguo:0.0.0.0.0.13.0.5.0"
+      ]
+    }
+  }
+}

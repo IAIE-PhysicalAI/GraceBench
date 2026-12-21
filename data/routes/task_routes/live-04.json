@@ -1,0 +1,92 @@
+{
+  "run_id": "live-04",
+  "scenario": "live",
+  "task_number": 4,
+  "instruction": "我想进入{直播Tab第1个榜单入口可见直播间}，打开左上榜单并切换到{小时榜/人气榜中第1个非当前榜单}",
+  "raw_witness_count": 1,
+  "goal_route_count": 1,
+  "instruction_route_count": 1,
+  "goal_nonredundant_route_count": 1,
+  "instruction_nonredundant_route_count": 1,
+  "goal_routes": [
+    {
+      "route_signature": [
+        [
+          "page",
+          "creation:0"
+        ],
+        [
+          "action",
+          "顶部直播tab"
+        ],
+        [
+          "page",
+          "live:0.0.0.2.0"
+        ],
+        [
+          "page",
+          "live:0.0.0.2.0.0"
+        ],
+        [
+          "action",
+          "点击进入直播间"
+        ],
+        [
+          "page",
+          "live:0.0.0.2.0.0.0.0"
+        ],
+        [
+          "action",
+          "左上榜单浮标"
+        ],
+        [
+          "page",
+          "live:0.0.0.2.0.0.0.0.2.0"
+        ],
+        [
+          "action",
+          "切小时榜/人气榜"
+        ],
+        [
+          "page",
+          "live:0.0.0.2.0.0.0.0.2.0.0.0"
+        ]
+      ],
+      "witnesses": [
+        {
+          "node_ids": [
+            "creation:0",
+            "live:0.0.0.2",
+            "live:0.0.0.2.0",
+            "live:0.0.0.2.0.0",
+            "live:0.0.0.2.0.0.0",
+            "live:0.0.0.2.0.0.0.0",
+            "live:0.0.0.2.0.0.0.0.2",
+            "live:0.0.0.2.0.0.0.0.2.0",
+            "live:0.0.0.2.0.0.0.0.2.0.0",
+            "live:0.0.0.2.0.0.0.0.2.0.0.0"
+          ],
+          "labels": [
+            "推荐feed",
+            "顶部直播tab",
+            "直播Tab页",
+            "直播卡片待进入",
+            "点击进入直播间",
+            "直播间",
+            "左上榜单浮标",
+            "榜单面板",
+            "切小时榜/人气榜",
+            "榜单浏览态"
+          ],
+          "meets_explicit_entry": true
+        }
+      ],
+      "nonredundant": true
+    }
+  ],
+  "execution_constraints": [
+    "点击进入直播间",
+    "切小时榜/人气榜"
+  ],
+  "action_token_budget": 14
+}

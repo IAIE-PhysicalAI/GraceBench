@@ -1,0 +1,98 @@
+{
+  "run_id": "creation-09",
+  "scenario": "creation",
+  "task_number": 9,
+  "instruction": "我想选择{相册中第1段可选视频}进入编辑页，开始剪辑，为视频应用{速度面板中第1个非原速档位}并预览效果",
+  "raw_witness_count": 1,
+  "goal_route_count": 1,
+  "instruction_route_count": 1,
+  "goal_nonredundant_route_count": 1,
+  "instruction_nonredundant_route_count": 1,
+  "goal_routes": [
+    {
+      "route_signature": [
+        [
+          "page",
+          "creation:0"
+        ],
+        [
+          "action",
+          "加号"
+        ],
+        [
+          "action",
+          "相册"
+        ],
+        [
+          "action",
+          "选视频"
+        ],
+        [
+          "page",
+          "creation:0.0.1.9.0"
+        ],
+        [
+          "action",
+          "侧边栏"
+        ],
+        [
+          "action",
+          "剪辑"
+        ],
+        [
+          "action",
+          "底部剪辑功能 & 选中视频轨道"
+        ],
+        [
+          "action",
+          "变速"
+        ],
+        [
+          "action",
+          "选择速度档位"
+        ],
+        [
+          "page",
+          "creation:0.0.1.9.0.0.0.1.1.0.0"
+        ]
+      ],
+      "witnesses": [
+        {
+          "node_ids": [
+            "creation:0",
+            "creation:0.0",
+            "creation:0.0.1",
+            "creation:0.0.1.9",
+            "creation:0.0.1.9.0",
+            "creation:0.0.1.9.0.0",
+            "creation:0.0.1.9.0.0.0",
+            "creation:0.0.1.9.0.0.0.1",
+            "creation:0.0.1.9.0.0.0.1.1",
+            "creation:0.0.1.9.0.0.0.1.1.0",
+            "creation:0.0.1.9.0.0.0.1.1.0.0"
+          ],
+          "labels": [
+            "推荐feed",
+            "加号",
+            "相册",
+            "选视频",
+            "编辑页",
+            "侧边栏",
+            "剪辑",
+            "底部剪辑功能 & 选中视频轨道",
+            "变速",
+            "选择速度档位",
+            "变速后轨道预览态"
+          ],
+          "meets_explicit_entry": true
+        }
+      ],
+      "nonredundant": true
+    }
+  ],
+  "execution_constraints": [
+    "选视频",
+    "选择速度档位"
+  ],
+  "action_token_budget": 14
+}

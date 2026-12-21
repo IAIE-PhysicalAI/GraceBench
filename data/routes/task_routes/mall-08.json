@@ -1,0 +1,98 @@
+{
+  "run_id": "mall-08",
+  "scenario": "mall",
+  "task_number": 8,
+  "instruction": "我想在充值中心选择{话费}和金额{金额区第1个非默认档位}，停在支付前置页",
+  "raw_witness_count": 1,
+  "goal_route_count": 1,
+  "instruction_route_count": 1,
+  "goal_nonredundant_route_count": 1,
+  "instruction_nonredundant_route_count": 1,
+  "goal_routes": [
+    {
+      "route_signature": [
+        [
+          "page",
+          "creation:0"
+        ],
+        [
+          "action",
+          "商城tab"
+        ],
+        [
+          "page",
+          "live:0.0.0.1.0"
+        ],
+        [
+          "action",
+          "充值中心"
+        ],
+        [
+          "page",
+          "mall:0.0.0.7.0"
+        ],
+        [
+          "action",
+          "充值类型tab（话费/流量/加油/水电煤）"
+        ],
+        [
+          "page",
+          "mall:0.0.0.7.0.2.0"
+        ],
+        [
+          "action",
+          "号码/账户选择"
+        ],
+        [
+          "page",
+          "mall:0.0.0.7.0.2.0.0.0"
+        ],
+        [
+          "action",
+          "充值金额档位"
+        ],
+        [
+          "page",
+          "mall:0.0.0.7.0.2.0.0.0.0.0"
+        ]
+      ],
+      "witnesses": [
+        {
+          "node_ids": [
+            "creation:0",
+            "@douyin:entry:mall",
+            "live:0.0.0.1.0",
+            "mall:0.0.0.7",
+            "mall:0.0.0.7.0",
+            "mall:0.0.0.7.0.2",
+            "mall:0.0.0.7.0.2.0",
+            "mall:0.0.0.7.0.2.0.0",
+            "mall:0.0.0.7.0.2.0.0.0",
+            "mall:0.0.0.7.0.2.0.0.0.0",
+            "mall:0.0.0.7.0.2.0.0.0.0.0"
+          ],
+          "labels": [
+            "推荐feed",
+            "商城tab",
+            "商城首页",
+            "充值中心",
+            "充值中心页",
+            "充值类型tab（话费/流量/加油/水电煤）",
+            "话费充值态",
+            "号码/账户选择",
+            "充值账号选择/编辑态",
+            "充值金额档位",
+            "充值确认页/支付前置页"
+          ],
+          "meets_explicit_entry": true
+        }
+      ],
+      "nonredundant": true
+    }
+  ],
+  "execution_constraints": [
+    "充值类型tab（话费/流量/加油/水电煤）",
+    "充值金额档位"
+  ],
+  "action_token_budget": 14
+}

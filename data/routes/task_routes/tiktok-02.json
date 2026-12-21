@@ -1,0 +1,134 @@
+{
+  "run_id": "tiktok-02",
+  "scenario": "tiktok",
+  "task_number": 2,
+  "instruction": "I want to search for {music}, switch through the Videos, Users, and Sounds results in order, and then open {the first sound entry in the Sounds results}",
+  "raw_witness_count": 1,
+  "goal_route_count": 1,
+  "instruction_route_count": 1,
+  "goal_nonredundant_route_count": 1,
+  "instruction_nonredundant_route_count": 1,
+  "goal_routes": [
+    {
+      "route_signature": [
+        [
+          "action",
+          "上滑切换视频"
+        ],
+        [
+          "page",
+          "tiktok:0.1.0"
+        ],
+        [
+          "action",
+          "搜索入口"
+        ],
+        [
+          "page",
+          "tiktok:0.1.0.4.0"
+        ],
+        [
+          "action",
+          "输入搜索词"
+        ],
+        [
+          "page",
+          "tiktok:0.1.0.4.0.0.0"
+        ],
+        [
+          "action",
+          "搜索提交"
+        ],
+        [
+          "page",
+          "tiktok:0.1.0.4.0.0.0.0.0"
+        ],
+        [
+          "action",
+          "切换Videos结果Tab"
+        ],
+        [
+          "page",
+          "tiktok:0.1.0.4.0.0.0.0.0.0.0"
+        ],
+        [
+          "action",
+          "切换用户结果Tab"
+        ],
+        [
+          "page",
+          "tiktok:0.1.0.4.0.0.0.0.0.0.0.5.0"
+        ],
+        [
+          "action",
+          "切换Sounds结果Tab"
+        ],
+        [
+          "page",
+          "tiktok:0.1.0.4.0.0.0.0.0.0.0.5.0.4.0"
+        ],
+        [
+          "action",
+          "声音结果项"
+        ],
+        [
+          "page",
+          "tiktok:0.1.0.4.0.0.0.0.0.0.0.5.0.4.0.0.0"
+        ]
+      ],
+      "witnesses": [
+        {
+          "node_ids": [
+            "tiktok:0",
+            "tiktok:0.1",
+            "tiktok:0.1.0",
+            "tiktok:0.1.0.4",
+            "tiktok:0.1.0.4.0",
+            "tiktok:0.1.0.4.0.0",
+            "tiktok:0.1.0.4.0.0.0",
+            "tiktok:0.1.0.4.0.0.0.0",
+            "tiktok:0.1.0.4.0.0.0.0.0",
+            "tiktok:0.1.0.4.0.0.0.0.0.0",
+            "tiktok:0.1.0.4.0.0.0.0.0.0.0",
+            "tiktok:0.1.0.4.0.0.0.0.0.0.0.5",
+            "tiktok:0.1.0.4.0.0.0.0.0.0.0.5.0",
+            "tiktok:0.1.0.4.0.0.0.0.0.0.0.5.0.4",
+            "tiktok:0.1.0.4.0.0.0.0.0.0.0.5.0.4.0",
+            "tiktok:0.1.0.4.0.0.0.0.0.0.0.5.0.4.0.0",
+            "tiktok:0.1.0.4.0.0.0.0.0.0.0.5.0.4.0.0.0"
+          ],
+          "labels": [
+            "TikTok核心交互链路图",
+            "上滑切换视频",
+            "下一条推荐视频",
+            "搜索入口",
+            "搜索页",
+            "输入搜索词",
+            "搜索输入态",
+            "搜索提交",
+            "搜索结果空态页",
+            "切换Videos结果Tab",
+            "视频结果列表页",
+            "切换用户结果Tab",
+            "用户结果列表页",
+            "切换Sounds结果Tab",
+            "声音结果列表页",
+            "声音结果项",
+            "声音详情页"
+          ],
+          "meets_explicit_entry": true
+        }
+      ],
+      "nonredundant": true
+    }
+  ],
+  "execution_constraints": [
+    "输入搜索词",
+    "搜索提交",
+    "切换Videos结果Tab",
+    "切换用户结果Tab",
+    "切换Sounds结果Tab",
+    "声音结果项"
+  ],
+  "action_token_budget": 14
+}

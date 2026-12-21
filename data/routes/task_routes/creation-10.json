@@ -1,0 +1,98 @@
+{
+  "run_id": "creation-10",
+  "scenario": "creation",
+  "task_number": 10,
+  "instruction": "我想选择{相册中第1段可选视频}进入编辑页，开始剪辑，将视频原声音量调低到约{30%}并查看预览",
+  "raw_witness_count": 1,
+  "goal_route_count": 1,
+  "instruction_route_count": 1,
+  "goal_nonredundant_route_count": 1,
+  "instruction_nonredundant_route_count": 1,
+  "goal_routes": [
+    {
+      "route_signature": [
+        [
+          "page",
+          "creation:0"
+        ],
+        [
+          "action",
+          "加号"
+        ],
+        [
+          "action",
+          "相册"
+        ],
+        [
+          "action",
+          "选视频"
+        ],
+        [
+          "page",
+          "creation:0.0.1.9.0"
+        ],
+        [
+          "action",
+          "侧边栏"
+        ],
+        [
+          "action",
+          "剪辑"
+        ],
+        [
+          "action",
+          "底部剪辑功能 & 选中视频轨道"
+        ],
+        [
+          "action",
+          "原声音量"
+        ],
+        [
+          "action",
+          "调整音量滑杆"
+        ],
+        [
+          "page",
+          "creation:0.0.1.9.0.0.0.1.2.0.0"
+        ]
+      ],
+      "witnesses": [
+        {
+          "node_ids": [
+            "creation:0",
+            "creation:0.0",
+            "creation:0.0.1",
+            "creation:0.0.1.9",
+            "creation:0.0.1.9.0",
+            "creation:0.0.1.9.0.0",
+            "creation:0.0.1.9.0.0.0",
+            "creation:0.0.1.9.0.0.0.1",
+            "creation:0.0.1.9.0.0.0.1.2",
+            "creation:0.0.1.9.0.0.0.1.2.0",
+            "creation:0.0.1.9.0.0.0.1.2.0.0"
+          ],
+          "labels": [
+            "推荐feed",
+            "加号",
+            "相册",
+            "选视频",
+            "编辑页",
+            "侧边栏",
+            "剪辑",
+            "底部剪辑功能 & 选中视频轨道",
+            "原声音量",
+            "调整音量滑杆",
+            "原声音量调整预览态"
+          ],
+          "meets_explicit_entry": true
+        }
+      ],
+      "nonredundant": true
+    }
+  ],
+  "execution_constraints": [
+    "选视频",
+    "调整音量滑杆"
+  ],
+  "action_token_budget": 14
+}

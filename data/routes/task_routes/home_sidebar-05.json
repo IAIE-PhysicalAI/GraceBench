@@ -1,0 +1,91 @@
+{
+  "run_id": "home_sidebar-05",
+  "scenario": "home_sidebar",
+  "task_number": 5,
+  "instruction": "我想从主页侧边栏进入通知消息，筛选{用户调研}通知并查看结果",
+  "raw_witness_count": 1,
+  "goal_route_count": 1,
+  "instruction_route_count": 1,
+  "goal_nonredundant_route_count": 1,
+  "instruction_nonredundant_route_count": 1,
+  "goal_routes": [
+    {
+      "route_signature": [
+        [
+          "page",
+          "creation:0"
+        ],
+        [
+          "action",
+          "打开主页侧边栏"
+        ],
+        [
+          "page",
+          "home_sidebar:0.0.0"
+        ],
+        [
+          "action",
+          "通知消息卡"
+        ],
+        [
+          "page",
+          "home_sidebar:0.0.0.7.0"
+        ],
+        [
+          "action",
+          "筛选入口"
+        ],
+        [
+          "page",
+          "home_sidebar:0.0.0.7.0.2.0"
+        ],
+        [
+          "action",
+          "选择用户调研"
+        ],
+        [
+          "action",
+          "应用筛选"
+        ],
+        [
+          "page",
+          "home_sidebar:0.0.0.7.0.2.0.0.0.0"
+        ]
+      ],
+      "witnesses": [
+        {
+          "node_ids": [
+            "creation:0",
+            "@douyin:entry:home_sidebar",
+            "home_sidebar:0.0.0",
+            "home_sidebar:0.0.0.7",
+            "home_sidebar:0.0.0.7.0",
+            "home_sidebar:0.0.0.7.0.2",
+            "home_sidebar:0.0.0.7.0.2.0",
+            "home_sidebar:0.0.0.7.0.2.0.0",
+            "home_sidebar:0.0.0.7.0.2.0.0.0",
+            "home_sidebar:0.0.0.7.0.2.0.0.0.0"
+          ],
+          "labels": [
+            "推荐feed",
+            "打开主页侧边栏",
+            "主页侧边栏",
+            "通知消息卡",
+            "通知消息页",
+            "筛选入口",
+            "通知筛选面板（待探索）",
+            "选择用户调研",
+            "应用筛选",
+            "用户调研通知列表态"
+          ],
+          "meets_explicit_entry": true
+        }
+      ],
+      "nonredundant": true
+    }
+  ],
+  "execution_constraints": [
+    "选择用户调研"
+  ],
+  "action_token_budget": 14
+}

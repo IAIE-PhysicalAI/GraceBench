@@ -1,0 +1,104 @@
+{
+  "run_id": "tuangou-04",
+  "scenario": "tuangou",
+  "task_number": 4,
+  "instruction": "我想在团购订单中用{首个可见历史订单的商家名}搜索并打开{搜索结果中第1条匹配订单}",
+  "raw_witness_count": 1,
+  "goal_route_count": 1,
+  "instruction_route_count": 1,
+  "goal_nonredundant_route_count": 1,
+  "instruction_nonredundant_route_count": 1,
+  "goal_routes": [
+    {
+      "route_signature": [
+        [
+          "page",
+          "creation:0"
+        ],
+        [
+          "action",
+          "团购/本地生活入口"
+        ],
+        [
+          "page",
+          "tuangou:0.0.0"
+        ],
+        [
+          "action",
+          "订单"
+        ],
+        [
+          "page",
+          "tuangou:0.0.0.1.0"
+        ],
+        [
+          "action",
+          "订单搜索框（团购/外卖订单）"
+        ],
+        [
+          "page",
+          "tuangou:0.0.0.1.0.1.0"
+        ],
+        [
+          "action",
+          "搜索输入框"
+        ],
+        [
+          "action",
+          "搜索提交"
+        ],
+        [
+          "page",
+          "tuangou:0.0.0.1.0.1.0.0.0.0"
+        ],
+        [
+          "page",
+          "tuangou:0.0.0.1.0.1.0.0.0.0.0"
+        ],
+        [
+          "page",
+          "tuangou:0.0.0.1.0.1.0.0.0.0.0.0"
+        ]
+      ],
+      "witnesses": [
+        {
+          "node_ids": [
+            "creation:0",
+            "@douyin:entry:tuangou",
+            "tuangou:0.0.0",
+            "tuangou:0.0.0.1",
+            "tuangou:0.0.0.1.0",
+            "tuangou:0.0.0.1.0.1",
+            "tuangou:0.0.0.1.0.1.0",
+            "tuangou:0.0.0.1.0.1.0.0",
+            "tuangou:0.0.0.1.0.1.0.0.0",
+            "tuangou:0.0.0.1.0.1.0.0.0.0",
+            "tuangou:0.0.0.1.0.1.0.0.0.0.0",
+            "tuangou:0.0.0.1.0.1.0.0.0.0.0.0"
+          ],
+          "labels": [
+            "推荐feed",
+            "团购/本地生活入口",
+            "团购首页",
+            "订单",
+            "订单页",
+            "订单搜索框（团购/外卖订单）",
+            "订单搜索页",
+            "搜索输入框",
+            "搜索提交",
+            "订单搜索结果列表",
+            "订单卡片（商家/商品/金额/状态）",
+            "订单详情页"
+          ],
+          "meets_explicit_entry": true
+        }
+      ],
+      "nonredundant": true
+    }
+  ],
+  "execution_constraints": [
+    "搜索输入框",
+    "订单卡片（商家/商品/金额/状态）"
+  ],
+  "action_token_budget": 13
+}

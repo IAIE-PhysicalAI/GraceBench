@@ -1,0 +1,106 @@
+\section{Experiments}
+\label{sec:experiments}
+\textbf{Our experiments} address three questions: \emph{How do GUI agents fail?} \emph{Do task outcomes adequately characterize execution stability?} Finally, \emph{Do stability metrics capture reproducible agent differences across tasks?}
+After the setup, each subsection answers one question using outcome-stratified statistics, outcome-controlled comparisons, or cross-task replication.
+Table~\ref{tab:main_results} summarizes the main experimental results across agents, instruction conditions, and stability metrics.
+
+\subsection{Experimental Setup}
+\paragraph{Baseline agents.}
+We evaluate representative screenshot-only GUI agents, including GUI-specific models and general-purpose models from the DeepSeek, Gemini, GPT, Qwen, and GLM families, using each model's official prompting and tool-calling setup when available.
+Each model is tested under detailed subgraph-derived instructions and concise user-level goals, with temperature set to 0 and a maximum budget of 15 actions.
+Table~\ref{tab:main_results} contains 3,718 trajectories from eleven completed models, two instruction conditions, and 169 tasks.
+All trajectory-level analyses use this full eleven-model dataset; paired instruction analyses contain 1,859 model--task pairs.
+The two GUI-specific models use 8-bit \texttt{MLX} checkpoints~\citep{apple2026mlx} and were collected on a separate host; their evaluated records are included in every applicable analysis.
+In addition to SR and CR, we report DR, LBR, RSR, ARL, and RA to evaluate GUI-agent execution stability; detailed definitions and aggregation rules are provided in Appendix~\ref{app:metric_details}.
+\begin{table}[t]
+\centering\scriptsize
+\setlength{\tabcolsep}{3pt}
+\renewcommand{\arraystretch}{1.08}
+\caption{Results for all 3,718 trajectories: eleven models, 169 tasks, and two instruction conditions. All rows use the supplied per-trajectory evaluation summaries, preserving the reported SR labels and process scores. Data provenance is detailed in Appendix~\ref{app:diagnostic_ablations}. Rates are decimals; ARL is measured in steps. Within each instruction block, best values are bolded and second-best values are underlined.}
+\label{tab:main_results}
+\resizebox{\linewidth}{!}{%
+\begin{tabular}{@{}llccccccc@{}}
+\toprule
+\multicolumn{9}{@{}l}{\textbf{Detailed instruction}} \\
+\midrule
+Type & Model & SR$\uparrow$ & CR$\uparrow$ & DR$\downarrow$ & LBR$\downarrow$ & RA$\uparrow$ & RSR$\uparrow$ & ARL$\downarrow$ \\
+\midrule
+\multirow{2}{*}{\textit{GUI-specific}} & GUI-Owl-1.5-8B-Instruct & 0.1657 & 0.4403 & 0.3306 & 0.5559 & \underline{0.6603} & \textbf{0.8212} & 1.6877 \\
+ & UI-TARS-1.5-7B & 0.1006 & 0.2956 & 0.5149 & 0.5133 & 0.6017 & 0.7888 & 1.9501 \\
+\midrule
+\multirow{5}{*}{\textit{General open-source}} & DeepSeek-V4.1-Flash & 0.5148 & 0.6099 & 0.1348 & 0.5934 & 0.5602 & 0.6987 & 1.8716 \\
+ & GLM-5.3-Flash & \underline{0.5976} & \underline{0.7304} & \textbf{0.0743} & \underline{0.4470} & 0.5605 & 0.6857 & 1.4583 \\
+ & Qwen3.8-Flash & 0.3254 & 0.4474 & 0.1591 & 0.6606 & 0.5834 & 0.7819 & 1.7755 \\
+ & Qwen3.8-Max & 0.2722 & 0.4389 & 0.2111 & 0.6945 & 0.6017 & 0.7979 & 1.8400 \\
+ & Qwen3.8-27B & 0.2367 & 0.4044 & 0.2286 & 0.7412 & 0.5703 & 0.6976 & 1.5780 \\
+\midrule
+\multirow{4}{*}{\textit{Proprietary}} & GPT-5.6 Sol & \textbf{0.6391} & \textbf{0.7388} & \underline{0.1223} & \textbf{0.3870} & 0.4454 & 0.5645 & 1.7143 \\
+ & GPT-5.5 & 0.5207 & 0.6151 & 0.1855 & 0.4502 & 0.5061 & 0.5928 & \underline{1.4141} \\
+ & Gemini 3.5 Flash & 0.3373 & 0.5428 & 0.1930 & 0.5278 & \textbf{0.6988} & \underline{0.8106} & \textbf{1.3689} \\
+ & Gemini 3.1 Flash Lite & 0.0710 & 0.1799 & 0.3961 & 0.7277 & 0.5238 & 0.7269 & 2.2597 \\
+\midrule
+\multicolumn{9}{@{}l}{\textbf{Concise instruction}} \\
+\midrule
+Type & Model & SR$\uparrow$ & CR$\uparrow$ & DR$\downarrow$ & LBR$\downarrow$ & RA$\uparrow$ & RSR$\uparrow$ & ARL$\downarrow$ \\
+\midrule
+\multirow{2}{*}{\textit{GUI-specific}} & GUI-Owl-1.5-8B-Instruct & 0.2367 & 0.4393 & 0.3807 & 0.5041 & 0.6440 & \underline{0.8296} & 1.9366 \\
+ & UI-TARS-1.5-7B & 0.1538 & 0.3643 & 0.5088 & \underline{0.4572} & 0.6013 & 0.8000 & 1.9740 \\
+\midrule
+\multirow{5}{*}{\textit{General open-source}} & DeepSeek-V4.1-Flash & 0.4142 & 0.5163 & 0.2128 & 0.6107 & 0.6020 & 0.8201 & 1.9388 \\
+ & GLM-5.3-Flash & \underline{0.6272} & \textbf{0.6676} & \textbf{0.1303} & \textbf{0.4289} & 0.5560 & 0.7070 & 1.7027 \\
+ & Qwen3.8-Flash & 0.3787 & 0.5436 & 0.2142 & 0.5508 & \textbf{0.7193} & \textbf{0.8581} & \underline{1.5269} \\
+ & Qwen3.8-Max & 0.3077 & 0.4035 & 0.2154 & 0.7103 & \underline{0.6867} & 0.8087 & \textbf{1.4523} \\
+ & Qwen3.8-27B & 0.1893 & 0.3360 & 0.2907 & 0.7532 & 0.5410 & 0.6835 & 1.6158 \\
+\midrule
+\multirow{4}{*}{\textit{Proprietary}} & GPT-5.6 Sol & \textbf{0.6391} & \underline{0.6261} & \underline{0.1856} & 0.4746 & 0.4525 & 0.5806 & 1.8111 \\
+ & GPT-5.5 & 0.4970 & 0.5224 & 0.2753 & 0.5154 & 0.4881 & 0.5971 & 1.8374 \\
+ & Gemini 3.5 Flash & 0.3077 & 0.5030 & 0.2462 & 0.5201 & 0.6654 & 0.8035 & 1.5971 \\
+ & Gemini 3.1 Flash Lite & 0.1243 & 0.1902 & 0.4650 & 0.7190 & 0.4565 & 0.6150 & 2.2734 \\
+\bottomrule
+\end{tabular}}
+\end{table}
+\subsection{GUI Agents Fail Through Unstable Execution}
+\label{sec:failure_patterns}
+\paragraph{Failure combines incomplete progress with unstable execution.}
+Table~\ref{tab:main_results} shows that GPT-5.6 Sol and GLM-5.3-Flash are the strongest overall agents: GPT-5.6 Sol attains the highest SR in both instruction settings (0.6391), while GLM-5.3-Flash achieves the lowest DR in both settings (0.0743 detailed, 0.1303 concise) and the highest concise CR (0.6676).
+Yet strong outcomes do not imply uniformly stable execution.
+Even GPT-5.6 Sol has the lowest reported RA on its observed recovery opportunities under both instruction settings, showing that high final success can coexist with weak recovery after mistakes.
+Other agents expose different failure profiles: UI-TARS-1.5-7B is dominated by deviation (DR 0.5149 detailed, 0.5088 concise), whereas Qwen3.8-27B shows especially high loop burden (LBR 0.7412 detailed, 0.7532 concise).
+
+\paragraph{Failed executions are less stable throughout the trajectory.}
+Across all 3,718 trajectories, failures have higher DR (0.3067 vs. 0.0889 detailed; 0.3618 vs. 0.1412 concise), higher loop incidence (0.6525 vs. 0.2066; 0.6520 vs. 0.2748), higher LBR after looping begins (0.6390 vs. 0.4257; 0.6142 vs. 0.4840), and lower RA (0.5668 vs. 0.7285; 0.5918 vs. 0.6394).
+Thus task failure is closely associated with sustained off-path and repeated no-progress behavior; the full outcome-stratified comparison is reported in Appendix Table~\ref{tab:outcome_process_comparison}.
+
+\begin{figure}[!t]
+\centering
+\includegraphics[width=\linewidth]{figures/complete_success_stability.pdf}
+\caption{\textbf{Task outcomes hide execution instability.} (a) Mutually exclusive process-pattern proportions among successful trajectories. (b) Exact-CR matched pairs with process gap at least 0.2000; bars distinguish successful and failed pairs, and whiskers show task-cluster 95\% intervals.}
+\label{fig:complete_success}
+\end{figure}
+
+\subsection{Stability Metrics Reveal Differences Beyond Task Outcomes}
+\label{sec:outcome_blindness}
+
+\paragraph{Successful outcomes still contain unstable execution.}
+Although failed trajectories are less stable on average, instability is not confined to unsuccessful runs.
+Among the 1,294 successful trajectories, 51.24\% (663/1,294) contain at least one deviation or loop.
+Under detailed instructions, 36.78\% of successful trajectories contain deviations and 20.66\% contain loops; under concise instructions, the corresponding rates increase to 46.11\% and 27.48\%.
+Figure~\ref{fig:complete_success}(a) separates deviation-only, loop-only, and combined patterns within these successful trajectories.
+Moreover, 126 successful trajectories have zero DR but still contain a loop, showing that even an on-path execution can waste actions through repeated no-progress behavior.
+These results show that successful outcomes can still mask deviations and loops, so final success alone does not establish stable task execution; the outcome relevance of timely recovery after deviation is examined separately in Appendix~\ref{app:recovery_outcome_relevance}.
+
+\paragraph{Equivalent task performance masks substantial stability differences.}
+Success is only the coarsest form of outcome equivalence.
+We therefore compare models executing the same task under the same instruction condition, with identical SR and equal stored CR.
+Among eligible successful pairs, DR, LBR, and RA differ by at least 0.2000 in fractions 0.2305, 0.4158, and 0.5331, respectively.
+Figure~\ref{fig:complete_success}(b) shows that these large process gaps also appear in failed pairs, with RA differing by at least 0.2000 in 0.5956 of exact-CR matched failed pairs.
+Matching sensitivity and partially overlapping metric correlations provide additional support for this distinction (Appendix Figure~\ref{fig:diagnostic_matched_pairs}).
+Thus even matched task outcomes underdetermine both the degree and the form of execution instability.
+
+\subsection{Stability Metrics Capture Consistent Agent Differences}
+\label{sec:model_consistency}
+\paragraph{Model behavior profiles persist across tasks.}
+We test whether process metrics capture reproducible model behavior by repeatedly splitting the 169 tasks into stratified halves, ranking all eleven models by each metric on each half, and measuring rank agreement with Spearman $\rho$.
+The strongest consistency appears for DR and LBR: detailed-instruction rankings reach \(\rho=0.9516\) and \(0.9284\), while concise-instruction rankings remain high at \(\rho=0.9228\) and \(0.8381\).
+RSR is also stable across splits (\(\rho=0.8100\) detailed; \(0.8269\) concise), whereas ARL is weaker (\(\rho\approx0.58\)) and RA is condition-dependent.
+All metric--condition correlations remain significant after Bonferroni correction (\(p<0.05\)); the full table and permutation details are reported in Appendix Table~\ref{tab:model_consistency}.

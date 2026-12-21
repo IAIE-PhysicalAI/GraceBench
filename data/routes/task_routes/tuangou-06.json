@@ -1,0 +1,135 @@
+{
+  "run_id": "tuangou-06",
+  "scenario": "tuangou",
+  "task_number": 6,
+  "instruction": "我想在酒店民宿选择城市{上海}、{明日}入住、{后日}离店，再进入{结果中第1家可见且可查看详情的酒店}",
+  "raw_witness_count": 1,
+  "goal_route_count": 1,
+  "instruction_route_count": 1,
+  "goal_nonredundant_route_count": 1,
+  "instruction_nonredundant_route_count": 1,
+  "goal_routes": [
+    {
+      "route_signature": [
+        [
+          "page",
+          "creation:0"
+        ],
+        [
+          "action",
+          "团购/本地生活入口"
+        ],
+        [
+          "page",
+          "tuangou:0.0.0"
+        ],
+        [
+          "action",
+          "酒店民宿"
+        ],
+        [
+          "page",
+          "tuangou:0.0.0.4.0"
+        ],
+        [
+          "action",
+          "城市选择"
+        ],
+        [
+          "page",
+          "tuangou:0.0.0.4.0.1.0"
+        ],
+        [
+          "action",
+          "选择当前/热门城市"
+        ],
+        [
+          "page",
+          "tuangou:0.0.0.4.0.1.0.0.0"
+        ],
+        [
+          "action",
+          "入住/离店日期选择"
+        ],
+        [
+          "page",
+          "tuangou:0.0.0.4.0.1.0.0.0.0.0"
+        ],
+        [
+          "action",
+          "选择明日入住后日离店"
+        ],
+        [
+          "page",
+          "tuangou:0.0.0.4.0.1.0.0.0.0.0.0.0"
+        ],
+        [
+          "action",
+          "酒店查询按钮"
+        ],
+        [
+          "page",
+          "tuangou:0.0.0.4.0.1.0.0.0.0.0.0.0.0.0"
+        ],
+        [
+          "action",
+          "酒店列表卡"
+        ],
+        [
+          "page",
+          "tuangou:0.0.0.4.0.1.0.0.0.0.0.0.0.0.0.0.0"
+        ]
+      ],
+      "witnesses": [
+        {
+          "node_ids": [
+            "creation:0",
+            "@douyin:entry:tuangou",
+            "tuangou:0.0.0",
+            "tuangou:0.0.0.4",
+            "tuangou:0.0.0.4.0",
+            "tuangou:0.0.0.4.0.1",
+            "tuangou:0.0.0.4.0.1.0",
+            "tuangou:0.0.0.4.0.1.0.0",
+            "tuangou:0.0.0.4.0.1.0.0.0",
+            "tuangou:0.0.0.4.0.1.0.0.0.0",
+            "tuangou:0.0.0.4.0.1.0.0.0.0.0",
+            "tuangou:0.0.0.4.0.1.0.0.0.0.0.0",
+            "tuangou:0.0.0.4.0.1.0.0.0.0.0.0.0",
+            "tuangou:0.0.0.4.0.1.0.0.0.0.0.0.0.0",
+            "tuangou:0.0.0.4.0.1.0.0.0.0.0.0.0.0.0",
+            "tuangou:0.0.0.4.0.1.0.0.0.0.0.0.0.0.0.0",
+            "tuangou:0.0.0.4.0.1.0.0.0.0.0.0.0.0.0.0.0"
+          ],
+          "labels": [
+            "推荐feed",
+            "团购/本地生活入口",
+            "团购首页",
+            "酒店民宿",
+            "酒店民宿列表页",
+            "城市选择",
+            "城市选择页",
+            "选择当前/热门城市",
+            "酒店民宿列表页",
+            "入住/离店日期选择",
+            "日期选择面板",
+            "选择明日入住后日离店",
+            "日期已选列表页",
+            "酒店查询按钮",
+            "酒店搜索结果列表页",
+            "酒店列表卡",
+            "酒店详情页"
+          ],
+          "meets_explicit_entry": true
+        }
+      ],
+      "nonredundant": true
+    }
+  ],
+  "execution_constraints": [
+    "选择当前/热门城市",
+    "选择明日入住后日离店",
+    "酒店列表卡"
+  ],
+  "action_token_budget": 14
+}

@@ -1,0 +1,65 @@
+{
+  "run_id": "xiaohongshu-10",
+  "scenario": "xiaohongshu",
+  "task_number": 10,
+  "instruction": "我想打开{发现页第1篇评论入口可见笔记}并上滑查看更多评论",
+  "raw_witness_count": 1,
+  "goal_route_count": 1,
+  "instruction_route_count": 1,
+  "goal_nonredundant_route_count": 1,
+  "instruction_nonredundant_route_count": 1,
+  "goal_routes": [
+    {
+      "route_signature": [
+        [
+          "page",
+          "xiaohongshu:0.1"
+        ],
+        [
+          "action",
+          "发现首页笔记卡"
+        ],
+        [
+          "page",
+          "xiaohongshu:0.1.0.0"
+        ],
+        [
+          "action",
+          "评论入口"
+        ],
+        [
+          "page",
+          "xiaohongshu:0.1.0.0.0.0"
+        ]
+      ],
+      "witnesses": [
+        {
+          "node_ids": [
+            "xiaohongshu:0",
+            "xiaohongshu:0.1",
+            "xiaohongshu:0.1.0",
+            "xiaohongshu:0.1.0.0",
+            "xiaohongshu:0.1.0.0.0",
+            "xiaohongshu:0.1.0.0.0.0",
+            "xiaohongshu:0.1.0.0.0.0.0",
+            "xiaohongshu:0.1.0.0.0.0.0.0"
+          ],
+          "labels": [
+            "小红书核心交互链路图",
+            "小红书首页推荐流",
+            "发现首页笔记卡",
+            "笔记详情页",
+            "评论入口",
+            "评论区列表",
+            "上滑评论列表",
+            "评论列表下滑后状态"
+          ],
+          "meets_explicit_entry": true
+        }
+      ],
+      "nonredundant": true
+    }
+  ],
+  "execution_constraints": [],
+  "action_token_budget": 14
+}

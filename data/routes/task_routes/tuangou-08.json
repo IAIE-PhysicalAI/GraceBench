@@ -1,0 +1,111 @@
+{
+  "run_id": "tuangou-08",
+  "scenario": "tuangou",
+  "task_number": 8,
+  "instruction": "我想在休闲娱乐选择{分类栏中第1个非默认类目}，按{距离最近}排序并进入{排序后第1家可见商户}",
+  "raw_witness_count": 1,
+  "goal_route_count": 1,
+  "instruction_route_count": 1,
+  "goal_nonredundant_route_count": 1,
+  "instruction_nonredundant_route_count": 1,
+  "goal_routes": [
+    {
+      "route_signature": [
+        [
+          "page",
+          "creation:0"
+        ],
+        [
+          "action",
+          "团购/本地生活入口"
+        ],
+        [
+          "page",
+          "tuangou:0.0.0"
+        ],
+        [
+          "action",
+          "休闲娱乐"
+        ],
+        [
+          "page",
+          "tuangou:0.0.0.5.0"
+        ],
+        [
+          "action",
+          "休闲娱乐类目入口"
+        ],
+        [
+          "page",
+          "tuangou:0.0.0.5.0.3.0"
+        ],
+        [
+          "action",
+          "排序筛选"
+        ],
+        [
+          "page",
+          "tuangou:0.0.0.5.0.3.0.0.0"
+        ],
+        [
+          "action",
+          "选择距离最近"
+        ],
+        [
+          "page",
+          "tuangou:0.0.0.5.0.3.0.0.0.0.0"
+        ],
+        [
+          "action",
+          "商家列表卡"
+        ],
+        [
+          "page",
+          "tuangou:0.0.0.5.0.3.0.0.0.0.0.0.0"
+        ]
+      ],
+      "witnesses": [
+        {
+          "node_ids": [
+            "creation:0",
+            "@douyin:entry:tuangou",
+            "tuangou:0.0.0",
+            "tuangou:0.0.0.5",
+            "tuangou:0.0.0.5.0",
+            "tuangou:0.0.0.5.0.3",
+            "tuangou:0.0.0.5.0.3.0",
+            "tuangou:0.0.0.5.0.3.0.0",
+            "tuangou:0.0.0.5.0.3.0.0.0",
+            "tuangou:0.0.0.5.0.3.0.0.0.0",
+            "tuangou:0.0.0.5.0.3.0.0.0.0.0",
+            "tuangou:0.0.0.5.0.3.0.0.0.0.0.0",
+            "tuangou:0.0.0.5.0.3.0.0.0.0.0.0.0"
+          ],
+          "labels": [
+            "推荐feed",
+            "团购/本地生活入口",
+            "团购首页",
+            "休闲娱乐",
+            "休闲娱乐列表页",
+            "休闲娱乐类目入口",
+            "休闲娱乐类目切换态",
+            "排序筛选",
+            "排序筛选面板",
+            "选择距离最近",
+            "排序后商家列表",
+            "商家列表卡",
+            "店铺页"
+          ],
+          "meets_explicit_entry": true
+        }
+      ],
+      "nonredundant": true
+    }
+  ],
+  "execution_constraints": [
+    "休闲娱乐类目入口",
+    "选择距离最近",
+    "商家列表卡"
+  ],
+  "action_token_budget": 14
+}

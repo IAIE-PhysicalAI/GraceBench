@@ -1,0 +1,99 @@
+{
+  "run_id": "tiktok-06",
+  "scenario": "tiktok",
+  "task_number": 6,
+  "instruction": "I want to first swipe up the For You feed, open the profile of {the first author in the For You feed whose profile can be opened}, play {the first playable video on the author's profile}, enter the sound detail via the music disc, swipe up, and open {the first playable video in the sound detail}, swiping {2 times} in total",
+  "raw_witness_count": 1,
+  "goal_route_count": 1,
+  "instruction_route_count": 1,
+  "goal_nonredundant_route_count": 1,
+  "instruction_nonredundant_route_count": 1,
+  "goal_routes": [
+    {
+      "route_signature": [
+        [
+          "action",
+          "上滑切换视频"
+        ],
+        [
+          "page",
+          "tiktok:0.1.0"
+        ],
+        [
+          "action",
+          "作者头像"
+        ],
+        [
+          "page",
+          "tiktok:0.1.0.3.0"
+        ],
+        [
+          "action",
+          "作品视频卡"
+        ],
+        [
+          "page",
+          "tiktok:0.1.0.3.0.0.0"
+        ],
+        [
+          "action",
+          "音乐唱片"
+        ],
+        [
+          "page",
+          "tiktok:0.1.0.3.0.0.0.4.0"
+        ],
+        [
+          "action",
+          "声音视频卡"
+        ],
+        [
+          "page",
+          "tiktok:0.1.0.3.0.0.0.4.0.1.0.0.0"
+        ]
+      ],
+      "witnesses": [
+        {
+          "node_ids": [
+            "tiktok:0",
+            "tiktok:0.1",
+            "tiktok:0.1.0",
+            "tiktok:0.1.0.3",
+            "tiktok:0.1.0.3.0",
+            "tiktok:0.1.0.3.0.0",
+            "tiktok:0.1.0.3.0.0.0",
+            "tiktok:0.1.0.3.0.0.0.4",
+            "tiktok:0.1.0.3.0.0.0.4.0",
+            "tiktok:0.1.0.3.0.0.0.4.0.1",
+            "tiktok:0.1.0.3.0.0.0.4.0.1.0",
+            "tiktok:0.1.0.3.0.0.0.4.0.1.0.0",
+            "tiktok:0.1.0.3.0.0.0.4.0.1.0.0.0"
+          ],
+          "labels": [
+            "TikTok核心交互链路图",
+            "上滑切换视频",
+            "下一条推荐视频",
+            "作者头像",
+            "作者主页",
+            "作品视频卡",
+            "作者作品播放页",
+            "音乐唱片",
+            "声音详情页",
+            "上滑声音视频列表",
+            "声音视频列表下滑后状态",
+            "声音视频卡",
+            "同声音视频播放页"
+          ],
+          "meets_explicit_entry": true
+        }
+      ],
+      "nonredundant": true
+    }
+  ],
+  "execution_constraints": [
+    "作者头像",
+    "作品视频卡",
+    "声音视频卡"
+  ],
+  "action_token_budget": 14
+}

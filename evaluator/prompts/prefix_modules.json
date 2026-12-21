@@ -1,0 +1,19 @@
+{
+  "step_mapping": [
+    "Core Invariants",
+    "Evidence Priority",
+    "Ordered Mapping",
+    "Behavior Vocabulary",
+    "Video Causality Rules",
+    "Deterministic Harness Guards"
+  ],
+  "terminal_review": [
+    "Evidence Priority",
+    "Deterministic Harness Guards",
+    "Final Review"
+  ],
+  "loop_review": [
+    "Final Review",
+    "Metric Contract"
+  ]
+}

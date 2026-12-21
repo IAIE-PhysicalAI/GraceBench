@@ -1,0 +1,63 @@
+{
+  "run_id": "tiktok-07",
+  "scenario": "tiktok",
+  "task_number": 7,
+  "instruction": "I want to swipe up to {the next For You video after swiping up}, open the comments, and keep swiping up the comments list {3 times} to see more content",
+  "raw_witness_count": 1,
+  "goal_route_count": 1,
+  "instruction_route_count": 1,
+  "goal_nonredundant_route_count": 1,
+  "instruction_nonredundant_route_count": 1,
+  "goal_routes": [
+    {
+      "route_signature": [
+        [
+          "action",
+          "上滑切换视频"
+        ],
+        [
+          "page",
+          "tiktok:0.1.0"
+        ],
+        [
+          "action",
+          "评论按钮"
+        ],
+        [
+          "page",
+          "tiktok:0.1.0.2.0"
+        ]
+      ],
+      "witnesses": [
+        {
+          "node_ids": [
+            "tiktok:0",
+            "tiktok:0.1",
+            "tiktok:0.1.0",
+            "tiktok:0.1.0.2",
+            "tiktok:0.1.0.2.0",
+            "tiktok:0.1.0.2.0.0",
+            "tiktok:0.1.0.2.0.0.0",
+            "tiktok:0.1.0.2.0.0.0.0",
+            "tiktok:0.1.0.2.0.0.0.0.0"
+          ],
+          "labels": [
+            "TikTok核心交互链路图",
+            "上滑切换视频",
+            "下一条推荐视频",
+            "评论按钮",
+            "Feed评论面板",
+            "上滑评论列表",
+            "评论列表下滑后状态",
+            "继续上滑评论列表",
+            "评论列表更多内容态"
+          ],
+          "meets_explicit_entry": true
+        }
+      ],
+      "nonredundant": true
+    }
+  ],
+  "execution_constraints": [],
+  "action_token_budget": 14
+}

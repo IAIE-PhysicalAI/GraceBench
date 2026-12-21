@@ -1,0 +1,49 @@
+{
+  "run_id": "qishui_music-12",
+  "scenario": "qishui_music",
+  "task_number": 12,
+  "instruction": "我想从汽水音乐发现播放首页切换到我的 tab，进入我的页面",
+  "raw_witness_count": 1,
+  "goal_route_count": 1,
+  "instruction_route_count": 1,
+  "goal_nonredundant_route_count": 1,
+  "instruction_nonredundant_route_count": 1,
+  "goal_routes": [
+    {
+      "route_signature": [
+        [
+          "page",
+          "qishui_music:0.1"
+        ],
+        [
+          "action",
+          "我的tab"
+        ],
+        [
+          "page",
+          "qishui_music:0.1.17.0"
+        ]
+      ],
+      "witnesses": [
+        {
+          "node_ids": [
+            "qishui_music:0",
+            "qishui_music:0.1",
+            "qishui_music:0.1.17",
+            "qishui_music:0.1.17.0"
+          ],
+          "labels": [
+            "汽水音乐核心交互链路图",
+            "发现播放首页",
+            "我的tab",
+            "我的页"
+          ],
+          "meets_explicit_entry": true
+        }
+      ],
+      "nonredundant": true
+    }
+  ],
+  "execution_constraints": [],
+  "action_token_budget": 14
+}

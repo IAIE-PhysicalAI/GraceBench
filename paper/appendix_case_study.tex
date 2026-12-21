@@ -1,0 +1,64 @@
+\section{Case Study: Diagnosing Instability Beyond Completion}
+\label{app:case_study}
+
+We examine a successful Douyin video-editing run (\texttt{creation-13}, GPT-5.6 Sol, detailed instruction) to illustrate sensitivity to an off-task branch not localized by completion or scalar trajectory summaries.
+The task requires selecting the first available video, applying the first available timeline effect, and stopping with its effect track visible.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\linewidth]{figures/creation13_case_study.pdf}
+\caption{\small \textbf{A completed task with an intervening off-task branch.}
+After the initial navigation and video selection (A1--A4), panels A5--A11 show pre-action observations with recorded click positions; their labels describe the ensuing actions. A12 shows the final state.
+A6--A7 use sidebar special effects; A8 returns to the timeline editor, where A9--A11 complete the required effect operation.
+Gold boxes highlight an extra visual effect in a separate inspection of the frames; teal marks the required track.
+Dashed edges denote the unexecuted direct route. The A7 self-edge is one action, not a detected loop.}
+\label{fig:creation13_case_study}
+\end{figure}
+
+\clearpage
+\paragraph{Recorded labels and scores.}
+The execution contains 11 physical actions and a final \texttt{COMPLETE} claim, excluded from action denominators.
+Its physical-action labels are
+\[
+\underbrace{P\,P\,P\,P\,P}_{\mathrm{A1\text{--}A5}}
+\ \underbrace{D\,D}_{\mathrm{A6\text{--}A7}}
+\ \underbrace{R}_{\mathrm{A8}}
+\ \underbrace{P\,P\,P}_{\mathrm{A9\text{--}A11}},
+\]
+where $P$, $D$, and $R$ denote \diaglabel{on\ path}, \diaglabel{deviation}, and \diaglabel{recovery}.
+All six required transitions are completed: $SR=CR=1$, yet $DR=2/11=0.1818$.
+The single deviation episode closes at A8, giving $RSR=1$, $ARL=8-6=2$, and $RA=1/2=0.5$.
+No loop is detected, so LBR is not applicable.
+We retain the recorded labels and scores; the case is an illustration, not an estimate of comparative detection accuracy.
+
+\begin{table}[H]
+\centering\small
+\setlength{\tabcolsep}{3pt}
+\renewcommand{\arraystretch}{1.13}
+\caption{\textbf{What each output resolves in this run.} Completion and repetition summaries do not encode an action's task-conditioned role.}
+\label{tab:case_diagnostic_information}
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{0.22\linewidth}>{\raggedright\arraybackslash}p{0.31\linewidth}>{\raggedright\arraybackslash}p{0.43\linewidth}@{}}
+\toprule
+Signal / value & Information retained & Not resolved by this output \\
+\midrule
+Completion\newline $SR=1$; $CR=6/6$ & Every required transition is attained. & Off-task actions between attained milestones, such as A6--A7. \\
+Excess steps\newline $11-8=+3$ & Cost above the normalized reference. & The gap neither identifies A6--A7 nor explains the useful return at A8. \\
+Similar frames\newline $1/11$ (9.1\%) & A10 is similar to A9. & A6 is off task but not flagged; A10 is productive despite similarity. \\
+Page revisits\newline $3/11$ (27.3\%) & A7, A10, and A11 revisit page types. & Revisited pages mix deviation (A7) and progress (A10--A11); A6 is new. \\
+GraceBench labels & A6--A7: deviation; A8: recovery; A9--A11: on path. & Residual changes and internal causes require examination of the associated evidence. \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\paragraph{Comparison with summary metrics.}
+Table~\ref{tab:case_diagnostic_information} contrasts completion-based process signals~\citep{chai2026a3androidagentarena,chen2025spabenchcomprehensivebenchmarksmartphone,yang2025probenchbenchmarkingguiagents} with cost and recurrence statistics.
+Completion omits intervening deviations; extra steps do not distinguish detours from useful returns; repeated states need not indicate wasted actions.
+The eight-step reference excludes cold start.
+Frame repetition uses settled post-action frames with the top 4\% removed and 64-bit dHash distance $\leq4$; page grouping ignores animation, effect selection, and track contents.
+These summaries describe this run, not reruns of the cited evaluators.
+
+\paragraph{Diagnosis and implications.}
+Task-conditioned alignment identifies A6's use of sidebar effects in place of the required timeline tool.
+Together with recovery at A8 and subsequent completion, this points to entry selection and output verification as concrete improvement targets.
+Frame inspection also shows an extra effect persisting after recovery (Figure~\ref{fig:creation13_case_study}), motivating checks of changes introduced during detours.
+Labels flag where such risks warrant review; they do not automatically identify side effects or establish internal causes, irreversibility, or intervention benefits.

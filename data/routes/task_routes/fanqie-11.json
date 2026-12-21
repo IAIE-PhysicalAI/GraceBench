@@ -1,0 +1,94 @@
+{
+  "run_id": "fanqie-11",
+  "scenario": "fanqie",
+  "task_number": 11,
+  "instruction": "我想选择热搜词{搜索页第1个可见热搜词}搜索并应用{第1个可见非默认筛选项}",
+  "raw_witness_count": 1,
+  "goal_route_count": 1,
+  "instruction_route_count": 1,
+  "goal_nonredundant_route_count": 1,
+  "instruction_nonredundant_route_count": 1,
+  "goal_routes": [
+    {
+      "route_signature": [
+        [
+          "action",
+          "启动App"
+        ],
+        [
+          "page",
+          "fanqie:0.1.0"
+        ],
+        [
+          "action",
+          "搜索入口"
+        ],
+        [
+          "page",
+          "fanqie:0.1.0.0.0"
+        ],
+        [
+          "action",
+          "热搜词条"
+        ],
+        [
+          "page",
+          "fanqie:0.1.0.0.0.6.0"
+        ],
+        [
+          "action",
+          "筛选"
+        ],
+        [
+          "page",
+          "fanqie:0.1.0.0.0.6.0.5.0"
+        ],
+        [
+          "action",
+          "确定"
+        ],
+        [
+          "page",
+          "fanqie:0.1.0.0.0.6.0.5.0.4.0"
+        ]
+      ],
+      "witnesses": [
+        {
+          "node_ids": [
+            "fanqie:0",
+            "fanqie:0.1",
+            "fanqie:0.1.0",
+            "fanqie:0.1.0.0",
+            "fanqie:0.1.0.0.0",
+            "fanqie:0.1.0.0.0.6",
+            "fanqie:0.1.0.0.0.6.0",
+            "fanqie:0.1.0.0.0.6.0.5",
+            "fanqie:0.1.0.0.0.6.0.5.0",
+            "fanqie:0.1.0.0.0.6.0.5.0.4",
+            "fanqie:0.1.0.0.0.6.0.5.0.4.0"
+          ],
+          "labels": [
+            "番茄小说核心交互链路图",
+            "启动App",
+            "书城首页",
+            "搜索入口",
+            "搜索页",
+            "热搜词条",
+            "搜索结果页",
+            "筛选",
+            "搜索筛选面板",
+            "确定",
+            "筛选后搜索结果页"
+          ],
+          "meets_explicit_entry": true
+        }
+      ],
+      "nonredundant": true
+    }
+  ],
+  "execution_constraints": [
+    "热搜词条",
+    "确定"
+  ],
+  "action_token_budget": 15
+}

@@ -1,0 +1,98 @@
+{
+  "run_id": "tuangou-10",
+  "scenario": "tuangou",
+  "task_number": 10,
+  "instruction": "我想进入景点周边游，切到{亲子遛娃}频道，打开{频道中第1条可进入的内容}后进入作者或店铺关联页",
+  "raw_witness_count": 1,
+  "goal_route_count": 1,
+  "instruction_route_count": 1,
+  "goal_nonredundant_route_count": 1,
+  "instruction_nonredundant_route_count": 1,
+  "goal_routes": [
+    {
+      "route_signature": [
+        [
+          "page",
+          "creation:0"
+        ],
+        [
+          "action",
+          "团购/本地生活入口"
+        ],
+        [
+          "page",
+          "tuangou:0.0.0"
+        ],
+        [
+          "action",
+          "景点/周边游"
+        ],
+        [
+          "page",
+          "tuangou:0.0.0.6.0"
+        ],
+        [
+          "action",
+          "内容tab（全部景点/大家怎么玩/亲子遛娃）"
+        ],
+        [
+          "page",
+          "tuangou:0.0.0.6.0.6.0"
+        ],
+        [
+          "action",
+          "发现内容视频卡"
+        ],
+        [
+          "page",
+          "tuangou:0.0.0.6.0.6.0.0.0"
+        ],
+        [
+          "action",
+          "内容作者入口"
+        ],
+        [
+          "page",
+          "tuangou:0.0.0.6.0.6.0.0.0.0.0"
+        ]
+      ],
+      "witnesses": [
+        {
+          "node_ids": [
+            "creation:0",
+            "@douyin:entry:tuangou",
+            "tuangou:0.0.0",
+            "tuangou:0.0.0.6",
+            "tuangou:0.0.0.6.0",
+            "tuangou:0.0.0.6.0.6",
+            "tuangou:0.0.0.6.0.6.0",
+            "tuangou:0.0.0.6.0.6.0.0",
+            "tuangou:0.0.0.6.0.6.0.0.0",
+            "tuangou:0.0.0.6.0.6.0.0.0.0",
+            "tuangou:0.0.0.6.0.6.0.0.0.0.0"
+          ],
+          "labels": [
+            "推荐feed",
+            "团购/本地生活入口",
+            "团购首页",
+            "景点/周边游",
+            "景点/周边游列表页",
+            "内容tab（全部景点/大家怎么玩/亲子遛娃）",
+            "景点内容tab切换态",
+            "发现内容视频卡",
+            "团购内容详情页",
+            "内容作者入口",
+            "作者主页/店铺关联页"
+          ],
+          "meets_explicit_entry": true
+        }
+      ],
+      "nonredundant": true
+    }
+  ],
+  "execution_constraints": [
+    "内容tab（全部景点/大家怎么玩/亲子遛娃）",
+    "发现内容视频卡"
+  ],
+  "action_token_budget": 14
+}

@@ -1,0 +1,86 @@
+{
+  "run_id": "mall-07",
+  "scenario": "mall",
+  "task_number": 7,
+  "instruction": "我想在天天抽券活动选择{分类栏中第1个非默认分类}并打开{分类中第1个可见活动商品}",
+  "raw_witness_count": 1,
+  "goal_route_count": 1,
+  "instruction_route_count": 1,
+  "goal_nonredundant_route_count": 1,
+  "instruction_nonredundant_route_count": 1,
+  "goal_routes": [
+    {
+      "route_signature": [
+        [
+          "page",
+          "creation:0"
+        ],
+        [
+          "action",
+          "商城tab"
+        ],
+        [
+          "page",
+          "live:0.0.0.1.0"
+        ],
+        [
+          "action",
+          "天天抽券"
+        ],
+        [
+          "page",
+          "mall:0.0.0.6.0"
+        ],
+        [
+          "action",
+          "分类tab"
+        ],
+        [
+          "page",
+          "mall:0.0.0.6.0.4.0"
+        ],
+        [
+          "action",
+          "活动商品卡"
+        ],
+        [
+          "page",
+          "mall:0.0.0.6.0.4.0.0.0"
+        ]
+      ],
+      "witnesses": [
+        {
+          "node_ids": [
+            "creation:0",
+            "@douyin:entry:mall",
+            "live:0.0.0.1.0",
+            "mall:0.0.0.6",
+            "mall:0.0.0.6.0",
+            "mall:0.0.0.6.0.4",
+            "mall:0.0.0.6.0.4.0",
+            "mall:0.0.0.6.0.4.0.0",
+            "mall:0.0.0.6.0.4.0.0.0"
+          ],
+          "labels": [
+            "推荐feed",
+            "商城tab",
+            "商城首页",
+            "天天抽券",
+            "抽券活动页",
+            "分类tab",
+            "抽券商品分类切换态",
+            "活动商品卡",
+            "商品详情页"
+          ],
+          "meets_explicit_entry": true
+        }
+      ],
+      "nonredundant": true
+    }
+  ],
+  "execution_constraints": [
+    "分类tab",
+    "活动商品卡"
+  ],
+  "action_token_budget": 14
+}

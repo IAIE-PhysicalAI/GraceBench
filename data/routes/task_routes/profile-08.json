@@ -1,0 +1,166 @@
+{
+  "run_id": "profile-08",
+  "scenario": "profile",
+  "task_number": 8,
+  "instruction": "我想从个人主页更多菜单进入客服，在{账号功能}分类打开{分类中的最后1个问题}",
+  "raw_witness_count": 2,
+  "goal_route_count": 2,
+  "instruction_route_count": 1,
+  "goal_nonredundant_route_count": 2,
+  "instruction_nonredundant_route_count": 1,
+  "goal_routes": [
+    {
+      "route_signature": [
+        [
+          "page",
+          "creation:0"
+        ],
+        [
+          "action",
+          "打开主页侧边栏"
+        ],
+        [
+          "page",
+          "home_sidebar:0.0.0"
+        ],
+        [
+          "action",
+          "更多功能"
+        ],
+        [
+          "page",
+          "home_sidebar:0.0.0.20.0"
+        ],
+        [
+          "action",
+          "我的客服"
+        ],
+        [
+          "page",
+          "home_sidebar:0.0.0.20.0.6.0"
+        ],
+        [
+          "action",
+          "常见问题账号功能tab"
+        ],
+        [
+          "action",
+          "点击最后一个常见问题"
+        ],
+        [
+          "page",
+          "profile:0.0.0.3.0.9.0.0.0.0"
+        ]
+      ],
+      "witnesses": [
+        {
+          "node_ids": [
+            "creation:0",
+            "@douyin:entry:home_sidebar",
+            "home_sidebar:0.0.0",
+            "home_sidebar:0.0.0.20",
+            "home_sidebar:0.0.0.20.0",
+            "home_sidebar:0.0.0.20.0.6",
+            "home_sidebar:0.0.0.20.0.6.0",
+            "profile:0.0.0.3.0.9.0.0",
+            "profile:0.0.0.3.0.9.0.0.0",
+            "profile:0.0.0.3.0.9.0.0.0.0"
+          ],
+          "labels": [
+            "推荐feed",
+            "打开主页侧边栏",
+            "主页侧边栏",
+            "更多功能",
+            "更多功能区",
+            "我的客服",
+            "客服页（待探索）",
+            "常见问题账号功能tab",
+            "点击最后一个常见问题",
+            "常见问题答案详情页"
+          ],
+          "meets_explicit_entry": false
+        }
+      ],
+      "nonredundant": true
+    },
+    {
+      "route_signature": [
+        [
+          "page",
+          "creation:0"
+        ],
+        [
+          "action",
+          "底部我tab"
+        ],
+        [
+          "page",
+          "profile:0.0.0"
+        ],
+        [
+          "action",
+          "更多菜单"
+        ],
+        [
+          "page",
+          "profile:0.0.0.3.0"
+        ],
+        [
+          "action",
+          "我的客服"
+        ],
+        [
+          "page",
+          "home_sidebar:0.0.0.20.0.6.0"
+        ],
+        [
+          "action",
+          "常见问题账号功能tab"
+        ],
+        [
+          "action",
+          "点击最后一个常见问题"
+        ],
+        [
+          "page",
+          "profile:0.0.0.3.0.9.0.0.0.0"
+        ]
+      ],
+      "witnesses": [
+        {
+          "node_ids": [
+            "creation:0",
+            "@douyin:entry:profile",
+            "profile:0.0.0",
+            "profile:0.0.0.3",
+            "profile:0.0.0.3.0",
+            "profile:0.0.0.3.0.9",
+            "home_sidebar:0.0.0.20.0.6.0",
+            "profile:0.0.0.3.0.9.0.0",
+            "profile:0.0.0.3.0.9.0.0.0",
+            "profile:0.0.0.3.0.9.0.0.0.0"
+          ],
+          "labels": [
+            "推荐feed",
+            "底部我tab",
+            "个人主页",
+            "更多菜单",
+            "个人主页更多菜单页",
+            "我的客服",
+            "客服页（待探索）",
+            "常见问题账号功能tab",
+            "点击最后一个常见问题",
+            "常见问题答案详情页"
+          ],
+          "meets_explicit_entry": true
+        }
+      ],
+      "nonredundant": true
+    }
+  ],
+  "execution_constraints": [
+    "常见问题账号功能tab",
+    "点击最后一个常见问题"
+  ],
+  "action_token_budget": 14
+}

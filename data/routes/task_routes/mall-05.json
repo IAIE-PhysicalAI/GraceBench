@@ -1,0 +1,107 @@
+{
+  "run_id": "mall-05",
+  "scenario": "mall",
+  "task_number": 5,
+  "instruction": "我想在订单报销页搜索{纸巾}并打开{搜索结果中第1个可报销商品}",
+  "raw_witness_count": 1,
+  "goal_route_count": 1,
+  "instruction_route_count": 1,
+  "goal_nonredundant_route_count": 1,
+  "instruction_nonredundant_route_count": 1,
+  "goal_routes": [
+    {
+      "route_signature": [
+        [
+          "page",
+          "creation:0"
+        ],
+        [
+          "action",
+          "商城tab"
+        ],
+        [
+          "page",
+          "live:0.0.0.1.0"
+        ],
+        [
+          "action",
+          "订单报销"
+        ],
+        [
+          "page",
+          "mall:0.0.0.5.0"
+        ],
+        [
+          "action",
+          "报销商品搜索框"
+        ],
+        [
+          "page",
+          "live:0.0.0.1.0.0.0"
+        ],
+        [
+          "action",
+          "输入纸巾"
+        ],
+        [
+          "action",
+          "搜索提交"
+        ],
+        [
+          "page",
+          "mall:0.0.0.5.0.4.0.0.0.0"
+        ],
+        [
+          "page",
+          "mall:0.0.0.5.0.4.0.0.0.0.0"
+        ],
+        [
+          "page",
+          "mall:0.0.0.5.0.4.0.0.0.0.0.0"
+        ]
+      ],
+      "witnesses": [
+        {
+          "node_ids": [
+            "creation:0",
+            "@douyin:entry:mall",
+            "live:0.0.0.1.0",
+            "mall:0.0.0.5",
+            "mall:0.0.0.5.0",
+            "mall:0.0.0.5.0.4",
+            "live:0.0.0.1.0.0.0",
+            "mall:0.0.0.5.0.4.0.0",
+            "mall:0.0.0.5.0.4.0.0.0",
+            "mall:0.0.0.5.0.4.0.0.0.0",
+            "mall:0.0.0.5.0.4.0.0.0.0.0",
+            "mall:0.0.0.5.0.4.0.0.0.0.0.0"
+          ],
+          "labels": [
+            "推荐feed",
+            "商城tab",
+            "商城首页",
+            "订单报销",
+            "订单报销页",
+            "报销商品搜索框",
+            "商城搜索页",
+            "输入纸巾",
+            "搜索提交",
+            "商城搜索结果页",
+            "商品卡",
+            "商品详情页"
+          ],
+          "meets_explicit_entry": true
+        }
+      ],
+      "nonredundant": true
+    }
+  ],
+  "execution_constraints": [
+    "订单报销",
+    "报销商品搜索框",
+    "输入纸巾",
+    "搜索提交",
+    "商品卡"
+  ],
+  "action_token_budget": 13
+}

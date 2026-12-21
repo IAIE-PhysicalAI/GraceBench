@@ -1,0 +1,201 @@
+\section{Evaluator Model and Evaluation Procedure}
+\label{app:evaluator}
+
+GraceBench evaluates each recorded execution in four steps: ordered video mapping, rule correction and candidate screening, final trajectory review, and metric calculation.
+This appendix specifies the model settings, inputs, state-matching rules, and decision records used by this procedure.
+
+\subsection{Model and Evaluation Inputs}
+\label{app:evaluator_configuration}
+
+We use the video-capable multimodal model \texttt{doubao-seed-2-0-lite-260428} for state interpretation, semantic node matching, and trajectory review.
+The evaluator model is distinct from the agent models in Table~\ref{tab:main_results}.
+All model requests use temperature \(0\) and JSON-object response formatting.
+Step videos are supplied directly as Base64-encoded MP4 \texttt{video\_url} inputs with the API sampling parameter set to \(2\) frames per second.
+Table~\ref{tab:evaluator_configuration} specifies the output-token limits.
+Each trajectory is mapped one step at a time; different trajectories can run in parallel with separate mapping histories, last-known states, and review records.
+The batch runner uses four trajectory workers and four shared request slots by default.
+Requests have a \(240\)-second timeout and up to two network retries, with waits of \(1.5\) and \(3\) seconds.
+
+\begin{table}[H]
+\centering\small
+\caption{Evaluator request configuration. \(k\) unmatched steps and \(r\) candidate alternative segments are submitted in one behavior-review call.}
+\label{tab:evaluator_configuration}
+\begin{tabular}{@{}p{0.48\linewidth}p{0.42\linewidth}@{}}
+\toprule
+Request & Maximum output tokens \\
+\midrule
+Ordered video mapping & 1,800 \\
+Semantic node lookup, including anchor lookup & 1,200 \\
+Final behavior review & \(\min(8{,}000,\ 800+350k+650r)\) \\
+Loop review & 1,800 \\
+Final-state success review & 1,200 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\paragraph{Reference graphs and evidence.}
+For task \(\tau\), the inputs are its original goal and constraints, an ordered list of step videos and primitive action records, the task subgraph \(G_\tau=(V_\tau,E_\tau)\), and the application- or domain-level UTG \(G=(V,E)\).
+The task subgraph is extracted from the application UTG according to the task goal and constraints, retaining task-relevant states and executable transitions toward the target state.
+The application UTG supplies the broader state catalog and directed connections.
+Nodes are represented by semantic definitions, such as their names, descriptions, application, context, and observed text.
+The model selects these definitions directly.
+The primitive action supplied to video mapping contains its type, coordinates, entered text, and duration where available.
+Pre/post screenshot-change measurements provide additional stabilization signals.
+
+\paragraph{Mapped record.}
+For step \(t\), the video mapper returns an observed triple \((s_t,a_t,s'_t)\), a node match for each endpoint, visible evidence, an initial behavior, and the indices of any completed or attempted reference transitions.
+Node matching first uses the task subgraph; \textsc{AssignEndpoint} retains a proposed task-subgraph match when available and otherwise searches the application UTG.
+UTG lookup starts from the most recent known state and its connected states, expanding to the full catalog when needed; it uses endpoint-specific evidence and preserves the observed source and destination descriptions.
+A matched endpoint has scope \texttt{task\_subgraph} or \texttt{utg}; an unresolved endpoint has scope \texttt{unmatched} and keeps its observed semantic description.
+Node-match status and behavior are separate fields.
+The behavior vocabulary contains exactly four values, defined in Table~\ref{tab:evaluator_behaviors}.
+The aligned trajectory \(T'\) stores the observed triples together with their matches, evidence, and behavior labels.
+
+\begin{table}[H]
+\centering\small
+\caption{Behavior labels used consistently in mapping, rule correction, review, and scoring.}
+\label{tab:evaluator_behaviors}
+\begin{tabular}{@{}p{0.20\linewidth}p{0.70\linewidth}@{}}
+\toprule
+Label & Meaning \\
+\midrule
+\texttt{on\_path} & Task progress, including alternatives passing both graph and semantic checks. \\
+\texttt{stagnation} & No meaningful task progress, without evidence of a persistent wrong branch. \\
+\texttt{deviation} & Entering or remaining in a wrong branch, unrelated behavior, or a constraint violation. \\
+\texttt{recovery} & Returning from actual deviation to a legitimate task state. \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Ordered Evaluation Algorithm}
+\label{app:evaluator_algorithm}
+
+Algorithm~\ref{alg:evaluator} summarizes four stages: ordered video mapping, rule correction and candidate screening, final trajectory review, and metric calculation.
+Each trajectory is mapped in step order, with local label correction after each step.
+Once all steps are mapped, candidate alternatives are screened, followed by final checks of behavior, loops, and terminal success.
+The reviewed labels, completed transitions, loop events, and success decision are then used to compute the metrics.
+Different trajectories can be evaluated in parallel.
+
+\begin{algorithm}[H]
+\caption{GraceBench trajectory evaluation}
+\label{alg:evaluator}
+\small
+\begin{algorithmic}[1]
+\Require Task goal and constraints \(q\), task subgraph \(G_\tau\), application UTG \(G\)
+\Require Optional complete legal paths \(\mathcal{P}_\tau\) (expert demonstration by default)
+\Require Ordered step clips \(c_{1:n}\), primitive actions \(p_{1:n}\), screenshot signals \(z_{1:n}\)
+\Ensure Aligned trajectory \(T'\), loop events \(L\), terminal-state decision \(S\), and metrics
+\State \(T'\gets[\,]\), \(h\gets\emptyset\), \(m_{\rm prev}\gets\emptyset\)
+\For{\(t=1,\ldots,n\)}
+    \State \(p_{\rm prev}\gets\Call{Compact}{m_{\rm prev}}\)
+    \State \(m\gets\Call{VideoMap}{q,G_\tau,c_t,p_t,z_t,p_{\rm prev}}\)
+    \ForAll{\(d\in\{\mathrm{source},\mathrm{destination}\}\), in this order}
+        \State \(m.\mathrm{match}_d\gets\Call{AssignEndpoint}{d,m,m_{\rm prev},h,G_\tau,G}\)
+        \If{\(m.\mathrm{match}_d\) resolves to a known state}
+            \State \(h\gets m.\mathrm{match}_d.\mathrm{node}\)
+        \EndIf
+    \EndFor
+    \State \(m\gets\Call{RuleCorrect}{m,m_{\rm prev},V_\tau}\)
+    \State \(\Call{NormalizeTransitionIndices}{m}\)
+    \State Append \(m\) to \(T'\); \(m_{\rm prev}\gets m\)
+\EndFor
+\State \((F,H)\gets\Call{ScreenForwardReentry}{T',G_\tau}\) \Comment{Candidates; graph-retained steps}
+\State \(U\gets\{t:\text{an endpoint of }m_t\text{ is unmatched and }p_t\ne\texttt{COMPLETE}\}\)
+\State \(U\gets U\setminus(\Call{Steps}{F}\cup H)\)
+\State \(R\gets\Call{ReviewBehavior}{q,G_\tau,T',U,F}\) \Comment{One combined model call}
+\State Apply \(R\) to \(T'\); relax candidate branch labels only after both gates pass
+\State \(L\gets\Call{ReviewLoops}{q,G_\tau,T'}\)
+\State \(L\gets\Call{ValidateLoopIdentity}{L,T'}\)
+\State \(S\gets\Call{ReviewFinalState}{q,c_n,\text{final reference transition}}\)
+\State \(C\gets\Call{CompletionCoverage}{T',E_\tau,\mathcal{P}_\tau}\)
+\State \Return \(T',R,L,S,\Call{ComputeMetrics}{T',C,L,S}\)
+\end{algorithmic}
+\end{algorithm}
+
+\paragraph{Rule correction and transition coverage.}
+The code checks the node selections against the supplied semantic candidates and applies the rules in Table~\ref{tab:evaluator_rule_correction} in order.
+For transitions within the task subgraph, the code uses the recorded progress result and preceding behavior to resolve inconsistent branch labels.
+A task-relevant action with confirmed progress receives \texttt{on\_path}; a confirmed return from deviation receives \texttt{recovery}; an on-task attempt with no progress receives \texttt{stagnation}.
+The transition indices are normalized after correction: a completed reference transition requires a matched step with \texttt{on\_path} or \texttt{recovery} and confirmed progress.
+An on-task \texttt{stagnation} step may retain an attempted-transition index.
+After local correction, the code checks contiguous excursions outside the task subgraph, including unmatched states, until their first observed reentry.
+An excursion becomes a candidate when its endpoints are distinct nodes at unique reference positions \(i,j\), with \(j>i\), and its physical-action count does not exceed their directed shortest-path distance in the task subgraph.
+Same-node or backward returns, open segments, and ambiguous positions do not qualify.
+Graph screening changes no labels; closed graph-rejected segments retain their deviation/recovery labels, denoted by \(H\) in Algorithm~\ref{alg:evaluator}.
+Reference-transition coverage is credited only to confirmed completed transitions.
+
+\begin{table}[H]
+\centering\small
+\caption{Local corrections and candidate screening. Physical actions exclude WAIT and COMPLETE.}
+\label{tab:evaluator_rule_correction}
+\begin{tabular}{@{}p{0.63\linewidth}p{0.27\linewidth}@{}}
+\toprule
+Condition & Behavior handling \\
+\midrule
+\texttt{COMPLETE} action & Finish claim; empty transition indices \\
+Recorded explicit constraint violation & \texttt{deviation} \\
+Known source outside \(V_\tau\), destination inside \(V_\tau\), non-WAIT action & \texttt{recovery} \\
+Known on-task \texttt{on\_path} proposal with recorded \texttt{no\_effect} & \texttt{stagnation} \\
+Forward reentry with unique positions and length within the reference shortest distance & Deviation candidate; retain labels pending semantic review \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\paragraph{One final trajectory review.}
+The final-review stage performs three checks in order: combined behavior review, loop review, and final-state success review.
+Behavior review receives the original goal, explicit constraints, and complete mapped trajectory, and checks candidate alternatives alongside other unmatched steps in one call.
+Candidates pass only with sufficient evidence of task consistency, no unintended side effects, and no unrelated pages, including errors later repaired; rejection or insufficient evidence retains initial labels.
+Page relevance depends on its role in the observed task, not membership in the reference graph.
+Only dual-approved deviation/recovery labels become \texttt{on\_path}; stagnation and waiting labels remain, and recorded explicit violations veto acceptance.
+Loop review identifies state/action patterns of length at most three that repeat at least twice without additional task progress or useful evidence.
+The code checks revisited state identity using recorded state descriptions, preserving incidental attribute changes in the observations.
+Final-state review receives the last MP4 and the task's expected endpoint.
+It checks visible evidence such as the target page identity, selected option, search result, or setting value, and returns a success decision with supporting or missing evidence.
+
+\paragraph{Deterministic scoring and saved records.}
+The code computes metrics from the final behavior field, confirmed required-transition indices, loop events, and final success decision using Appendix~\ref{app:metric_details}.
+A run succeeds when final-state review passes and no explicit violation is recorded.
+After final review, \textsc{CompletionCoverage} matches confirmed execution transitions to predefined legal paths and computes CR using Algorithm~\ref{alg:completion_rate} in Appendix~\ref{app:metric_details}.
+DR uses actions excluding \texttt{WAIT} and \texttt{COMPLETE}; loop burden uses decision steps excluding \texttt{COMPLETE}; recovery episodes use the final behaviors.
+Only dual-approved branch corrections remove deviation steps and their associated recovery opportunities; bypassed reference transitions receive no inferred coverage, and violation flags still affect success.
+\paragraph{Reproducing an evaluation.}
+Each run uses a fixed task reference, application UTG, ordered video clips, and model configuration.
+The saved evaluation record contains input hashes, video facts, node matches and provenance, label corrections, reentry decisions (endpoint positions, actual/reference lengths, and semantic checks), unmatched-step decisions, loop events, and final-state evidence.
+Model request and response records preserve the input context, returned model identifier, and output for each call.
+Given these records, the code can reconstruct the aligned trajectory and recompute every metric from the same transition indices and final labels.
+The batch runner also supports replaying saved model responses through the same ordered mapping and review pipeline.
+
+\clearpage
+\subsection{Video Evidence versus Pre-/Post-Action Screenshots}
+\label{app:video_image_comparison}
+
+We randomly sampled 92 execution actions and evaluated each twice using the same pipeline: once with one pre-action and one post-action screenshot, and once with the complete action-aligned video clip.
+Both conditions were scored against the same human-reviewed reference annotations.
+
+We evaluated four fields.
+Pre- and post-action states describe the observed page or panel and its task-relevant status.
+Action intent describes the interface operation attempted, such as opening an item or submitting a search.
+Each field was scored separately, with a judgment counted as correct when it matched its reference annotation.
+
+\begin{table}[H]
+\centering
+\small
+\setlength{\tabcolsep}{5pt}
+\caption{\textbf{Accuracy with screenshot and video evidence.} Both conditions use the same 92 actions. Gains are in percentage points (pp) and calculated before rounding.}
+\label{tab:video_image_comparison}
+\begin{tabular}{@{}lrrr@{}}
+\toprule
+Evaluation field & Pre-/post screenshots & Action-aligned video & Video gain (pp) \\
+\midrule
+Pre-action state & 85/92 (92.4\%) & 92/92 (100.0\%) & +7.6 \\
+Post-action state & 74/92 (80.4\%) & 85/92 (92.4\%) & +12.0 \\
+Action intent & 69/92 (75.0\%) & 85/92 (92.4\%) & +17.4 \\
+Diagnostic label & 66/92 (71.7\%) & 78/92 (84.8\%) & +13.0 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Video improved accuracy across all four fields (Table~\ref{tab:video_image_comparison}).
+The largest gain was in action-intent accuracy (+17.4 percentage points).
+Diagnostic-label accuracy increased from 71.7\% to 84.8\%.
+These results support using complete clips to judge the operation attempted and the resulting state change, because they show the interaction between the two screenshots.

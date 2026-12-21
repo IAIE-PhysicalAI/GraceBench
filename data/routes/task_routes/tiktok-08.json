@@ -1,0 +1,63 @@
+{
+  "run_id": "tiktok-08",
+  "scenario": "tiktok",
+  "task_number": 8,
+  "instruction": "I want to open {the first author in the For You feed whose profile can be opened} and swipe up their video grid {2 times} to see more videos",
+  "raw_witness_count": 1,
+  "goal_route_count": 1,
+  "instruction_route_count": 1,
+  "goal_nonredundant_route_count": 1,
+  "instruction_nonredundant_route_count": 1,
+  "goal_routes": [
+    {
+      "route_signature": [
+        [
+          "action",
+          "上滑切换视频"
+        ],
+        [
+          "page",
+          "tiktok:0.1.0"
+        ],
+        [
+          "action",
+          "作者头像"
+        ],
+        [
+          "page",
+          "tiktok:0.1.0.3.0"
+        ]
+      ],
+      "witnesses": [
+        {
+          "node_ids": [
+            "tiktok:0",
+            "tiktok:0.1",
+            "tiktok:0.1.0",
+            "tiktok:0.1.0.3",
+            "tiktok:0.1.0.3.0",
+            "tiktok:0.1.0.3.0.1",
+            "tiktok:0.1.0.3.0.1.0",
+            "tiktok:0.1.0.3.0.1.0.1",
+            "tiktok:0.1.0.3.0.1.0.1.0"
+          ],
+          "labels": [
+            "TikTok核心交互链路图",
+            "上滑切换视频",
+            "下一条推荐视频",
+            "作者头像",
+            "作者主页",
+            "上滑作者作品列表",
+            "作者作品列表下滑后状态",
+            "继续上滑作者作品列表",
+            "作者作品列表更多内容态"
+          ],
+          "meets_explicit_entry": true
+        }
+      ],
+      "nonredundant": true
+    }
+  ],
+  "execution_constraints": [],
+  "action_token_budget": 14
+}

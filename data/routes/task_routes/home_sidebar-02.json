@@ -1,0 +1,163 @@
+{
+  "run_id": "home_sidebar-02",
+  "scenario": "home_sidebar",
+  "task_number": 2,
+  "instruction": "我想从主页侧边栏进入账号与安全，查看登录设备管理列表",
+  "raw_witness_count": 2,
+  "goal_route_count": 2,
+  "instruction_route_count": 1,
+  "goal_nonredundant_route_count": 2,
+  "instruction_nonredundant_route_count": 1,
+  "goal_routes": [
+    {
+      "route_signature": [
+        [
+          "page",
+          "creation:0"
+        ],
+        [
+          "action",
+          "打开主页侧边栏"
+        ],
+        [
+          "page",
+          "home_sidebar:0.0.0"
+        ],
+        [
+          "action",
+          "设置"
+        ],
+        [
+          "page",
+          "home_sidebar:0.0.0.2.0"
+        ],
+        [
+          "action",
+          "账号与安全"
+        ],
+        [
+          "page",
+          "home_sidebar:0.0.0.2.0.1.0"
+        ],
+        [
+          "action",
+          "登录设备管理"
+        ],
+        [
+          "page",
+          "home_sidebar:0.0.0.2.0.1.0.0.0"
+        ]
+      ],
+      "witnesses": [
+        {
+          "node_ids": [
+            "creation:0",
+            "@douyin:entry:home_sidebar",
+            "home_sidebar:0.0.0",
+            "home_sidebar:0.0.0.2",
+            "home_sidebar:0.0.0.2.0",
+            "home_sidebar:0.0.0.2.0.1",
+            "home_sidebar:0.0.0.2.0.1.0",
+            "home_sidebar:0.0.0.2.0.1.0.0",
+            "home_sidebar:0.0.0.2.0.1.0.0.0"
+          ],
+          "labels": [
+            "推荐feed",
+            "打开主页侧边栏",
+            "主页侧边栏",
+            "设置",
+            "设置页",
+            "账号与安全",
+            "账号与安全页（待探索）",
+            "登录设备管理",
+            "登录设备列表页"
+          ],
+          "meets_explicit_entry": true
+        }
+      ],
+      "nonredundant": true
+    },
+    {
+      "route_signature": [
+        [
+          "page",
+          "creation:0"
+        ],
+        [
+          "action",
+          "底部我tab"
+        ],
+        [
+          "page",
+          "profile:0.0.0"
+        ],
+        [
+          "action",
+          "更多菜单"
+        ],
+        [
+          "page",
+          "profile:0.0.0.3.0"
+        ],
+        [
+          "action",
+          "设置"
+        ],
+        [
+          "page",
+          "home_sidebar:0.0.0.2.0"
+        ],
+        [
+          "action",
+          "账号与安全"
+        ],
+        [
+          "page",
+          "home_sidebar:0.0.0.2.0.1.0"
+        ],
+        [
+          "action",
+          "登录设备管理"
+        ],
+        [
+          "page",
+          "home_sidebar:0.0.0.2.0.1.0.0.0"
+        ]
+      ],
+      "witnesses": [
+        {
+          "node_ids": [
+            "creation:0",
+            "@douyin:entry:profile",
+            "profile:0.0.0",
+            "profile:0.0.0.3",
+            "profile:0.0.0.3.0",
+            "profile:0.0.0.3.0.1",
+            "home_sidebar:0.0.0.2.0",
+            "home_sidebar:0.0.0.2.0.1",
+            "home_sidebar:0.0.0.2.0.1.0",
+            "home_sidebar:0.0.0.2.0.1.0.0",
+            "home_sidebar:0.0.0.2.0.1.0.0.0"
+          ],
+          "labels": [
+            "推荐feed",
+            "底部我tab",
+            "个人主页",
+            "更多菜单",
+            "个人主页更多菜单页",
+            "设置",
+            "设置页",
+            "账号与安全",
+            "账号与安全页（待探索）",
+            "登录设备管理",
+            "登录设备列表页"
+          ],
+          "meets_explicit_entry": false
+        }
+      ],
+      "nonredundant": true
+    }
+  ],
+  "execution_constraints": [],
+  "action_token_budget": 14
+}

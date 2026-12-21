@@ -1,0 +1,73 @@
+{
+  "run_id": "toutiao-09",
+  "scenario": "toutiao",
+  "task_number": 9,
+  "instruction": "我想在视频频道打开{视频频道第1个可播放视频}并浏览更多分享渠道",
+  "raw_witness_count": 1,
+  "goal_route_count": 1,
+  "instruction_route_count": 1,
+  "goal_nonredundant_route_count": 1,
+  "instruction_nonredundant_route_count": 1,
+  "goal_routes": [
+    {
+      "route_signature": [
+        [
+          "action",
+          "视频频道"
+        ],
+        [
+          "page",
+          "toutiao:0.6.0"
+        ],
+        [
+          "action",
+          "视频卡"
+        ],
+        [
+          "page",
+          "toutiao:0.6.0.0.0"
+        ],
+        [
+          "action",
+          "分享入口"
+        ],
+        [
+          "page",
+          "toutiao:0.6.0.0.0.1.0"
+        ]
+      ],
+      "witnesses": [
+        {
+          "node_ids": [
+            "toutiao:0",
+            "toutiao:0.6",
+            "toutiao:0.6.0",
+            "toutiao:0.6.0.0",
+            "toutiao:0.6.0.0.0",
+            "toutiao:0.6.0.0.0.1",
+            "toutiao:0.6.0.0.0.1.0",
+            "toutiao:0.6.0.0.0.1.0.0",
+            "toutiao:0.6.0.0.0.1.0.0.0"
+          ],
+          "labels": [
+            "首页推荐流",
+            "视频频道",
+            "视频频道页",
+            "视频卡",
+            "频道视频播放详情页",
+            "分享入口",
+            "频道视频分享面板",
+            "左滑分享渠道",
+            "更多频道视频分享渠道态"
+          ],
+          "meets_explicit_entry": true
+        }
+      ],
+      "nonredundant": true
+    }
+  ],
+  "execution_constraints": [
+    "视频卡"
+  ],
+  "action_token_budget": 14
+}

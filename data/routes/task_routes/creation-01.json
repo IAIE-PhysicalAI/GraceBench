@@ -1,0 +1,116 @@
+{
+  "run_id": "creation-01",
+  "scenario": "creation",
+  "task_number": 1,
+  "instruction": "我想进入拍摄页打开选择音乐，搜索「{晴天}」，选择{搜索结果中第1首可试听且可使用的音乐}并使用，返回拍摄页",
+  "raw_witness_count": 1,
+  "goal_route_count": 1,
+  "instruction_route_count": 1,
+  "goal_nonredundant_route_count": 1,
+  "instruction_nonredundant_route_count": 1,
+  "goal_routes": [
+    {
+      "route_signature": [
+        [
+          "page",
+          "creation:0"
+        ],
+        [
+          "action",
+          "加号"
+        ],
+        [
+          "page",
+          "creation:0.0.0"
+        ],
+        [
+          "action",
+          "选择音乐"
+        ],
+        [
+          "page",
+          "creation:0.0.0.4.0"
+        ],
+        [
+          "action",
+          "音乐搜索框"
+        ],
+        [
+          "page",
+          "creation:0.0.0.4.0.1.0"
+        ],
+        [
+          "action",
+          "输入晴天"
+        ],
+        [
+          "action",
+          "提交搜索"
+        ],
+        [
+          "page",
+          "creation:0.0.0.4.0.1.0.14.0.0"
+        ],
+        [
+          "page",
+          "creation:0.0.0.4.0.1.0.14.0.0.0"
+        ],
+        [
+          "page",
+          "creation:0.0.0.4.0.1.0.14.0.0.0.0"
+        ],
+        [
+          "page",
+          "creation:0.0.0.4.0.1.0.14.0.0.0.0.0"
+        ],
+        [
+          "page",
+          "creation:0.0.0.4.0.1.0.14.0.0.0.0.0.0"
+        ]
+      ],
+      "witnesses": [
+        {
+          "node_ids": [
+            "creation:0",
+            "creation:0.0",
+            "creation:0.0.0",
+            "creation:0.0.0.4",
+            "creation:0.0.0.4.0",
+            "creation:0.0.0.4.0.1",
+            "creation:0.0.0.4.0.1.0",
+            "creation:0.0.0.4.0.1.0.14",
+            "creation:0.0.0.4.0.1.0.14.0",
+            "creation:0.0.0.4.0.1.0.14.0.0",
+            "creation:0.0.0.4.0.1.0.14.0.0.0",
+            "creation:0.0.0.4.0.1.0.14.0.0.0.0",
+            "creation:0.0.0.4.0.1.0.14.0.0.0.0.0",
+            "creation:0.0.0.4.0.1.0.14.0.0.0.0.0.0"
+          ],
+          "labels": [
+            "推荐feed",
+            "加号",
+            "拍摄",
+            "选择音乐",
+            "音乐选择页",
+            "音乐搜索框",
+            "音乐搜索页",
+            "输入晴天",
+            "提交搜索",
+            "音乐搜索结果页",
+            "音乐条目",
+            "音乐详情/使用面板",
+            "使用音乐",
+            "拍摄页带音乐态"
+          ],
+          "meets_explicit_entry": true
+        }
+      ],
+      "nonredundant": true
+    }
+  ],
+  "execution_constraints": [
+    "输入晴天",
+    "音乐条目"
+  ],
+  "action_token_budget": 12
+}

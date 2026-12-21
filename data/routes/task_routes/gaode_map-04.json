@@ -1,0 +1,129 @@
+{
+  "run_id": "gaode_map-04",
+  "scenario": "gaode_map",
+  "task_number": 4,
+  "instruction": "我想点击首页右侧路线按钮，输入终点{上海动物园}并选择{名称完全匹配的上海动物园联想结果}，在驾车路线问答打开{当前分类第1个可见问题}",
+  "raw_witness_count": 1,
+  "goal_route_count": 1,
+  "instruction_route_count": 1,
+  "goal_nonredundant_route_count": 1,
+  "instruction_nonredundant_route_count": 1,
+  "goal_routes": [
+    {
+      "route_signature": [
+        [
+          "page",
+          "gaode_map:0.1"
+        ],
+        [
+          "action",
+          "查路线"
+        ],
+        [
+          "page",
+          "gaode_map:0.1.1.0"
+        ],
+        [
+          "action",
+          "输入终点"
+        ],
+        [
+          "page",
+          "gaode_map:0.1.1.0.0.0"
+        ],
+        [
+          "action",
+          "输入终点关键词"
+        ],
+        [
+          "page",
+          "gaode_map:0.1.0.0.0.0.0.0.0.0.0.0.0.0.6.0.1.0"
+        ],
+        [
+          "action",
+          "终点联想结果条目"
+        ],
+        [
+          "page",
+          "gaode_map:0.1.1.0.0.0.0.0.0.0"
+        ],
+        [
+          "action",
+          "驾车tab"
+        ],
+        [
+          "page",
+          "gaode_map:0.1.1.0.0.0.0.0.0.0.3.0"
+        ],
+        [
+          "action",
+          "问问"
+        ],
+        [
+          "page",
+          "gaode_map:0.1.1.0.0.0.0.0.0.0.3.0.2.0.7.0"
+        ],
+        [
+          "action",
+          "问题条目"
+        ],
+        [
+          "page",
+          "gaode_map:0.1.1.0.0.0.0.0.0.0.3.0.2.0.7.0.3.0"
+        ]
+      ],
+      "witnesses": [
+        {
+          "node_ids": [
+            "gaode_map:0",
+            "gaode_map:0.1",
+            "gaode_map:0.1.1",
+            "gaode_map:0.1.1.0",
+            "gaode_map:0.1.1.0.0",
+            "gaode_map:0.1.1.0.0.0",
+            "gaode_map:0.1.1.0.0.0.0",
+            "gaode_map:0.1.0.0.0.0.0.0.0.0.0.0.0.0.6.0.1.0",
+            "gaode_map:0.1.1.0.0.0.0.0.0",
+            "gaode_map:0.1.1.0.0.0.0.0.0.0",
+            "gaode_map:0.1.1.0.0.0.0.0.0.0.3",
+            "gaode_map:0.1.1.0.0.0.0.0.0.0.3.0",
+            "gaode_map:0.1.1.0.0.0.0.0.0.0.3.0.2",
+            "gaode_map:0.1.1.0.0.0.0.0.0.0.3.0.2.0",
+            "gaode_map:0.1.1.0.0.0.0.0.0.0.3.0.2.0.7",
+            "gaode_map:0.1.1.0.0.0.0.0.0.0.3.0.2.0.7.0",
+            "gaode_map:0.1.1.0.0.0.0.0.0.0.3.0.2.0.7.0.3",
+            "gaode_map:0.1.1.0.0.0.0.0.0.0.3.0.2.0.7.0.3.0"
+          ],
+          "labels": [
+            "高德地图核心交互链路图",
+            "地图首页",
+            "查路线",
+            "路线规划入口页",
+            "输入终点",
+            "路线终点输入页",
+            "输入终点关键词",
+            "终点搜索输入态",
+            "终点联想结果条目",
+            "直接查路线方案页",
+            "驾车tab",
+            "驾车路线方案页",
+            "上滑方案列表",
+            "驾车方案列表下滑后状态",
+            "问问",
+            "问题列表页",
+            "问题条目",
+            "问题详情页"
+          ],
+          "meets_explicit_entry": true
+        }
+      ],
+      "nonredundant": true
+    }
+  ],
+  "execution_constraints": [
+    "输入终点关键词",
+    "终点联想结果条目",
+    "问题条目"
+  ],
+  "action_token_budget": 14
+}

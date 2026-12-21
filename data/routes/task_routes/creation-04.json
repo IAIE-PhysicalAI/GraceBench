@@ -1,0 +1,110 @@
+{
+  "run_id": "creation-04",
+  "scenario": "creation",
+  "task_number": 4,
+  "instruction": "我想选择{相册中第1段可选视频}进入编辑页，开始剪辑，通过添加音频导入{导入音频页中第1段可选本地音频}",
+  "raw_witness_count": 1,
+  "goal_route_count": 1,
+  "instruction_route_count": 1,
+  "goal_nonredundant_route_count": 1,
+  "instruction_nonredundant_route_count": 1,
+  "goal_routes": [
+    {
+      "route_signature": [
+        [
+          "page",
+          "creation:0"
+        ],
+        [
+          "action",
+          "加号"
+        ],
+        [
+          "action",
+          "相册"
+        ],
+        [
+          "action",
+          "选视频"
+        ],
+        [
+          "page",
+          "creation:0.0.1.9.0"
+        ],
+        [
+          "action",
+          "侧边栏"
+        ],
+        [
+          "action",
+          "剪辑"
+        ],
+        [
+          "action",
+          "（若无音乐）底部音乐功能 & 添加音频按钮"
+        ],
+        [
+          "page",
+          "creation:0.0.1.9.0.0.0.3.0"
+        ],
+        [
+          "action",
+          "导入音频"
+        ],
+        [
+          "page",
+          "creation:0.0.1.9.0.0.0.3.0.0.0"
+        ],
+        [
+          "action",
+          "选择本地音频"
+        ],
+        [
+          "page",
+          "creation:0.0.1.9.0.0.0.3.0.0.0.0.0"
+        ]
+      ],
+      "witnesses": [
+        {
+          "node_ids": [
+            "creation:0",
+            "creation:0.0",
+            "creation:0.0.1",
+            "creation:0.0.1.9",
+            "creation:0.0.1.9.0",
+            "creation:0.0.1.9.0.0",
+            "creation:0.0.1.9.0.0.0",
+            "creation:0.0.1.9.0.0.0.3",
+            "creation:0.0.1.9.0.0.0.3.0",
+            "creation:0.0.1.9.0.0.0.3.0.0",
+            "creation:0.0.1.9.0.0.0.3.0.0.0",
+            "creation:0.0.1.9.0.0.0.3.0.0.0.0",
+            "creation:0.0.1.9.0.0.0.3.0.0.0.0.0"
+          ],
+          "labels": [
+            "推荐feed",
+            "加号",
+            "相册",
+            "选视频",
+            "编辑页",
+            "侧边栏",
+            "剪辑",
+            "（若无音乐）底部音乐功能 & 添加音频按钮",
+            "音频选择页",
+            "导入音频",
+            "导入音频页",
+            "选择本地音频",
+            "音频轨道已添加态"
+          ],
+          "meets_explicit_entry": true
+        }
+      ],
+      "nonredundant": true
+    }
+  ],
+  "execution_constraints": [
+    "选视频",
+    "选择本地音频"
+  ],
+  "action_token_budget": 14
+}

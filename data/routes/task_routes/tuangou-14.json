@@ -1,0 +1,73 @@
+{
+  "run_id": "tuangou-14",
+  "scenario": "tuangou",
+  "task_number": 14,
+  "instruction": "我想从发现 tab 打开{发现页中第1条可进入的团购内容}进入团购内容详情",
+  "raw_witness_count": 1,
+  "goal_route_count": 1,
+  "instruction_route_count": 1,
+  "goal_nonredundant_route_count": 1,
+  "instruction_nonredundant_route_count": 1,
+  "goal_routes": [
+    {
+      "route_signature": [
+        [
+          "page",
+          "creation:0"
+        ],
+        [
+          "action",
+          "团购/本地生活入口"
+        ],
+        [
+          "page",
+          "tuangou:0.0.0"
+        ],
+        [
+          "action",
+          "发现tab"
+        ],
+        [
+          "page",
+          "tuangou:0.0.0.12.0"
+        ],
+        [
+          "action",
+          "发现内容视频卡"
+        ],
+        [
+          "page",
+          "tuangou:0.0.0.12.0.6.0"
+        ]
+      ],
+      "witnesses": [
+        {
+          "node_ids": [
+            "creation:0",
+            "@douyin:entry:tuangou",
+            "tuangou:0.0.0",
+            "tuangou:0.0.0.12",
+            "tuangou:0.0.0.12.0",
+            "tuangou:0.0.0.12.0.6",
+            "tuangou:0.0.0.12.0.6.0"
+          ],
+          "labels": [
+            "推荐feed",
+            "团购/本地生活入口",
+            "团购首页",
+            "发现tab",
+            "发现tab展示页",
+            "发现内容视频卡",
+            "团购内容详情页"
+          ],
+          "meets_explicit_entry": true
+        }
+      ],
+      "nonredundant": true
+    }
+  ],
+  "execution_constraints": [
+    "发现内容视频卡"
+  ],
+  "action_token_budget": 14
+}

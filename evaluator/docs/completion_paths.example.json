@@ -1,0 +1,100 @@
+{
+  "nodes": [
+    {
+      "name": "A"
+    },
+    {
+      "name": "B"
+    },
+    {
+      "name": "C"
+    },
+    {
+      "name": "D"
+    },
+    {
+      "name": "X"
+    },
+    {
+      "name": "Y"
+    },
+    {
+      "name": "Z"
+    },
+    {
+      "name": "G"
+    }
+  ],
+  "completion_paths": [
+    {
+      "path_key": "short",
+      "transitions": [
+        {
+          "from": "A",
+          "action": "go B",
+          "to": "B",
+          "required": true
+        },
+        {
+          "from": "B",
+          "action": "go C",
+          "to": "C",
+          "required": true
+        },
+        {
+          "from": "C",
+          "action": "go D",
+          "to": "D",
+          "required": true
+        },
+        {
+          "from": "D",
+          "action": "go G",
+          "to": "G",
+          "required": true
+        }
+      ]
+    },
+    {
+      "path_key": "long",
+      "transitions": [
+        {
+          "from": "A",
+          "action": "go B",
+          "to": "B",
+          "required": true
+        },
+        {
+          "from": "B",
+          "action": "go C",
+          "to": "C",
+          "required": true
+        },
+        {
+          "from": "C",
+          "action": "go X",
+          "to": "X",
+          "required": true
+        },
+        {
+          "from": "X",
+          "action": "go Y",
+          "to": "Y",
+          "required": true
+        },
+        {
+          "from": "Y",
+          "action": "go Z",
+          "to": "Z",
+          "required": true
+        },
+        {
+          "from": "Z",
+          "action": "go G",
+          "to": "G",
+          "required": true
+        }
+      ]
+    }
+  ]
+}

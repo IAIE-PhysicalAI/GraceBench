@@ -1,0 +1,98 @@
+{
+  "run_id": "creation-08",
+  "scenario": "creation",
+  "task_number": 8,
+  "instruction": "我想选择{相册中第1段可选视频}进入编辑页，开始剪辑，在{视频中点附近}分割视频并查看轨道",
+  "raw_witness_count": 1,
+  "goal_route_count": 1,
+  "instruction_route_count": 1,
+  "goal_nonredundant_route_count": 1,
+  "instruction_nonredundant_route_count": 1,
+  "goal_routes": [
+    {
+      "route_signature": [
+        [
+          "page",
+          "creation:0"
+        ],
+        [
+          "action",
+          "加号"
+        ],
+        [
+          "action",
+          "相册"
+        ],
+        [
+          "action",
+          "选视频"
+        ],
+        [
+          "page",
+          "creation:0.0.1.9.0"
+        ],
+        [
+          "action",
+          "侧边栏"
+        ],
+        [
+          "action",
+          "剪辑"
+        ],
+        [
+          "action",
+          "底部剪辑功能 & 选中视频轨道"
+        ],
+        [
+          "action",
+          "分割"
+        ],
+        [
+          "action",
+          "执行分割"
+        ],
+        [
+          "page",
+          "creation:0.0.1.9.0.0.0.1.0.0.0"
+        ]
+      ],
+      "witnesses": [
+        {
+          "node_ids": [
+            "creation:0",
+            "creation:0.0",
+            "creation:0.0.1",
+            "creation:0.0.1.9",
+            "creation:0.0.1.9.0",
+            "creation:0.0.1.9.0.0",
+            "creation:0.0.1.9.0.0.0",
+            "creation:0.0.1.9.0.0.0.1",
+            "creation:0.0.1.9.0.0.0.1.0",
+            "creation:0.0.1.9.0.0.0.1.0.0",
+            "creation:0.0.1.9.0.0.0.1.0.0.0"
+          ],
+          "labels": [
+            "推荐feed",
+            "加号",
+            "相册",
+            "选视频",
+            "编辑页",
+            "侧边栏",
+            "剪辑",
+            "底部剪辑功能 & 选中视频轨道",
+            "分割",
+            "执行分割",
+            "分割后轨道预览态"
+          ],
+          "meets_explicit_entry": true
+        }
+      ],
+      "nonredundant": true
+    }
+  ],
+  "execution_constraints": [
+    "选视频",
+    "执行分割"
+  ],
+  "action_token_budget": 14
+}

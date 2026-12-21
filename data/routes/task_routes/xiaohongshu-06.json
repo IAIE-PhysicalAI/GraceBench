@@ -1,0 +1,76 @@
+{
+  "run_id": "xiaohongshu-06",
+  "scenario": "xiaohongshu",
+  "task_number": 6,
+  "instruction": "我想搜索{城市徒步}并打开{搜索结果中第1篇可打开笔记}",
+  "raw_witness_count": 1,
+  "goal_route_count": 1,
+  "instruction_route_count": 1,
+  "goal_nonredundant_route_count": 1,
+  "instruction_nonredundant_route_count": 1,
+  "goal_routes": [
+    {
+      "route_signature": [
+        [
+          "page",
+          "xiaohongshu:0.1"
+        ],
+        [
+          "action",
+          "搜索入口"
+        ],
+        [
+          "page",
+          "xiaohongshu:0.1.2.0"
+        ],
+        [
+          "action",
+          "搜索提交"
+        ],
+        [
+          "page",
+          "xiaohongshu:0.1.2.0.1.0"
+        ],
+        [
+          "action",
+          "搜索结果笔记卡"
+        ],
+        [
+          "page",
+          "xiaohongshu:0.1.2.0.1.0.0.0"
+        ]
+      ],
+      "witnesses": [
+        {
+          "node_ids": [
+            "xiaohongshu:0",
+            "xiaohongshu:0.1",
+            "xiaohongshu:0.1.2",
+            "xiaohongshu:0.1.2.0",
+            "xiaohongshu:0.1.2.0.1",
+            "xiaohongshu:0.1.2.0.1.0",
+            "xiaohongshu:0.1.2.0.1.0.0",
+            "xiaohongshu:0.1.2.0.1.0.0.0"
+          ],
+          "labels": [
+            "小红书核心交互链路图",
+            "小红书首页推荐流",
+            "搜索入口",
+            "搜索页",
+            "搜索提交",
+            "搜索结果页",
+            "搜索结果笔记卡",
+            "搜索结果笔记详情页"
+          ],
+          "meets_explicit_entry": true
+        }
+      ],
+      "nonredundant": true
+    }
+  ],
+  "execution_constraints": [
+    "搜索提交",
+    "搜索结果笔记卡"
+  ],
+  "action_token_budget": 14
+}

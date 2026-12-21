@@ -1,0 +1,93 @@
+{
+  "run_id": "douyin_mall_app-11",
+  "scenario": "douyin_mall_app",
+  "task_number": 11,
+  "instruction": "我想从商城首页进入底部发现，切换顶部直播，进入{直播频道中第1个可进入直播间}并点击小黄车查看商品列表",
+  "raw_witness_count": 1,
+  "goal_route_count": 1,
+  "instruction_route_count": 1,
+  "goal_nonredundant_route_count": 1,
+  "instruction_nonredundant_route_count": 1,
+  "goal_routes": [
+    {
+      "route_signature": [
+        [
+          "action",
+          "启动App"
+        ],
+        [
+          "page",
+          "douyin_mall_app:0.1.0"
+        ],
+        [
+          "action",
+          "发现tab"
+        ],
+        [
+          "page",
+          "douyin_mall_app:0.1.0.14.0"
+        ],
+        [
+          "action",
+          "顶部直播tab"
+        ],
+        [
+          "page",
+          "douyin_mall_app:0.1.0.14.0.0.0"
+        ],
+        [
+          "action",
+          "进入直播间"
+        ],
+        [
+          "page",
+          "douyin_mall_app:0.1.0.14.0.0.0.0.0"
+        ],
+        [
+          "action",
+          "小黄车"
+        ],
+        [
+          "page",
+          "douyin_mall_app:0.1.0.14.0.0.0.0.0.0.0"
+        ]
+      ],
+      "witnesses": [
+        {
+          "node_ids": [
+            "douyin_mall_app:0",
+            "douyin_mall_app:0.1",
+            "douyin_mall_app:0.1.0",
+            "douyin_mall_app:0.1.0.14",
+            "douyin_mall_app:0.1.0.14.0",
+            "douyin_mall_app:0.1.0.14.0.0",
+            "douyin_mall_app:0.1.0.14.0.0.0",
+            "douyin_mall_app:0.1.0.14.0.0.0.0",
+            "douyin_mall_app:0.1.0.14.0.0.0.0.0",
+            "douyin_mall_app:0.1.0.14.0.0.0.0.0.0",
+            "douyin_mall_app:0.1.0.14.0.0.0.0.0.0.0"
+          ],
+          "labels": [
+            "抖音商城App核心交互链路图",
+            "启动App",
+            "商城首页",
+            "发现tab",
+            "发现页",
+            "顶部直播tab",
+            "直播频道页",
+            "进入直播间",
+            "直播间",
+            "小黄车",
+            "直播商品列表面板"
+          ],
+          "meets_explicit_entry": true
+        }
+      ],
+      "nonredundant": true
+    }
+  ],
+  "execution_constraints": [
+    "进入直播间"
+  ],
+  "action_token_budget": 15
+}

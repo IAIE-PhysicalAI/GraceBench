@@ -1,0 +1,98 @@
+{
+  "run_id": "creation-03",
+  "scenario": "creation",
+  "task_number": 3,
+  "instruction": "我想进入拍摄页的选择音乐，切换到分类{热门}，选择并收藏{热门列表中第1首显示收藏按钮的音乐}",
+  "raw_witness_count": 1,
+  "goal_route_count": 1,
+  "instruction_route_count": 1,
+  "goal_nonredundant_route_count": 1,
+  "instruction_nonredundant_route_count": 1,
+  "goal_routes": [
+    {
+      "route_signature": [
+        [
+          "page",
+          "creation:0"
+        ],
+        [
+          "action",
+          "加号"
+        ],
+        [
+          "page",
+          "creation:0.0.0"
+        ],
+        [
+          "action",
+          "选择音乐"
+        ],
+        [
+          "page",
+          "creation:0.0.0.4.0"
+        ],
+        [
+          "action",
+          "音乐分类tab"
+        ],
+        [
+          "page",
+          "creation:0.0.0.4.0.2.0"
+        ],
+        [
+          "action",
+          "音乐条目"
+        ],
+        [
+          "page",
+          "creation:0.0.0.4.0.2.0.0.0"
+        ],
+        [
+          "action",
+          "收藏音乐按钮"
+        ],
+        [
+          "page",
+          "creation:0.0.0.4.0.2.0.0.0.0.0"
+        ]
+      ],
+      "witnesses": [
+        {
+          "node_ids": [
+            "creation:0",
+            "creation:0.0",
+            "creation:0.0.0",
+            "creation:0.0.0.4",
+            "creation:0.0.0.4.0",
+            "creation:0.0.0.4.0.2",
+            "creation:0.0.0.4.0.2.0",
+            "creation:0.0.0.4.0.2.0.0",
+            "creation:0.0.0.4.0.2.0.0.0",
+            "creation:0.0.0.4.0.2.0.0.0.0",
+            "creation:0.0.0.4.0.2.0.0.0.0.0"
+          ],
+          "labels": [
+            "推荐feed",
+            "加号",
+            "拍摄",
+            "选择音乐",
+            "音乐选择页",
+            "音乐分类tab",
+            "音乐分类tab状态",
+            "音乐条目",
+            "音乐条目状态",
+            "收藏音乐按钮",
+            "音乐收藏成功态"
+          ],
+          "meets_explicit_entry": true
+        }
+      ],
+      "nonredundant": true
+    }
+  ],
+  "execution_constraints": [
+    "音乐分类tab",
+    "音乐条目"
+  ],
+  "action_token_budget": 14
+}

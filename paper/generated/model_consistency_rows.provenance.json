@@ -1,0 +1,10 @@
+{
+  "source": "data/results/derived/model_discrimination/split_rank_summary.csv",
+  "source_sha256": "17e0e528c3058c66fe87f6153cda42c62cb1bc135e876613910a110b48acc1b6",
+  "permutation_source": "data/results/derived/model_discrimination/model_rank_permutation.csv",
+  "permutation_source_sha256": "fe2657d9f691dcbce4b82a16b7ad50dfe086d4866fbbc46d8a69f5ae559013a9",
+  "table": "paper/generated/model_consistency_rows.tex",
+  "table_sha256": "9305d42639ce4a1eb8a56b91c9ecf6023da0d5b6cc526098d723b2b571ea124b",
+  "script_sha256": "8e1351a296e4e6830ec5b6cc2632642227035a605c20c726fa0a447b6e50e302",
+  "statistic": "mean Spearman with central 95% split range and one-sided permutation p"
+}
