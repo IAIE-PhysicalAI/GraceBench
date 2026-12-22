@@ -1,6 +1,8 @@
 # GraceBench
 
-Code, data, and paper sources for **How GUI Agents Fail: GraceBench for Execution Stability Diagnosis**.
+[![ICLR 2027](https://img.shields.io/badge/ICLR%202027-Accepted-176B54.svg)](https://openreview.net/forum?id=eKykbVqVgk&noteId=RNKOGHXslY) [![arXiv](https://img.shields.io/badge/arXiv-2610.19900-b31b1b.svg)](https://arxiv.org/abs/2610.19900)
+
+Code, data, and paper sources for **How GUI Agents Fail: GraceBench for Execution Stability Diagnosis** (ICLR 2027).
 
 [Project website](https://iaie-physicalai.github.io/GraceBench/) · [arXiv preprint](https://arxiv.org/abs/2610.19900)
 
@@ -140,13 +142,11 @@ python3 -m pytest -q environment/tests
 ## Citation
 
 ```bibtex
-@misc{zhang2026gracebench,
+@inproceedings{zhang2027gracebench,
   title={How GUI Agents Fail: GraceBench for Execution Stability Diagnosis},
   author={Ridong Zhang and Shuxian Liang and Chaoqun Wan and Zhen Huang and Xian-Sheng Hua},
-  year={2026},
-  eprint={2610.19900},
-  archivePrefix={arXiv},
-  primaryClass={cs.AI},
-  url={https://arxiv.org/abs/2610.19900}
+  booktitle={International Conference on Learning Representations (ICLR)},
+  year={2027},
+  url={https://openreview.net/forum?id=eKykbVqVgk}
 }
 ```
