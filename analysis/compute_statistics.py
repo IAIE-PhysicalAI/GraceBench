@@ -42,6 +42,11 @@ def digest(data):
     return hashlib.sha256(data).hexdigest()
 
 
+def require(condition, message):
+    if not condition:
+        raise ValueError(message)
+
+
 def csv_write(path, rows):
     if not rows:
         path.write_text("", encoding="utf-8")
@@ -79,7 +84,8 @@ def read_data(source):
         supplied_by_path[source_path] = {
             (r["condition"], r["model_slug"], r["run_id"]): r for r in supplied
         }
-        assert len(supplied_by_path[source_path]) == len(supplied)
+        require(len(supplied_by_path[source_path]) == len(supplied),
+                f"Duplicate trajectory keys in {source_path}")
         provenance.append({"path": source_path, "sha256": digest(supplied_raw)})
     for row in rows:
         for name in float_fields:
@@ -92,30 +98,44 @@ def read_data(source):
         row["run_steps"] = int(row["run_steps"]) if row["run_steps"] else None
         for name in ("has_deviation", "has_loop", "has_recovery"):
             row[name] = int(row[name])
-        assert row["SR"] in (0, 1) and row["SR"] == row["success_count"]
-        assert (row["LBR"] is not None) == (row["looping_task_count"] > 0)
-        assert (row["RA"] is not None) == (row["recovery_opportunity_count"] > 0)
+        require(row["SR"] in (0, 1) and row["SR"] == row["success_count"],
+                f"SR and success_count disagree for {row.get('run_id')}")
+        require((row["LBR"] is not None) == (row["looping_task_count"] > 0),
+                f"LBR availability disagrees with looping_task_count for {row.get('run_id')}")
+        require((row["RA"] is not None) == (row["recovery_opportunity_count"] > 0),
+                f"RA availability disagrees with recovery_opportunity_count for {row.get('run_id')}")
         for name in ("SR", "CR", "DR", "LBR", "RSR", "RA"):
-            assert row[name] is None or 0 <= row[name] <= 1
+            require(row[name] is None or 0 <= row[name] <= 1,
+                    f"{name} out of range for {row.get('run_id')}")
         supplied = supplied_by_path[row["source_case_csv"]][
             row["condition"], row["model_slug"], row["run_id"]]
         for metric in float_fields:
             expected = float(supplied[metric]) if supplied[metric] else None
-            assert row[metric] == expected, f"Supplied summary changed: {metric}"
+            require(row[metric] == expected,
+                    f"Supplied summary changed for {row.get('run_id')}: {metric}")
         if row["RA"] is not None:
             exact = row["recovery_contribution"] / row["recovery_opportunity_count"]
-            assert abs(row["RA"] - exact) <= 0.000051
-        assert row["has_deviation"] == int(row["DR"] > 0)
-        assert row["has_loop"] == int(row["looping_task_count"] > 0)
-        assert row["has_recovery"] == int(row["recovery_opportunity_count"] > 0)
+            require(abs(row["RA"] - exact) <= 0.000051,
+                    f"RA disagrees with recovery contribution for {row.get('run_id')}")
+        require(row["has_deviation"] == int(row["DR"] > 0),
+                f"has_deviation disagrees with DR for {row.get('run_id')}")
+        require(row["has_loop"] == int(row["looping_task_count"] > 0),
+                f"has_loop disagrees with looping_task_count for {row.get('run_id')}")
+        require(row["has_recovery"] == int(row["recovery_opportunity_count"] > 0),
+                f"has_recovery disagrees with recovery_opportunity_count for {row.get('run_id')}")
     keys = [(r["condition"], r["model_slug"], r["run_id"]) for r in rows]
     model_count = len(set(r["model_slug"] for r in rows))
     expected_rows = 169 * 2 * model_count
-    assert len(keys) == len(set(keys)) == expected_rows
-    assert set(r["condition"] for r in rows) == {"standard", "concise"}
-    assert len(set(r["run_id"] for r in rows)) == 169
-    assert set(Counter(r["run_id"] for r in rows).values()) == {2 * model_count}
-    assert set(Counter((r["condition"], r["model_slug"]) for r in rows).values()) == {169}
+    require(len(keys) == len(set(keys)) == expected_rows,
+            "Unexpected row count or duplicate trajectory keys")
+    require(set(r["condition"] for r in rows) == {"standard", "concise"},
+            "Expected standard and concise instruction conditions")
+    require(len(set(r["run_id"] for r in rows)) == 169,
+            "Expected 169 benchmark tasks")
+    require(set(Counter(r["run_id"] for r in rows).values()) == {2 * model_count},
+            "Unbalanced task coverage across models and conditions")
+    require(set(Counter((r["condition"], r["model_slug"]) for r in rows).values()) == {169},
+            "Unbalanced model-condition coverage")
     return rows, raw, provenance
 
 
@@ -140,7 +160,8 @@ class ClusterBootstrap:
         # Explicit contractions avoid macOS BLAS floating-point status warnings.
         n = np.einsum("ij,j->i", self.weights, self.totals(ids, numerator))
         d = np.einsum("ij,j->i", self.weights, self.totals(ids, denominator))
-        assert np.isfinite(n).all() and np.isfinite(d).all()
+        require(np.isfinite(n).all() and np.isfinite(d).all(),
+                "Non-finite bootstrap totals")
         return np.divide(n, d, out=np.full_like(n, np.nan), where=d > 0)
 
     def ratio(self, ids, numerator, denominator):
@@ -320,7 +341,7 @@ def redundancy(rows, out):
     # Full categorical encoding plus intercept is rank deficient. An explicit
     # cutoff prevents platform-dependent inclusion of numerical null directions.
     residual = y - np.einsum("ij,jk->ik", x, lstsq(x, y, cond=1e-10)[0])
-    assert np.isfinite(residual).all()
+    require(np.isfinite(residual).all(), "Non-finite residual values")
     partial = []
     for i, j in itertools.combinations(range(3), 2):
         partial.append({"a": METRICS[i], "b": METRICS[j], "n": len(common),
@@ -356,6 +377,7 @@ def cost_analysis(rows, boot, out):
         "minus_RA": (("DR", "LBR"), True),
     }
     all_results, losses = [], []
+    grouped_cv_no_task_leakage = True
     for target in ("run_seconds", "run_steps"):
         selected = [r for r in rows if r[target] is not None
                     and (r[target] >= 0 if target == "run_steps" else r[target] > 0)]
@@ -375,8 +397,10 @@ def cost_analysis(rows, boot, out):
                 prediction = np.full(len(y), np.nan)
                 for fold in range(5):
                     train, test = np.flatnonzero(folds != fold), np.flatnonzero(folds == fold)
-                    assert not (set(selected[i]["run_id"] for i in train)
-                                & set(selected[i]["run_id"] for i in test))
+                    if (set(selected[i]["run_id"] for i in train)
+                            & set(selected[i]["run_id"] for i in test)):
+                        grouped_cv_no_task_leakage = False
+                        raise ValueError("Task leakage across cross-validation folds")
                     estimator = make_pipeline(
                         DictVectorizer(sparse=False), StandardScaler(),
                         Ridge(alpha=10.0, solver="lsqr", tol=1e-8)
@@ -387,7 +411,8 @@ def cost_analysis(rows, boot, out):
                     prediction[test] = (
                         np.einsum("ij,j->i", transformed, fitted.coef_) + fitted.intercept_
                     )
-                assert np.isfinite(prediction).all()
+                require(np.isfinite(prediction).all(),
+                        f"Non-finite CV predictions for {target}/{variant}")
                 squared_error.append((y - prediction) ** 2)
             errors[variant] = np.mean(squared_error, axis=0)
             losses.append({"target": target, "variant": variant, "n": len(selected),
@@ -422,7 +447,7 @@ def cost_analysis(rows, boot, out):
             })
     csv_write(out / "cost_cv_comparisons.csv", all_results)
     csv_write(out / "cost_cv_losses.csv", losses)
-    return all_results
+    return all_results, grouped_cv_no_task_leakage
 
 
 def paired_stats(pairs, boot, cohort, group):
@@ -503,24 +528,29 @@ def main():
     longitudinal(rows, boot, args.output)
     print("Outcome stratification and matched comparisons complete.", flush=True)
     redundancy(rows, args.output)
-    cost_analysis(rows, boot, args.output)
+    _, grouped_cv_no_task_leakage = cost_analysis(rows, boot, args.output)
     instruction_heterogeneity(rows, boot, args.output)
     matched_pair_cluster_intervals(args.output, boot)
-    assert args.source.read_bytes() == raw, "Source CSV changed during analysis"
-    for item in provenance:
-        assert digest((ROOT / item["path"]).read_bytes()) == item["sha256"], "Source summary changed"
+    source_files_unchanged_after_analysis = (
+        args.source.read_bytes() == raw
+        and all(digest((ROOT / item["path"]).read_bytes()) == item["sha256"]
+                for item in provenance)
+    )
+    require(source_files_unchanged_after_analysis, "Source files changed during analysis")
+    case_count = len(set(r["run_id"] for r in rows))
     manifest = {
         "generated_at": datetime.now(timezone.utc).isoformat(),
         "source": str(args.source.resolve().relative_to(ROOT)),
         "source_sha256": digest(raw),
         "script_sha256": digest(Path(__file__).read_bytes()),
-        "row_count": len(rows), "case_count": 169,
+        "row_count": len(rows), "case_count": case_count,
         "model_count": len({r["model_slug"] for r in rows}),
         "random_seed": SEED, "bootstrap_replicates": BOOTSTRAPS,
         "cv_folds": 5, "cv_repetitions": 3, "ridge_alpha": 10.0,
         "versions": {"python": platform.python_version(), "numpy": np.__version__,
                      "scipy": scipy.__version__, "sklearn": sklearn.__version__},
-        "source_files_unchanged_after_analysis": True,
+        "source_files_unchanged_after_analysis": source_files_unchanged_after_analysis,
+        "grouped_cv_no_task_leakage": grouped_cv_no_task_leakage,
         "source_files": provenance,
     }
     (args.output / "provenance.json").write_text(

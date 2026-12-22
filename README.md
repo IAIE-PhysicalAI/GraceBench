@@ -96,6 +96,8 @@ The environment requires `adb` and a connected Android device for live runs. See
 python3 explorer/utg_explorer_harness.py \
   --tree data/ui_trees/hongguo_ui_tree.json \
   --evidence-dir artifacts/hongguo_manual_session \
+  --profile gracebench_zh \
+  --main-name "红果短剧核心交互链路图" \
   plan --limit 20
 ```
 

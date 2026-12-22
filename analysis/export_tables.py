@@ -29,6 +29,11 @@ def fmt(value):
     return f"{float(value):.4f}"
 
 
+def require(condition, message):
+    if not condition:
+        raise ValueError(message)
+
+
 def interval(row):
     return f"[{fmt(row['ci_low'])}, {fmt(row['ci_high'])}]"
 
@@ -46,34 +51,49 @@ def write_rows(name, rows):
 def main():
     cases = read(DATA / "enriched_cases.csv")
     key = lambda r: (r["condition"], r["model_slug"], r["run_id"])
-    assert len(cases) == len({key(r) for r in cases}) == 3718
+    require(len(cases) == len({key(r) for r in cases}) == 3718,
+            "Expected 3,718 unique trajectory records")
     cells = Counter((r["condition"], r["model_slug"]) for r in cases)
-    assert len(cells) == 22 and set(cells.values()) == {169}
+    require(len(cells) == 22 and set(cells.values()) == {169},
+            "Expected 22 model-condition groups with 169 tasks each")
     tasks = {r["run_id"] for r in cases}
-    assert len(tasks) == 169
-    for condition, model in cells:
-        assert {r["run_id"] for r in cases if
-                (r["condition"], r["model_slug"]) == (condition, model)} == tasks
+    require(len(tasks) == 169, "Expected 169 tasks")
+    complete_task_coverage = len(tasks) == 169 and all(
+        {r["run_id"] for r in cases if
+         (r["condition"], r["model_slug"]) == (condition, model)} == tasks
+        for condition, model in cells
+    )
+    require(complete_task_coverage, "Incomplete task coverage")
     sources = {p: {key(r): r for r in read(ROOT / p)}
                for p in {r["source_case_csv"] for r in cases}}
+    source_scores_unchanged = 0
     for row in cases:
         original = sources[row["source_case_csv"]][key(row)]
         for metric in METRICS:
-            assert row[metric] == original[metric] or (
-                row[metric] and original[metric] and
-                float(row[metric]) == float(original[metric])
-            ), (key(row), metric)
+            require(
+                row[metric] == original[metric] or (
+                    row[metric] and original[metric] and
+                    float(row[metric]) == float(original[metric])
+                ),
+                f"Source metric mismatch: {key(row)} {metric}",
+            )
+            source_scores_unchanged += 1
     # Verify all 154 main-table values against the supplied aggregate summaries.
     overall = read(ROOT / "data/results/overall_metrics.csv")
     paper = PAPER.read_text()
     table = paper.split(r"\label{tab:main_results}")[1].split(r"\end{tabular}")[0]
     values = [re.findall(r"\d+\.\d{4}", line)
               for line in table.splitlines() if len(re.findall(r"\d+\.\d{4}", line)) == 7]
-    assert len(values) == 22
+    require(len(values) == 22, "Expected 22 main-table value rows")
+    main_table_values_verified = 0
     for index, condition in enumerate(("standard", "concise")):
-        assert Counter(tuple(x) for x in values[index * 11:(index + 1) * 11]) == Counter(
+        actual = Counter(tuple(x) for x in values[index * 11:(index + 1) * 11])
+        expected = Counter(
             tuple(r[m] for m in METRICS) for r in overall if r["condition"] == condition
         )
+        require(actual == expected,
+                f"Main table values do not match aggregate CSV for {condition}")
+        main_table_values_verified += sum(len(x) for x in values[index * 11:(index + 1) * 11])
     strata = read(DATA / "outcome_strata.csv")
     rows = []
     for metric, label in (("DR", "DR"), ("loop_incidence", "Loop incidence"),
@@ -104,9 +124,12 @@ def main():
             subset = [r for r in heterogeneity if r["cohort"] == cohort and r["metric"] == metric]
             estimates = [float(r["estimate"]) for r in subset]
             row.append(f"[{min(estimates):.4f}, {max(estimates):.4f}]")
-            assert all(float(r["ci_low"]) < 0 < float(r["ci_high"]) if metric == "SR"
-                       else float(r["ci_high"]) < 0 if metric == "CR"
-                       else float(r["ci_low"]) > 0 for r in subset)
+            require(
+                all(float(r["ci_low"]) < 0 < float(r["ci_high"]) if metric == "SR"
+                    else float(r["ci_high"]) < 0 if metric == "CR"
+                    else float(r["ci_low"]) > 0 for r in subset),
+                f"Leave-one-out composition direction mismatch for {cohort}/{metric}",
+            )
         composition.append(row)
     write_rows("full_composition_rows", composition)
 
@@ -119,8 +142,10 @@ def main():
     ])
     costs = read(DATA / "cost_cv_comparisons.csv")
     loo = [r for r in costs if r["baseline"].startswith("minus_")]
-    assert len(loo) == 6 and all(float(r["ci_low"]) > 0 for r in loo)
-    assert all(r["n"] == "3718" and r["case_count"] == "169" for r in costs)
+    require(len(loo) == 6 and all(float(r["ci_low"]) > 0 for r in loo),
+            "Leave-one-out gains are not all positive")
+    require(all(r["n"] == "3718" and r["case_count"] == "169" for r in costs),
+            "Unexpected cost-comparison sample size")
     write_rows("full_loo_gain_rows", [
         ["Log duration" if r["target"] == "run_seconds" else "Steps",
          r["baseline"].removeprefix("minus_"), fmt(r["relative_mse_reduction"]),
@@ -130,6 +155,12 @@ def main():
     unstable = [r for r in successes if int(r["has_deviation"]) or int(r["has_loop"])]
     pairs = read(DATA / "instruction_pairs.csv")
     pairs_by_outcome = Counter((int(float(r["SR_standard"])), int(float(r["SR_concise"]))) for r in pairs)
+    provenance = json.loads((DATA / "provenance.json").read_text())
+    grouped_cv_no_task_leakage = provenance.get("grouped_cv_no_task_leakage")
+    require(provenance.get("source_files_unchanged_after_analysis") is True,
+            "compute_statistics.py did not report unchanged source files")
+    require(grouped_cv_no_task_leakage is True,
+            "compute_statistics.py did not report grouped CV validation")
     numbers = {
         "records": len(cases), "models": len(cells) // 2, "tasks": len(tasks),
         "instruction_pairs": len(pairs), "successes": len(successes),
@@ -143,8 +174,12 @@ def main():
         "correlations": read(DATA / "metric_correlations.csv"),
         "isolated_pair_counts": dict(Counter(r["target_metric"] for r in
                                              read(DATA / "approximately_isolated_metric_pairs.csv"))),
-        "validation": {"source_scores_unchanged": 3718 * 7, "main_table_values_verified": 154,
-                       "complete_task_coverage": True, "grouped_cv_no_task_leakage": True},
+        "validation": {
+            "source_scores_unchanged": source_scores_unchanged,
+            "main_table_values_verified": main_table_values_verified,
+            "complete_task_coverage": complete_task_coverage,
+            "grouped_cv_no_task_leakage": grouped_cv_no_task_leakage,
+        },
     }
     (GENERATED / "paper_numbers.json").write_text(json.dumps(numbers, indent=2) + "\n")
     (GENERATED / "paper_table_provenance.json").write_text(json.dumps({

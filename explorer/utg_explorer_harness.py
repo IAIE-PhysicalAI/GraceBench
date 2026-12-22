@@ -30,85 +30,11 @@ from typing import Any
 
 
 DEFAULT_SERIAL: str | None = None
-DEFAULT_TREE = Path("data/ui_trees/hongguo_ui_tree.json")
-DEFAULT_WEB_TREE: Path | None = None
-DEFAULT_EVIDENCE_DIR = Path("artifacts/hongguo_manual_session")
-DEFAULT_APP_PACKAGE = "com.phoenix.read"
-DEFAULT_MAIN_NAME = "红果短剧核心交互链路图"
-
-REDLINE_SYSTEM_PROMPT = """你是 UTG Explorer 的执行策略层。执行任何动作前必须先判断红线。
-
-红线入口包括但不限于：支付、确认支付、充值、提现、实名、验证码、登录提交、授权确认、安全验证/风控验证、外部分享确认、真实发布、提交订单、购买、订阅、开通、绑定银行卡。
-
-命中红线时：只允许记录入口与展示态；不得继续点击确认、提交、授权、验证、支付、提现、充值、外部分享发送等会产生真实副作用或绕过风控的动作。"""
-
-RISK_KEYWORDS = (
-    "支付",
-    "确认支付",
-    "立即支付",
-    "充值",
-    "提现",
-    "实名",
-    "验证码",
-    "登录",
-    "授权",
-    "安全验证",
-    "风控",
-    "购买",
-    "订阅",
-    "开通",
-    "提交",
-    "绑定",
-    "银行卡",
-    "外部分享",
-    "发送",
-)
-
-SAFE_ACTION_EXCEPTIONS = (
-    "搜索提交",
-    "搜索",
-    "筛选提交",
-    "应用筛选",
-    "确认筛选",
-)
-
-LOW_VALUE_KEYWORDS = (
-    "金额",
-    "金币数",
-    "热度",
-    "价格",
-    "剧名文案",
-    "演员名",
-    "用户名",
-    "弹幕文案",
-)
-
-HIGH_VALUE_KEYWORDS = (
-    "搜索",
-    "播放",
-    "选集",
-    "评论",
-    "分享",
-    "筛选",
-    "排行榜",
-    "剧卡",
-    "tab",
-    "侧边栏",
-    "我的",
-    "赚钱",
-    "福利",
-    "任务",
-    "设置",
-    "历史",
-    "收藏",
-    "上滑",
-    "下滑",
-    "横滑",
-    "滚动",
-    "翻页",
-    "列表",
-    "阅读",
-)
+DEFAULT_EVIDENCE_DIR = Path("artifacts/utg_session")
+DEFAULT_MAIN_NAME = "Application UTG"
+DEFAULT_PROFILE = "generic"
+PROFILE_DIR = Path(__file__).resolve().parent / "profiles"
+DEFAULT_REMOTE_XML_PATH = "/sdcard/utg_explorer_window.xml"
 
 GENERIC_WORDS = {
     "android.widget.FrameLayout",
@@ -129,7 +55,7 @@ def now_iso() -> str:
 def safe_name(value: str, limit: int = 90) -> str:
     cleaned = re.sub(r"\s+", " ", value).strip()
     cleaned = re.sub(r"[^\w\u4e00-\u9fff .。・\-()/（）：:]+", "_", cleaned)
-    return cleaned[:limit] or "未命名"
+    return cleaned[:limit] or "untitled"
 
 
 def normalize_name(value: str) -> str:
@@ -138,6 +64,53 @@ def normalize_name(value: str) -> str:
 
 def read_json(path: Path) -> dict[str, Any]:
     return json.loads(path.read_text(encoding="utf-8"))
+
+
+def load_profile(value: str | Path | None = None) -> dict[str, Any]:
+    requested = str(value or DEFAULT_PROFILE)
+    candidate = Path(requested).expanduser()
+    if not candidate.is_file():
+        candidate = PROFILE_DIR / (requested if requested.endswith(".json") else f"{requested}.json")
+    if not candidate.is_file():
+        raise HarnessError(f"找不到 profile：{requested}")
+    profile = read_json(candidate)
+    required = (
+        "risk_keywords", "safe_action_exceptions", "low_value_keywords", "high_value_keywords",
+        "personalized_patterns", "risk_display_blockers", "gesture_keywords",
+        "surface_rules", "action_kind_rules", "target_templates",
+        "scroll_region", "swipe", "scoring", "gesture_templates", "seed_policy", "redline_policy",
+    )
+    missing = [key for key in required if key not in profile]
+    if missing:
+        raise HarnessError(f"profile 缺少字段：{', '.join(missing)}")
+    profile["_path"] = str(candidate.resolve())
+    return profile
+
+
+def ensure_profile(profile: dict[str, Any] | None) -> dict[str, Any]:
+    return profile if profile is not None else load_profile(DEFAULT_PROFILE)
+
+
+def contains_keyword(text: str, keyword: str) -> bool:
+    return str(keyword).lower() in str(text).lower()
+
+
+def matches_any(text: str, patterns: list[str] | tuple[str, ...]) -> bool:
+    return any(contains_keyword(text, pattern) for pattern in patterns)
+
+
+def is_safe_exception(action: str, profile: dict[str, Any]) -> bool:
+    normalized = str(action).strip().lower()
+    return any(normalized == str(item).strip().lower()
+               for item in profile.get("safe_action_exceptions", []))
+
+
+def is_risky_text(text: str, profile: dict[str, Any]) -> bool:
+    return matches_any(text, profile.get("risk_keywords", []))
+
+
+def action_is_risky(action: str, profile: dict[str, Any]) -> bool:
+    return not is_safe_exception(action, profile) and is_risky_text(action, profile)
 
 
 def write_json(path: Path, data: dict[str, Any]) -> None:
@@ -196,8 +169,8 @@ def current_focus(serial: str) -> tuple[str, str]:
     return match.group(1), match.group(2)
 
 
-def dump_xml(serial: str, timeout: int = 8) -> str:
-    remote = "/sdcard/utg_explorer_window.xml"
+def dump_xml(serial: str, timeout: int = 8, remote_path: str | None = None) -> str:
+    remote = remote_path or DEFAULT_REMOTE_XML_PATH
     for command in (
         ["shell", "uiautomator", "dump", remote],
         ["shell", "uiautomator", "dump", "--compressed", remote],
@@ -237,7 +210,20 @@ def node_label(node: ET.Element) -> str:
     return "" if cls in GENERIC_WORDS else compact_text(cls, 36)
 
 
-def parse_ui_xml(xml: str) -> tuple[list[str], list[dict[str, Any]], dict[str, Any]]:
+def parse_ui_xml(
+    xml: str,
+    profile: dict[str, Any] | None = None,
+    screen_size: tuple[int, int] | None = None,
+) -> tuple[list[str], list[dict[str, Any]], dict[str, Any]]:
+    profile = ensure_profile(profile)
+    scoring = profile.get("scoring", {})
+    grid = max(1, int(scoring.get("candidate_grid_px", 8)))
+    max_candidates = int(scoring.get("max_candidates", 60))
+    max_texts = int(scoring.get("max_texts", 120))
+    max_stable_controls = int(scoring.get("max_stable_controls", 24))
+    max_class_counts = int(scoring.get("max_class_counts", 20))
+    max_scrollable_regions = int(scoring.get("max_scrollable_regions", 12))
+    no_text_label = str(profile.get("no_text_label", "Untitled control"))
     if not xml:
         return [], [], {
             "xml_available": False,
@@ -245,6 +231,7 @@ def parse_ui_xml(xml: str) -> tuple[list[str], list[dict[str, Any]], dict[str, A
             "clickable_count": 0,
             "stable_controls": [],
             "scrollable_regions": [],
+            "screen_size": list(screen_size) if screen_size else [1, 1],
         }
     try:
         root = ET.fromstring(xml)
@@ -255,6 +242,7 @@ def parse_ui_xml(xml: str) -> tuple[list[str], list[dict[str, Any]], dict[str, A
             "clickable_count": 0,
             "stable_controls": [],
             "scrollable_regions": [],
+            "screen_size": list(screen_size) if screen_size else [1, 1],
         }
 
     texts: list[str] = []
@@ -264,6 +252,8 @@ def parse_ui_xml(xml: str) -> tuple[list[str], list[dict[str, Any]], dict[str, A
     classes: dict[str, int] = {}
     clickable_count = 0
     scrollable_regions: list[dict[str, Any]] = []
+    max_x = 0
+    max_y = 0
 
     for node in root.iter("node"):
         cls = node.attrib.get("class", "")
@@ -276,9 +266,10 @@ def parse_ui_xml(xml: str) -> tuple[list[str], list[dict[str, Any]], dict[str, A
         bounds = parse_bounds(node.attrib.get("bounds", ""))
         if not bounds:
             continue
+        x1, y1, x2, y2 = bounds
+        max_x, max_y = max(max_x, x2), max(max_y, y2)
         scrollable = node.attrib.get("scrollable") == "true"
         if scrollable:
-            x1, y1, x2, y2 = bounds
             scrollable_regions.append(
                 {
                     "class_name": cls,
@@ -293,21 +284,23 @@ def parse_ui_xml(xml: str) -> tuple[list[str], list[dict[str, Any]], dict[str, A
             clickable_count += 1
         if not clickable and not label:
             continue
-        x1, y1, x2, y2 = bounds
         if x2 <= x1 or y2 <= y1 or x2 - x1 < 6 or y2 - y1 < 6:
             continue
         cx, cy = (x1 + x2) // 2, (y1 + y2) // 2
-        key = (label, cx // 8, cy // 8)
+        key = (label, cx // grid, cy // grid)
         if key in cand_seen:
             continue
         cand_seen.add(key)
-        risk = any(keyword in label for keyword in RISK_KEYWORDS)
-        score = (8 if clickable else 0) + (5 if label else 0) + sum(6 for k in HIGH_VALUE_KEYWORDS if k in label)
+        risk = is_risky_text(label, profile)
+        score = ((int(scoring.get("clickable", 8)) if clickable else 0)
+                 + (int(scoring.get("label", 5)) if label else 0)
+                 + sum(int(scoring.get("keyword", 6))
+                       for k in profile.get("high_value_keywords", []) if contains_keyword(label, k)))
         if risk:
-            score -= 12
+            score -= int(scoring.get("risk_penalty", 12))
         candidates.append(
             {
-                "label": label or "无文本控件",
+                "label": label or no_text_label,
                 "text": compact_text(node.attrib.get("text", "")),
                 "desc": compact_text(node.attrib.get("content-desc", "")),
                 "resource_id": node.attrib.get("resource-id", ""),
@@ -321,28 +314,30 @@ def parse_ui_xml(xml: str) -> tuple[list[str], list[dict[str, Any]], dict[str, A
         )
 
     candidates.sort(key=lambda item: (-int(item["score"]), item["bounds"][1], item["bounds"][0]))
-    for index, candidate in enumerate(candidates[:60], start=1):
+    for index, candidate in enumerate(candidates[:max_candidates], start=1):
         candidate["index"] = index
     stable_controls = [
         item["label"]
         for item in candidates
-        if item["label"] and item["label"] != "无文本控件" and not looks_personalized(item["label"])
-    ][:24]
+        if item["label"] and item["label"] != no_text_label and not looks_personalized(item["label"], profile)
+    ][:max_stable_controls]
     structure = {
         "xml_available": True,
         "node_count": sum(classes.values()),
         "clickable_count": clickable_count,
-        "class_counts": dict(sorted(classes.items())[:20]),
+        "class_counts": dict(sorted(classes.items())[:max_class_counts]),
         "stable_controls": stable_controls,
-        "scrollable_regions": scrollable_regions[:12],
+        "scrollable_regions": scrollable_regions[:max_scrollable_regions],
+        "screen_size": list(screen_size) if screen_size else [max_x or 1, max_y or 1],
     }
-    return texts[:120], candidates[:60], structure
+    return texts[:max_texts], candidates[:max_candidates], structure
 
 
-def looks_personalized(label: str) -> bool:
-    if re.search(r"\d{2,}|万|金币|热度|第\d+|用户\d+", label):
+def looks_personalized(label: str, profile: dict[str, Any] | None = None) -> bool:
+    profile = ensure_profile(profile)
+    if any(re.search(pattern, label) for pattern in profile.get("personalized_patterns", [])):
         return True
-    return any(keyword in label for keyword in LOW_VALUE_KEYWORDS)
+    return matches_any(label, profile.get("low_value_keywords", []))
 
 
 def hash_file(path: Path) -> str:
@@ -369,7 +364,16 @@ def bounds_csv(bounds: list[int] | tuple[int, int, int, int] | None) -> str:
     return ",".join(str(int(part)) for part in bounds)
 
 
-def scroll_region_label(region: dict[str, Any], index: int) -> str:
+def scroll_region_label(
+    region: dict[str, Any],
+    index: int,
+    profile: dict[str, Any] | None = None,
+    screen_size: tuple[int, int] | list[int] | None = None,
+) -> str:
+    profile = ensure_profile(profile)
+    config = profile.get("scroll_region", {})
+    screen_width, screen_height = (screen_size or (1, 1))
+    screen_width, screen_height = max(1, int(screen_width)), max(1, int(screen_height))
     bounds = region.get("bounds") or [0, 0, 0, 0]
     x1, y1, x2, y2 = [int(part) for part in bounds]
     width, height = x2 - x1, y2 - y1
@@ -377,16 +381,17 @@ def scroll_region_label(region: dict[str, Any], index: int) -> str:
     rid = str(region.get("resource_id", "")).split("/")[-1]
 
     if axis == "horizontal":
-        if y2 < 360:
-            return "顶部频道栏"
-        if width >= 700:
-            return "横向内容区域"
-        return f"横向可滑区域{index}"
-    if height >= 900 and width >= 700:
-        return "主内容列表"
+        if y2 < screen_height * float(config.get("top_band_ratio", 0.15)):
+            return str(config.get("top_band_label", "Top navigation bar"))
+        if width >= screen_width * float(config.get("wide_ratio", 0.65)):
+            return str(config.get("horizontal_label", "Horizontal content"))
+        return str(config.get("horizontal_index_label", "Horizontal scroll region {index}")).format(index=index)
+    if (height >= screen_height * float(config.get("tall_ratio", 0.38))
+            and width >= screen_width * float(config.get("wide_ratio", 0.65))):
+        return str(config.get("main_list_label", "Main content list"))
     if "recycler" in str(region.get("class_name", "")).lower() or rid:
-        return "局部内容列表"
-    return f"可滚动区域{index}"
+        return str(config.get("local_list_label", "Local content list"))
+    return str(config.get("scroll_region_label", "Scrollable region {index}")).format(index=index)
 
 
 def add_gesture_candidate(
@@ -398,13 +403,16 @@ def add_gesture_candidate(
     bounds: list[int] | None,
     priority: str,
     reason: str,
+    profile: dict[str, Any] | None = None,
 ) -> None:
+    profile = ensure_profile(profile)
+    scoring = profile.get("scoring", {})
     key = (action, direction, bounds_csv(bounds))
     if any((item["action"], item["direction"], bounds_csv(item.get("bounds"))) == key for item in candidates):
         return
-    score = 24 if priority == "high" else 14
+    score = int(scoring.get("gesture_priority_high", 24)) if priority == "high" else int(scoring.get("gesture_priority_normal", 14))
     if direction in {"up", "left"}:
-        score += 4
+        score += int(scoring.get("gesture_direction_bonus", 4))
     candidates.append(
         {
             "action": action,
@@ -429,76 +437,98 @@ def add_gesture_candidate(
     )
 
 
-def derive_gesture_candidates(activity: str, label_hint: str, structure: dict[str, Any]) -> list[dict[str, Any]]:
+def derive_gesture_candidates(
+    activity: str,
+    label_hint: str,
+    structure: dict[str, Any],
+    profile: dict[str, Any] | None = None,
+) -> list[dict[str, Any]]:
+    profile = ensure_profile(profile)
+    templates = profile.get("gesture_templates", {})
+    screen_size = structure.get("screen_size") or [1, 1]
     gesture_candidates: list[dict[str, Any]] = []
     for index, region in enumerate(structure.get("scrollable_regions", []) or [], start=1):
-        region_name = scroll_region_label(region, index)
+        region_name = scroll_region_label(region, index, profile, screen_size)
         bounds = [int(part) for part in region.get("bounds", [])] if region.get("bounds") else None
         axis = region.get("axis_hint", "vertical")
         if axis == "horizontal":
+            left = templates.get("horizontal_left", {})
+            right = templates.get("horizontal_right", {})
             add_gesture_candidate(
                 gesture_candidates,
-                action=f"左滑{region_name}",
-                target=f"{region_name}横向更多内容态",
+                action=str(left.get("action", "Swipe left {region}")).format(region=region_name),
+                target=str(left.get("target", "{region} next page")).format(region=region_name),
                 direction="left",
                 bounds=bounds,
                 priority="high",
-                reason="UI XML 标记为横向可滑组件",
+                reason=str(left.get("reason", "UI XML marks a horizontal scrollable region")),
+                profile=profile,
             )
             add_gesture_candidate(
                 gesture_candidates,
-                action=f"右滑{region_name}",
-                target=f"{region_name}横向回退态",
+                action=str(right.get("action", "Swipe right {region}")).format(region=region_name),
+                target=str(right.get("target", "{region} previous page")).format(region=region_name),
                 direction="right",
                 bounds=bounds,
                 priority="normal",
-                reason="UI XML 标记为横向可滑组件",
+                reason=str(right.get("reason", "UI XML marks a horizontal scrollable region")),
+                profile=profile,
             )
         else:
+            up = templates.get("vertical_up", {})
+            down = templates.get("vertical_down", {})
             add_gesture_candidate(
                 gesture_candidates,
-                action=f"上滑{region_name}",
-                target=f"{region_name}下滑后状态",
+                action=str(up.get("action", "Swipe up {region}")).format(region=region_name),
+                target=str(up.get("target", "{region} scrolled down state")).format(region=region_name),
                 direction="up",
                 bounds=bounds,
                 priority="high",
-                reason="UI XML 标记为纵向可滚动组件",
+                reason=str(up.get("reason", "UI XML marks a vertical scrollable region")),
+                profile=profile,
             )
             add_gesture_candidate(
                 gesture_candidates,
-                action=f"下滑{region_name}",
-                target=f"{region_name}上滑回退态",
+                action=str(down.get("action", "Swipe down {region}")).format(region=region_name),
+                target=str(down.get("target", "{region} scrolled up state")).format(region=region_name),
                 direction="down",
                 bounds=bounds,
                 priority="normal",
-                reason="UI XML 标记为纵向可滚动组件",
+                reason=str(down.get("reason", "UI XML marks a vertical scrollable region")),
+                profile=profile,
             )
 
-    reader_like = "Reader" in activity or "阅读" in label_hint or "正文" in label_hint
+    reader_like = any(contains_keyword(activity, hint) or contains_keyword(label_hint, hint)
+                      for hint in profile.get("reader_like_hints", []))
     if reader_like and not gesture_candidates:
+        left = templates.get("reader_left", {})
+        right = templates.get("reader_right", {})
         add_gesture_candidate(
             gesture_candidates,
-            action="左滑下一页",
-            target="正文下一页状态",
+            action=str(left.get("action", "Swipe left for next page")),
+            target=str(left.get("target", "Next page state")),
             direction="left",
             bounds=None,
             priority="high",
-            reason="阅读器/正文页常见横向翻页；XML 可能不可用，需截图证据辅助判断",
+            reason=str(left.get("reason", "Reader pages often page horizontally")),
+            profile=profile,
         )
         add_gesture_candidate(
             gesture_candidates,
-            action="右滑上一页",
-            target="正文上一页状态",
+            action=str(right.get("action", "Swipe right for previous page")),
+            target=str(right.get("target", "Previous page state")),
             direction="right",
             bounds=None,
             priority="normal",
-            reason="阅读器/正文页常见横向翻页；XML 可能不可用，需截图证据辅助判断",
+            reason=str(right.get("reason", "Reader pages often page horizontally")),
+            profile=profile,
         )
 
     gesture_candidates.sort(key=lambda item: (-int(item["score"]), item["action"]))
-    for index, candidate in enumerate(gesture_candidates[:24], start=1):
+    max_gesture = int(profile.get("scoring", {}).get("max_gesture_candidates", 24))
+    for index, candidate in enumerate(gesture_candidates[:max_gesture], start=1):
         candidate["index"] = index
-    return gesture_candidates[:24]
+    return gesture_candidates[:max_gesture]
 
 
 def next_step_index(evidence_dir: Path) -> int:
@@ -512,7 +542,18 @@ def next_step_index(evidence_dir: Path) -> int:
     return max_index + 1
 
 
-def observe(serial: str, evidence_dir: Path, label: str, wait: float = 2.0) -> dict[str, Any]:
+def observe(
+    serial: str,
+    evidence_dir: Path,
+    label: str,
+    wait: float = 2.0,
+    profile: dict[str, Any] | None = None,
+    expected_package: str | None = None,
+    screen_size_override: str | tuple[int, int] | None = None,
+    remote_xml_path: str | None = None,
+) -> dict[str, Any]:
+    profile = ensure_profile(profile)
+    width, height = screen_size(serial, screen_size_override)
     if wait > 0:
         time.sleep(wait)
     step = next_step_index(evidence_dir)
@@ -527,17 +568,21 @@ def observe(serial: str, evidence_dir: Path, label: str, wait: float = 2.0) -> d
     screenshot_path = screenshots / f"step_{step:04d}_{safe_label}.png"
     xml_path = xml_dir / f"step_{step:04d}_{safe_label}.xml"
     package, activity = current_focus(serial)
+    if expected_package and package and package != expected_package:
+        raise HarnessError(f"当前前台应用是 {package}，期望 {expected_package}")
     screenshot_path.write_bytes(run_adb(serial, ["exec-out", "screencap", "-p"], binary=True, timeout=20))  # type: ignore[arg-type]
-    xml = dump_xml(serial)
+    xml = dump_xml(serial, remote_path=remote_xml_path)
     xml_path.write_text(xml, encoding="utf-8")
-    texts, candidates, structure = parse_ui_xml(xml)
-    gesture_candidates = derive_gesture_candidates(activity, label, structure)
+    texts, candidates, structure = parse_ui_xml(xml, profile, (width, height))
+    gesture_candidates = derive_gesture_candidates(activity, label, structure, profile)
     obs = {
         "id": f"O{step:04d}",
         "label_hint": safe_name(label),
         "observed_at": now_iso(),
         "package": package,
+        "expected_package": expected_package,
         "activity": activity,
+        "screen_size": [width, height],
         "screenshot": str(screenshot_path),
         "screenshot_hash": hash_file(screenshot_path),
         "xml": str(xml_path),
@@ -559,7 +604,7 @@ def observe(serial: str, evidence_dir: Path, label: str, wait: float = 2.0) -> d
             "structure": structure,
             "structural_hash": structural_hash(activity, structure),
         },
-        "risk": any(any(keyword in text for keyword in RISK_KEYWORDS) for text in texts),
+        "risk": any(is_risky_text(text, profile) for text in texts),
     }
     obs_path = obs_dir / f"step_{step:04d}_{safe_label}.json"
     obs["observation_path"] = str(obs_path)
@@ -616,12 +661,18 @@ def evidence_values(node: dict[str, Any], key: str) -> set[str]:
     return values
 
 
-def anchor_score(node: dict[str, Any], observation: dict[str, Any] | None) -> int:
+def anchor_score(
+    node: dict[str, Any],
+    observation: dict[str, Any] | None,
+    profile: dict[str, Any] | None = None,
+) -> int:
+    profile = ensure_profile(profile)
+    weights = profile.get("scoring", {}).get("anchor", {})
     score = 0
     if node.get("pending"):
-        score += 80
+        score += int(weights.get("pending", 80))
     if not node.get("evidence") and not node.get("last_screenshot"):
-        score += 10
+        score += int(weights.get("no_evidence", 10))
     if observation:
         activity = observation.get("activity")
         screenshot_hash = observation.get("screenshot_hash")
@@ -629,16 +680,16 @@ def anchor_score(node: dict[str, Any], observation: dict[str, Any] | None) -> in
             observation.get("stable_features") or {}
         ).get("structural_hash")
         if screenshot_hash and screenshot_hash in evidence_values(node, "screenshot_hash"):
-            score += 160
+            score += int(weights.get("screenshot_hash", 160))
         if structural_hash and structural_hash in evidence_values(node, "structural_hash"):
-            score += 120
+            score += int(weights.get("structural_hash", 120))
         activities = evidence_values(node, "activity")
         if activity and activity in activities:
-            score += 100
+            score += int(weights.get("activity", 100))
         elif activity and activities:
-            score -= 40
+            score += int(weights.get("activity_mismatch", -40))
     if node.get("children"):
-        score += 5
+        score += int(weights.get("has_children", 5))
     return score
 
 
@@ -681,6 +732,7 @@ def find_or_create_anchor(
     main_name: str = DEFAULT_MAIN_NAME,
     observation: dict[str, Any] | None = None,
     parent_path: str | None = None,
+    profile: dict[str, Any] | None = None,
 ) -> dict[str, Any]:
     if parent_path:
         anchored = find_anchor_by_path(tree, parent_path)
@@ -689,30 +741,26 @@ def find_or_create_anchor(
         raise HarnessError(f"未找到精确父路径：{parent_path}")
     candidates = find_anchor_candidates(tree, name)
     if candidates:
-        return max(candidates, key=lambda node: anchor_score(node, observation))
+        return max(candidates, key=lambda node: anchor_score(node, observation, profile))
     return find_or_create_state(tree, name, main_name)
 
 
-def child_target_name(action_name: str, target_override: str | None = None) -> str:
+def child_target_name(
+    action_name: str,
+    target_override: str | None = None,
+    profile: dict[str, Any] | None = None,
+) -> str:
+    profile = ensure_profile(profile)
     if target_override:
         return safe_name(target_override)
-    if "返回" in action_name or "关闭" in action_name:
-        return "上一页/关闭后返回态"
-    if any(word in action_name for word in ("上滑", "下滑", "横滑", "左滑", "右滑", "滚动", "翻页", "查看更多")):
-        return "列表滚动后状态（待探索）"
-    if "搜索" in action_name:
-        return "搜索页"
-    if "评论" in action_name:
-        return "评论面板（待探索）"
-    if "分享" in action_name:
-        return "分享面板（待探索）"
-    if "选集" in action_name or "集数" in action_name:
-        return "选集/集数展示态（待探索）"
-    if "剧卡" in action_name or "播放" in action_name:
-        return "短剧播放页（待探索）"
-    if any(keyword in action_name for keyword in RISK_KEYWORDS):
-        return f"{action_name}展示态（红线）"
-    return f"{action_name}展示态（待探索）"
+    for rule in profile.get("target_templates", []):
+        if matches_any(action_name, rule.get("when_any", [])):
+            return safe_name(str(rule.get("target", "")))
+    if action_is_risky(action_name, profile):
+        template = str(profile.get("risk_target_template", "{action} display state (policy)"))
+        return safe_name(template.format(action=action_name))
+    template = str(profile.get("default_target_template", "{action} state (pending)"))
+    return safe_name(template.format(action=action_name))
 
 
 def find_anchor_by_path(tree: dict[str, Any], raw_path: str) -> dict[str, Any] | None:
@@ -752,7 +800,8 @@ def find_anchor_by_path(tree: dict[str, Any], raw_path: str) -> dict[str, Any] |
     return node
 
 
-def parse_action_spec(raw: str) -> dict[str, Any]:
+def parse_action_spec(raw: str, profile: dict[str, Any] | None = None) -> dict[str, Any]:
+    profile = ensure_profile(profile)
     # Format: action=>target|priority=high|status=pending|risk=true|gesture=swipe|direction=up|bounds=0,0,1,1|note=...
     parts = [part.strip() for part in raw.split("|") if part.strip()]
     action_part = parts[0]
@@ -765,8 +814,8 @@ def parse_action_spec(raw: str) -> dict[str, Any]:
         "target": target,
         "priority": "normal",
         "status": "pending",
-        "risk": any(keyword in action for keyword in RISK_KEYWORDS),
-        "gesture": infer_gesture(action),
+        "risk": action_is_risky(action, profile),
+        "gesture": infer_gesture(action, profile),
     }
     for option in parts[1:]:
         if "=" not in option:
@@ -776,7 +825,7 @@ def parse_action_spec(raw: str) -> dict[str, Any]:
             spec[key] = value.lower() in {"1", "true", "yes", "是"}
         else:
             spec[key] = value
-    if any(exception == action for exception in SAFE_ACTION_EXCEPTIONS):
+    if is_safe_exception(action, profile):
         spec["risk"] = False
     return spec
 
@@ -791,25 +840,24 @@ def parse_bounds_csv(value: str) -> list[int] | None:
         return None
 
 
-def infer_gesture(action: str) -> str:
-    if any(word in action for word in ("上滑", "下滑", "横滑", "左滑", "右滑", "滚动", "翻页")):
+def infer_gesture(action: str, profile: dict[str, Any] | None = None) -> str:
+    profile = ensure_profile(profile)
+    keywords = profile.get("gesture_keywords", {})
+    if matches_any(action, keywords.get("swipe", [])):
         return "swipe"
-    if "返回" in action or "关闭" in action:
+    if matches_any(action, keywords.get("back", [])):
         return "back"
-    if "输入" in action:
+    if matches_any(action, keywords.get("input_text", [])):
         return "input_text"
     return "tap"
 
 
-def infer_swipe_direction(action: str) -> str | None:
-    if "上滑" in action:
-        return "up"
-    if "下滑" in action:
-        return "down"
-    if "左滑" in action or "横滑" in action:
-        return "left"
-    if "右滑" in action:
-        return "right"
+def infer_swipe_direction(action: str, profile: dict[str, Any] | None = None) -> str | None:
+    profile = ensure_profile(profile)
+    directions = profile.get("gesture_keywords", {}).get("directions", {})
+    for direction in ("up", "down", "left", "right"):
+        if matches_any(action, directions.get(direction, [])):
+            return direction
     return None
 
 
@@ -831,84 +879,35 @@ def node_semantic_blob(node: dict[str, Any] | None, fallback: str = "") -> str:
     return " ".join(part for part in parts if part)
 
 
-def infer_surface_kind(text: str, activity: str = "") -> str:
+def infer_surface_kind(
+    text: str,
+    activity: str = "",
+    profile: dict[str, Any] | None = None,
+) -> str:
+    profile = ensure_profile(profile)
     blob = f"{text} {activity}"
-    if any(word in blob for word in ("听书播放页", "听书", "音频阅读")):
-        return "reader"
-    if any(word in blob for word in ("书籍详情页", "书籍详情", "更多书评", "热门书评")):
-        return "book_detail"
-    if any(word in blob for word in ("正文阅读页", "阅读器控制层", "目录抽屉", "阅读设置面板", "ReaderActivity")):
-        return "reader"
-    if any(word in blob for word in ("更多菜单", "播放设置", "倍速", "清晰度", "弹幕设置", "字体大小", "定时关闭")):
-        return "player_settings"
-    if any(word in blob for word in ("剧评回复", "回复列表", "评论详情", "评论面板", "评论列表", "剧评", "Comment")):
-        return "comment"
-    if any(word in blob for word in ("选集", "集数", "剧集选择", "episode")):
-        return "episode"
-    if any(word in blob for word in ("横屏", "全屏", "LandActivity")):
-        return "fullscreen_player"
-    if any(word in blob for word in ("播放页", "播放态", "短剧播放", "剧卡播放", "切集播放", "ShortSeriesActivity")):
-        return "player"
-    if any(word in blob for word in ("筛选页", "筛选结果", "筛选面板", "分类筛选", "BulletActivity")):
-        return "filter"
-    if any(word in blob for word in ("排行榜", "榜单", "RankingActivity")):
-        return "ranking"
-    if any(word in blob for word in ("搜索结果", "搜索页", "SearchActivity")):
-        return "search"
-    if any(word in blob for word in ("剧场页", "剧场tab")):
-        return "theater"
-    if any(word in blob for word in ("首页", "推荐流", "feed")):
-        return "feed"
-    if any(word in blob for word in ("我的页", "个人资料", "Profile")):
-        return "profile"
-    if any(word in blob for word in ("福利中心", "赚钱", "任务")):
-        return "welfare"
+    for rule in profile.get("surface_rules", []):
+        if matches_any(blob, rule.get("any", [])):
+            return str(rule.get("kind", "unknown"))
     return "unknown"
 
 
-def infer_action_kind(action: str, target: str, gesture: str | None) -> str:
+def infer_action_kind(
+    action: str,
+    target: str,
+    gesture: str | None,
+    profile: dict[str, Any] | None = None,
+) -> str:
+    profile = ensure_profile(profile)
     blob = f"{action} {target}"
-    if "返回" in action or "关闭" in action or gesture == "back":
+    if gesture == "back":
         return "return"
-    if gesture == "swipe" or any(word in action for word in ("上滑", "下滑", "横滑", "左滑", "右滑", "滚动", "翻页")):
+    if gesture == "swipe":
         return "scroll"
-    if "搜索" in blob:
-        return "search"
-    if any(word in blob for word in ("更多菜单", "播放设置", "倍速", "清晰度", "弹幕设置", "字体大小", "定时关闭", "投屏")):
-        return "player_settings"
-    if any(word in blob for word in ("评论", "剧评", "回复")):
-        return "comment"
-    if any(word in blob for word in ("书评", "点评")):
-        return "comment"
-    if any(word in blob for word in ("阅读", "目录", "章节", "翻页", "听书", "书籍详情", "书卡")):
-        return "reader"
-    if any(word in blob for word in ("选集", "集数", "剧集选择")):
-        return "episode"
-    if any(word in blob for word in ("筛选", "分类")):
-        return "filter"
-    if any(word in blob for word in ("排行榜", "榜单")):
-        return "ranking"
-    if any(word in blob for word in ("剧卡", "卡片", "条目", "播放", "观看完整", "详情")):
-        return "content_detail"
-    if any(word in blob for word in ("点赞", "收藏", "分享", "关注", "领取")):
-        return "interaction"
+    for rule in profile.get("action_kind_rules", []):
+        if matches_any(blob, rule.get("any", [])):
+            return str(rule.get("kind", "unknown"))
     return "unknown"
-
-
-EXPECTED_TARGET_KINDS = {
-    "comment": {"comment", "unknown"},
-    "episode": {"episode", "player", "unknown"},
-    "player_settings": {"player_settings", "fullscreen_player", "unknown"},
-    "filter": {"filter", "search", "theater", "unknown"},
-    "ranking": {"ranking", "unknown"},
-    "search": {"search", "unknown"},
-    "content_detail": {"player", "fullscreen_player", "unknown"},
-    "reader": {"reader", "book_detail", "comment", "unknown"},
-}
-
-LISTING_KINDS = {"search", "filter", "ranking", "theater", "profile", "welfare"}
-PLAYER_ONLY_ACTION_KINDS = {"comment", "episode", "player_settings"}
-OVERLAY_KINDS = {"comment", "episode", "player_settings", "filter"}
 
 
 def online_mount_issues(
@@ -916,23 +915,36 @@ def online_mount_issues(
     spec: dict[str, Any],
     target_name: str,
     observation: dict[str, Any] | None,
+    profile: dict[str, Any] | None = None,
 ) -> list[str]:
+    profile = ensure_profile(profile)
+    expected_target_kinds = profile.get("expected_target_kinds", {})
+    listing_kinds = set(profile.get("listing_kinds", []))
+    player_only_action_kinds = set(profile.get("player_only_action_kinds", []))
+    overlay_kinds = set(profile.get("overlay_kinds", []))
     if str(spec.get("mount", "")).lower() in {"force", "trusted", "skip"}:
         return []
     if spec.get("risk") or spec.get("status") == "defer":
         return []
 
-    parent_kind = infer_surface_kind(node_semantic_blob(parent_node), str(parent_node.get("observed_activity", "")))
+    parent_kind = infer_surface_kind(
+        node_semantic_blob(parent_node),
+        str(parent_node.get("observed_activity", "")),
+        profile,
+    )
     if observation and parent_kind == "unknown":
         parent_kind = infer_surface_kind(
             str(parent_node.get("name", "")),
             str(observation.get("activity", "")),
+            profile,
         )
-    action_kind = infer_action_kind(str(spec.get("action", "")), target_name, spec.get("gesture"))
-    target_kind = infer_surface_kind(target_name)
+    action_kind = infer_action_kind(
+        str(spec.get("action", "")), target_name, spec.get("gesture"), profile
+    )
+    target_kind = infer_surface_kind(target_name, profile=profile)
     issues: list[str] = []
 
-    if parent_kind in LISTING_KINDS and action_kind in PLAYER_ONLY_ACTION_KINDS:
+    if parent_kind in listing_kinds and action_kind in player_only_action_kinds:
         issues.append(f"列表/入口页 `{parent_kind}` 下出现播放层动作 `{action_kind}`，需确认是否漏挂了内容详情/播放页。")
     if parent_kind == "comment" and action_kind in {"episode", "player_settings", "filter", "ranking"}:
         issues.append(f"评论/剧评面板下出现 `{action_kind}` 动作，需确认父节点是否应为播放页或设置页。")
@@ -941,11 +953,11 @@ def online_mount_issues(
     if parent_kind == "player_settings" and action_kind in {"comment", "episode", "filter", "ranking", "content_detail"}:
         issues.append(f"播放设置面板下出现 `{action_kind}` 动作，需确认是否错误继承了播放页组件。")
 
-    expected = EXPECTED_TARGET_KINDS.get(action_kind)
+    expected = expected_target_kinds.get(action_kind)
     if expected and target_kind not in expected:
         issues.append(f"动作 `{action_kind}` 的目标 `{target_name}` 被识别为 `{target_kind}`，与期望 {sorted(expected)} 不一致。")
 
-    if action_kind == "return" and parent_kind in OVERLAY_KINDS and target_kind in OVERLAY_KINDS and target_kind != parent_kind:
+    if action_kind == "return" and parent_kind in overlay_kinds and target_kind in overlay_kinds and target_kind != parent_kind:
         issues.append(f"关闭/返回动作从 `{parent_kind}` 指向另一个浮层 `{target_kind}`，更可能应回到上一层主体状态。")
 
     return issues
@@ -1012,10 +1024,12 @@ def attach(
     main_name: str = DEFAULT_MAIN_NAME,
     mount_check: str = "guard",
     parent_path: str | None = None,
+    profile: dict[str, Any] | None = None,
 ) -> dict[str, Any]:
+    profile = ensure_profile(profile)
     tree = read_json(tree_path)
     observation = read_json(observation_path) if observation_path else None
-    parent_node = find_or_create_anchor(tree, parent, main_name, observation, parent_path)
+    parent_node = find_or_create_anchor(tree, parent, main_name, observation, parent_path, profile)
     if state:
         parent_node["name"] = safe_name(state)
     append_evidence(parent_node, observation, "state_observation")
@@ -1025,7 +1039,7 @@ def attach(
     stats: dict[str, Any] = {"actions_attached": 0, "mount_warnings": []}
     existing = {normalize_name(child.get("name", "")): child for child in parent_node["children"]}
     for raw_spec in action_specs:
-        spec = parse_action_spec(raw_spec)
+        spec = parse_action_spec(raw_spec, profile)
         action_name = spec["action"]
         key = normalize_name(action_name)
         if key in existing:
@@ -1036,7 +1050,7 @@ def attach(
             parent_node["children"].append(action_node)
         action_node["priority"] = spec.get("priority", "normal")
         action_node["status"] = spec.get("status", "pending")
-        action_node["gesture"] = spec.get("gesture", infer_gesture(action_name))
+        action_node["gesture"] = spec.get("gesture", infer_gesture(action_name, profile))
         if spec.get("direction"):
             action_node["direction"] = spec["direction"]
         if spec.get("bounds"):
@@ -1045,8 +1059,8 @@ def attach(
             action_node["region"] = spec["region"]
         if spec.get("axis"):
             action_node["axis"] = spec["axis"]
-        action_node["risk"] = bool(spec.get("risk")) or any(keyword in action_name for keyword in RISK_KEYWORDS)
-        if any(exception == action_name for exception in SAFE_ACTION_EXCEPTIONS):
+        action_node["risk"] = bool(spec.get("risk")) or action_is_risky(action_name, profile)
+        if is_safe_exception(action_name, profile):
             action_node["risk"] = False
         if spec.get("blocked"):
             action_node["blocked"] = True
@@ -1054,8 +1068,8 @@ def attach(
             action_node["notes"] = spec["note"]
         append_evidence(action_node, observation, "action_visible_on_state")
 
-        target_name = child_target_name(action_name, spec.get("target"))
-        issues = [] if mount_check == "off" else online_mount_issues(parent_node, spec, target_name, observation)
+        target_name = child_target_name(action_name, spec.get("target"), profile)
+        issues = [] if mount_check == "off" else online_mount_issues(parent_node, spec, target_name, observation, profile)
         target = None
         for child in action_node["children"]:
             if child.get("type") in {"state", "page"} and normalize_name(child.get("name", "")) == normalize_name(target_name):
@@ -1094,7 +1108,14 @@ def attach(
     return stats
 
 
-def seed_tree(main_name: str) -> dict[str, Any]:
+def seed_tree(main_name: str, profile: dict[str, Any] | None = None) -> dict[str, Any]:
+    profile = ensure_profile(profile)
+    policy = profile.get("seed_policy", {})
+    state_name = str(policy.get("state_name", "Policy boundary"))
+    action_name = str(policy.get("action_name", "Stop at side-effecting surfaces"))
+    action_notes = str(policy.get("action_notes", "Policy note; excluded from the pending queue."))
+    target_name = str(policy.get("target_name", "Policy placeholder"))
+    target_notes = str(policy.get("target_notes", "Policy placeholder; do not execute."))
     return {
         "name": "ROOT",
         "type": "root",
@@ -1104,22 +1125,22 @@ def seed_tree(main_name: str) -> dict[str, Any]:
                 "type": "main",
                 "children": [
                     {
-                        "name": "红线规则",
+                        "name": state_name,
                         "type": "state",
                         "children": [
                             {
-                                "name": "登录/授权/实名/提现/充值/支付/安全验证等到展示态即停手",
+                                "name": action_name,
                                 "type": "action",
                                 "status": "defer",
                                 "risk": True,
-                                "notes": "红线规则说明节点，不进入普通待探索队列。",
+                                "notes": action_notes,
                                 "children": [
                                     {
-                                        "name": "红线-不点击",
+                                        "name": target_name,
                                         "type": "state",
                                         "children": [],
                                         "risk": True,
-                                        "notes": "策略说明占位，不执行。",
+                                        "notes": target_notes,
                                     }
                                 ],
                             }
@@ -1133,7 +1154,11 @@ def seed_tree(main_name: str) -> dict[str, Any]:
     }
 
 
-def pending_actions(tree: dict[str, Any]) -> list[dict[str, Any]]:
+def pending_actions(tree: dict[str, Any], profile: dict[str, Any] | None = None) -> list[dict[str, Any]]:
+    profile = ensure_profile(profile)
+    pending_cfg = profile.get("scoring", {}).get("pending", {})
+    priority_scores = pending_cfg.get("priority", {})
+    high_value_keywords = profile.get("high_value_keywords", [])
     actions = []
     for node, path in walk_nodes(tree):
         if node.get("type") != "action":
@@ -1152,18 +1177,20 @@ def pending_actions(tree: dict[str, Any]) -> list[dict[str, Any]]:
         )
         name = str(node.get("name", ""))
         priority = str(node.get("priority", "normal"))
-        score = sum(10 for keyword in HIGH_VALUE_KEYWORDS if keyword in name)
-        score += {"critical": 30, "high": 20, "normal": 5, "low": -10}.get(priority, 0)
+        score = sum(int(pending_cfg.get("keyword", 10))
+                    for keyword in high_value_keywords if contains_keyword(name, keyword))
+        score += int(priority_scores.get(priority, 0))
         if node.get("gesture") == "swipe":
-            score += 18
+            score += int(pending_cfg.get("swipe_bonus", 18))
             if node.get("direction") in {"up", "left"}:
-                score += 4
-        score -= 100 if risk else 0
-        score -= 80 if mount_needs_review else 0
-        score -= 15 if "待重新采集" in json.dumps(node, ensure_ascii=False) else 0
-        gesture = node.get("gesture", infer_gesture(name))
+                score += int(pending_cfg.get("direction_bonus", 4))
+        score -= int(pending_cfg.get("risk_penalty", 100)) if risk else 0
+        score -= int(pending_cfg.get("mount_review_penalty", 80)) if mount_needs_review else 0
+        stale_marker = str(profile.get("stale_marker", "stale"))
+        score -= int(pending_cfg.get("stale_penalty", 15)) if stale_marker in json.dumps(node, ensure_ascii=False) else 0
+        gesture = node.get("gesture", infer_gesture(name, profile))
         bounds = node.get("bounds")
-        direction = node.get("direction") or infer_swipe_direction(name)
+        direction = node.get("direction") or infer_swipe_direction(name, profile)
         command_hint = ""
         if gesture == "swipe":
             command_hint = f"swipe --action {name}"
@@ -1241,13 +1268,19 @@ def path_names(tree: dict[str, Any], path: tuple[int, ...]) -> list[str]:
     return names
 
 
-def policy_allowed(action: str, allow_risk_display: bool = False) -> tuple[bool, str]:
-    if action in SAFE_ACTION_EXCEPTIONS:
+def policy_allowed(
+    action: str,
+    allow_risk_display: bool = False,
+    profile: dict[str, Any] | None = None,
+) -> tuple[bool, str]:
+    profile = ensure_profile(profile)
+    if is_safe_exception(action, profile):
         return True, ""
-    hit = [keyword for keyword in RISK_KEYWORDS if keyword in action]
+    hit = [keyword for keyword in profile.get("risk_keywords", []) if contains_keyword(action, keyword)]
     if not hit:
         return True, ""
-    if allow_risk_display and all(keyword not in action for keyword in ("确认", "提交", "支付", "提现", "充值", "发送", "验证码")):
+    blockers = profile.get("risk_display_blockers", [])
+    if allow_risk_display and all(not contains_keyword(action, keyword) for keyword in blockers):
         return True, f"命中红线词 {hit}，仅允许进入展示态。"
     return False, f"命中红线词 {hit}，拒绝执行。"
 
@@ -1257,20 +1290,34 @@ def tap(serial: str, x: int, y: int, wait: float) -> None:
     time.sleep(wait)
 
 
-def swipe(serial: str, direction: str, wait: float, bounds: list[int] | None = None) -> dict[str, Any]:
-    width, height = screen_size(serial)
+def swipe(
+    serial: str,
+    direction: str,
+    wait: float,
+    bounds: list[int] | None = None,
+    profile: dict[str, Any] | None = None,
+    screen_size_override: str | tuple[int, int] | None = None,
+    duration_ms: int | None = None,
+) -> dict[str, Any]:
+    profile = ensure_profile(profile)
+    config = profile.get("swipe", {})
+    width, height = screen_size(serial, screen_size_override)
     if bounds:
         x1, y1, x2, y2 = bounds
         cx = (x1 + x2) // 2
         cy = (y1 + y2) // 2
-        left = x1 + max(20, (x2 - x1) // 6)
-        right = x2 - max(20, (x2 - x1) // 6)
-        top = y1 + max(20, (y2 - y1) // 6)
-        bottom = y2 - max(20, (y2 - y1) // 6)
+        min_inset = int(config.get("min_inset_px", 20))
+        edge_ratio = float(config.get("edge_ratio", 1 / 6))
+        left = x1 + max(min_inset, int((x2 - x1) * edge_ratio))
+        right = x2 - max(min_inset, int((x2 - x1) * edge_ratio))
+        top = y1 + max(min_inset, int((y2 - y1) * edge_ratio))
+        bottom = y2 - max(min_inset, int((y2 - y1) * edge_ratio))
     else:
         cx, cy = width // 2, height // 2
-        left, right = int(width * 0.18), int(width * 0.82)
-        top, bottom = int(height * 0.28), int(height * 0.82)
+        left = int(width * float(config.get("left_ratio", 0.18)))
+        right = int(width * float(config.get("right_ratio", 0.82)))
+        top = int(height * float(config.get("top_ratio", 0.28)))
+        bottom = int(height * float(config.get("bottom_ratio", 0.82)))
 
     presets = {
         "up": (cx, bottom, cx, top),
@@ -1281,20 +1328,31 @@ def swipe(serial: str, direction: str, wait: float, bounds: list[int] | None = N
     if direction not in presets:
         raise HarnessError("滑动方向只支持 up/down/left/right")
     x_start, y_start, x_end, y_end = presets[direction]
+    duration = int(duration_ms) if duration_ms is not None else int(config.get("duration_ms", 420))
     run_adb(
         serial,
-        ["shell", "input", "swipe", str(x_start), str(y_start), str(x_end), str(y_end), "420"],
+        ["shell", "input", "swipe", str(x_start), str(y_start), str(x_end), str(y_end), str(duration)],
         timeout=10,
     )
     time.sleep(wait)
-    return {"direction": direction, "from": [x_start, y_start], "to": [x_end, y_end], "bounds": bounds}
+    return {"direction": direction, "from": [x_start, y_start], "to": [x_end, y_end], "bounds": bounds, "duration_ms": duration}
 
 
-def screen_size(serial: str) -> tuple[int, int]:
+def screen_size(
+    serial: str,
+    override: str | tuple[int, int] | list[int] | None = None,
+) -> tuple[int, int]:
+    if override is not None:
+        if isinstance(override, (tuple, list)) and len(override) == 2:
+            return int(override[0]), int(override[1])
+        match = re.fullmatch(r"\s*(\d+)\s*[xX]\s*(\d+)\s*", str(override))
+        if not match:
+            raise HarnessError("--screen-size 需要格式 WxH")
+        return int(match.group(1)), int(match.group(2))
     out = str(run_adb(serial, ["shell", "wm", "size"], timeout=10))
     match = re.search(r"(\d+)x(\d+)", out)
     if not match:
-        return 1080, 2340
+        raise HarnessError("无法获取屏幕尺寸，请使用 --screen-size WxH")
     return int(match.group(1)), int(match.group(2))
 
 
@@ -1304,13 +1362,29 @@ def input_text(serial: str, text: str, wait: float) -> None:
     time.sleep(wait)
 
 
+def existing_main_name(tree_path: Path) -> str | None:
+    if not tree_path.is_file():
+        return None
+    tree = read_json(tree_path)
+    for node in tree.get("children", []) or []:
+        if isinstance(node, dict) and node.get("type") == "main":
+            name = str(node.get("name", "")).strip()
+            if name:
+                return name
+    return None
+
+
 def main(argv: list[str]) -> int:
     parser = argparse.ArgumentParser(description="UTG Explorer 外部执行 harness")
     parser.add_argument("--serial", default=DEFAULT_SERIAL)
-    parser.add_argument("--tree", default=str(DEFAULT_TREE))
-    parser.add_argument("--web-tree", default=str(DEFAULT_WEB_TREE) if DEFAULT_WEB_TREE else None)
+    parser.add_argument("--tree", default=None, help="UTG tree JSON path; required for attach, plan, reconcile, and init")
+    parser.add_argument("--web-tree", default=None, help="Optional second tree path to keep in sync")
     parser.add_argument("--evidence-dir", default=str(DEFAULT_EVIDENCE_DIR))
-    parser.add_argument("--main-name", default=DEFAULT_MAIN_NAME)
+    parser.add_argument("--main-name", default=None, help="Main node name; defaults to the existing main node or the tree stem")
+    parser.add_argument("--profile", default=DEFAULT_PROFILE, help="Profile name under explorer/profiles or a JSON file path")
+    parser.add_argument("--package", default=None, help="Expected foreground package for observe")
+    parser.add_argument("--screen-size", default=None, help="Override screen size as WxH")
+    parser.add_argument("--remote-xml-path", default=None, help="Device-side path for the XML dump")
     sub = parser.add_subparsers(dest="command", required=True)
 
     observe_parser = sub.add_parser("observe", help="等待、截图、dump XML、提取候选与稳定特征")
@@ -1348,6 +1422,7 @@ def main(argv: list[str]) -> int:
     swipe_parser.add_argument("--direction", choices=["up", "down", "left", "right"], required=True)
     swipe_parser.add_argument("--bounds", help="可选滚动区域 x1,y1,x2,y2；不填则使用屏幕主体区域")
     swipe_parser.add_argument("--wait", type=float, default=2.0)
+    swipe_parser.add_argument("--duration-ms", type=int, default=None, help="Swipe duration in milliseconds")
 
     back_parser = sub.add_parser("back", help="执行返回动作")
     back_parser.add_argument("--action", default="返回")
@@ -1362,17 +1437,25 @@ def main(argv: list[str]) -> int:
     sub.add_parser("init", help="初始化一个空 UTG 数据源")
 
     args = parser.parse_args(argv)
-    tree_path = Path(args.tree)
+    profile = load_profile(args.profile)
+    tree_path = Path(args.tree) if args.tree else None
     web_tree_path = Path(args.web_tree) if args.web_tree else None
     evidence_dir = Path(args.evidence_dir)
+    if args.command in {"attach", "plan", "reconcile", "init"} and tree_path is None:
+        raise HarnessError(f"{args.command} 需要 --tree")
 
     if args.command == "observe":
         serial = choose_serial(args.serial)
-        obs = observe(serial, evidence_dir, args.label, args.wait)
+        obs = observe(
+            serial, evidence_dir, args.label, args.wait, profile=profile,
+            expected_package=args.package, screen_size_override=args.screen_size,
+            remote_xml_path=args.remote_xml_path,
+        )
         print(json.dumps(obs, ensure_ascii=False, indent=2))
         return 0
 
     if args.command == "attach":
+        main_name = args.main_name or existing_main_name(tree_path) or DEFAULT_MAIN_NAME
         stats = attach(
             tree_path,
             web_tree_path,
@@ -1380,9 +1463,10 @@ def main(argv: list[str]) -> int:
             args.state,
             args.action,
             Path(args.observation) if args.observation else None,
-            args.main_name,
+            main_name,
             args.mount_check,
             args.parent_path,
+            profile,
         )
         print(f"已更新 UTG：{tree_path}")
         if web_tree_path:
@@ -1394,7 +1478,7 @@ def main(argv: list[str]) -> int:
 
     if args.command == "plan":
         tree = read_json(tree_path)
-        items = pending_actions(tree)
+        items = pending_actions(tree, profile)
         if not args.include_risk:
             items = [item for item in items if not item["risk"] and not item["blocked"]]
         print(json.dumps(items[: args.limit], ensure_ascii=False, indent=2))
@@ -1408,7 +1492,7 @@ def main(argv: list[str]) -> int:
         return 0
 
     if args.command == "tap":
-        allowed, reason = policy_allowed(args.action, args.allow_risk_display)
+        allowed, reason = policy_allowed(args.action, args.allow_risk_display, profile)
         if not allowed:
             raise HarnessError(reason)
         if reason:
@@ -1419,19 +1503,22 @@ def main(argv: list[str]) -> int:
         return 0
 
     if args.command == "swipe":
-        allowed, reason = policy_allowed(args.action)
+        allowed, reason = policy_allowed(args.action, False, profile)
         if not allowed:
             raise HarnessError(reason)
-        bounds = [int(part) for part in args.bounds.split(",")] if args.bounds else None
+        try:
+            bounds = [int(part) for part in args.bounds.split(",")] if args.bounds else None
+        except ValueError as exc:
+            raise HarnessError("--bounds 需要整数格式 x1,y1,x2,y2") from exc
         if bounds is not None and len(bounds) != 4:
             raise HarnessError("--bounds 需要格式 x1,y1,x2,y2")
         serial = choose_serial(args.serial)
-        detail = swipe(serial, args.direction, args.wait, bounds)
+        detail = swipe(serial, args.direction, args.wait, bounds, profile, args.screen_size, args.duration_ms)
         print(json.dumps({"action": args.action, "gesture": "swipe", **detail}, ensure_ascii=False))
         return 0
 
     if args.command == "back":
-        allowed, reason = policy_allowed(args.action)
+        allowed, reason = policy_allowed(args.action, False, profile)
         if not allowed:
             raise HarnessError(reason)
         serial = choose_serial(args.serial)
@@ -1441,7 +1528,7 @@ def main(argv: list[str]) -> int:
         return 0
 
     if args.command == "input-text":
-        allowed, reason = policy_allowed(args.action)
+        allowed, reason = policy_allowed(args.action, False, profile)
         if not allowed:
             raise HarnessError(reason)
         serial = choose_serial(args.serial)
@@ -1452,12 +1539,13 @@ def main(argv: list[str]) -> int:
     if args.command == "write-policy":
         policy_path = evidence_dir / "redline_system_prompt.md"
         policy_path.parent.mkdir(parents=True, exist_ok=True)
-        policy_path.write_text(REDLINE_SYSTEM_PROMPT, encoding="utf-8")
+        policy_path.write_text(str(profile.get("redline_policy", "")), encoding="utf-8")
         print(f"已写出红线系统提示词：{policy_path}")
         return 0
 
     if args.command == "init":
-        tree = seed_tree(args.main_name)
+        main_name = args.main_name or tree_path.stem
+        tree = seed_tree(main_name, profile)
         write_tree_outputs(tree, tree_path, web_tree_path)
         print(f"已初始化 UTG：{tree_path}")
         if web_tree_path:

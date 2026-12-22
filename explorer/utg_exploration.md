@@ -34,8 +34,11 @@ The harness command shape:
 python3 explorer/utg_explorer_harness.py \
   --tree data/ui_trees/<app>_ui_tree.json \
   --evidence-dir artifacts/<app>_manual_session \
+  --profile gracebench_zh \
   --main-name <App核心交互链路图> <command>
 ```
+
+`gracebench_zh` contains the Chinese keywords and surface rules used in this playbook. Replace it with `generic` or a custom profile when exploring an application with different terminology.
 
 Useful commands:
 
